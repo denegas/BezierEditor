@@ -1,0 +1,228 @@
+const canvasHtml = document.querySelector(".graph-canvas-curves");
+const selectionBoxHtml = document.querySelector(".graph-point-selection-box");
+const inputValueHtml = document.querySelector(".graph-input-value input");
+const inputTimeHtml = document.querySelector(".graph-input-time input");
+const samples = 20;
+
+let selectedPoint;
+
+function clamp(value, min, max) {
+    return Math.min(Math.max(value, min), max);
+}
+function lerp(x, y, t) {
+    return x + (y - x) * t;
+}
+function lerp2d(xy1, xy2, t) {
+    return {
+        x: lerp(xy1.x, xy2.x, t),
+        y: lerp(xy1.y, xy2.y, t),
+    }
+}
+function pointToXY(point) {
+    return { x: point.time, y: point.value }
+}
+function redrawCurve(curve) {
+    curve.linesHtml.forEach(lineHtml => {
+        lineHtml.remove();
+    });
+
+    curve.c0.controlLineHtml.remove();
+    curve.c1.controlLineHtml.remove();
+
+    return createCurve(curve.p0, curve.p1, curve.c0, curve.c1);
+}
+function dragPoint(mouse) {
+    const rect = canvasHtml.getBoundingClientRect();
+
+    let mouseX = (mouse.clientX - rect.x) / canvasHtml.clientWidth;
+    let mouseY = (mouse.clientY - rect.y) / canvasHtml.clientHeight;
+
+    mouseX = clamp(mouseX, 0, 1);
+    mouseY = clamp(mouseY, 0, 1);
+
+    const value = 1 - mouseY;
+    const time = mouseX;
+
+    changePointTimeAndValue(selectedPoint, time, value);
+
+    if (selectedPoint.curveWhereSelfIs0) {
+        redrawCurve(selectedPoint.curveWhereSelfIs0)
+    }
+    if (selectedPoint.curveWhereSelfIs1) {
+        redrawCurve(selectedPoint.curveWhereSelfIs1)
+    }
+}
+function stopPointDrag() {
+    document.removeEventListener("pointermove", dragPoint);
+    document.removeEventListener("pointerup", stopPointDrag);
+    document.removeEventListener("pointercancel", stopPointDrag);
+}
+function positionSelectionBox(point) {
+    selectionBoxHtml.style.width = `${point.time * 100}%`;
+    selectionBoxHtml.style.height = `${point.value * 100}%`;
+}
+function onDocumentPointerDown(event) {
+    if (selectedPoint && selectedPoint.htmlElement.contains(event.target)) {
+        return;
+    }
+    if (event.target.closest(".graph-button")) return;
+    unselectPoint();
+}
+function selectPoint(point) {
+    selectedPoint = point;
+
+    const htmlElement = point.htmlElement;
+
+    document.addEventListener("pointermove", dragPoint);
+    document.addEventListener("pointerup", stopPointDrag);
+    document.addEventListener("pointercancel", stopPointDrag);
+
+    setTimeout(() => {
+        document.addEventListener("pointerdown", onDocumentPointerDown);
+    }, 0);
+
+    htmlElement.classList.add("graph-point-selected");
+
+    selectionBoxHtml.style.display = "block";
+    positionSelectionBox(point);
+}
+function unselectPoint() {
+    if (!selectPoint) return;
+
+    const htmlElement = selectedPoint.htmlElement;
+
+    htmlElement.classList.remove("graph-point-selected");
+    selectionBoxHtml.style.display = "none";
+
+    document.removeEventListener("pointerdown", unselectPoint);
+}
+function changePointTimeAndValue(point, time, value) {
+    const pointHtml = point.htmlElement
+
+    point.time = time;
+    point.value = value;
+
+    pointHtml.style.left = `${time * 100}%`;
+    pointHtml.style.top = `${(1 - value) * 100}%`;
+
+    if (point == selectedPoint) {
+        positionSelectionBox(point);
+    }
+}
+function createPoint(time, value, pointType) {
+    const pointHtml = document.createElement("div");
+    pointHtml.style.left = `${time * 100}%`;
+    pointHtml.style.top = `${(1 - value) * 100}%`;
+    pointHtml.className = "graph-point";
+
+    if (pointType == "control") {
+        pointHtml.classList.add("graph-control-point");
+    }
+
+    canvasHtml.appendChild(pointHtml);
+
+    let point = {
+        time: time,
+        value: value,
+        htmlElement: pointHtml,
+        curveWhereSelfIs0: null,
+        curveWhereSelfIs1: null,
+        controlLineHtml: null,
+    }
+
+    pointHtml.addEventListener("pointerdown", () => {
+        selectPoint(point);
+    })
+    return point;
+}
+function drawLine(xy1, xy2, lineType) {
+    let x1 = xy1.x;
+    let x2 = xy2.x;
+    let y1 = 1 - xy1.y;
+    let y2 = 1 - xy2.y;
+
+    let midX = (x2 + x1) / 2;
+    let midY = (y2 + y1) / 2;
+
+    let dx = x2 - x1;
+    let dy = y2 - y1;
+
+    let ratio = canvasHtml.clientWidth / canvasHtml.clientHeight;
+
+    let width = Math.hypot(dx, dy / ratio);
+    let rotation = Math.atan2(dy, dx * ratio);
+
+    const lineHtml = document.createElement("div");
+    lineHtml.className = "graph-line";
+
+    lineHtml.style.left = `${midX * 100}%`;
+    lineHtml.style.top = `${midY * 100}%`;
+    lineHtml.style.width = `calc(${width * 100}% + 2px)`; // a few pixels are added to the width
+    lineHtml.style.transform = `translate(-50%, -50%) rotate(${rotation}rad)`;
+
+    if (lineType == "control") {
+        lineHtml.classList.add("graph-control-line");
+    }
+
+    canvasHtml.appendChild(lineHtml);
+
+    return lineHtml;
+}
+function createCurve(p0, p1, c0, c1) {
+    const linesHtml = [];
+
+    let prevXY = pointToXY(p0);
+    for (let i = 1; i < samples + 1; i++) {
+        let t = i / samples;
+        let xy1 = lerp2d(pointToXY(p0), pointToXY(c0), t);
+        let xy2 = lerp2d(pointToXY(c0), pointToXY(c1), t);
+        let xy3 = lerp2d(pointToXY(c1), pointToXY(p1), t);
+        let xy4 = lerp2d(xy1, xy2, t);
+        let xy5 = lerp2d(xy2, xy3, t);
+        let nextXY = lerp2d(xy4, xy5, t);
+
+        const lineHtml = drawLine(prevXY, nextXY, "segment");
+        linesHtml.push(lineHtml);
+        prevXY = nextXY;
+    }
+
+    const curve = {
+        p0: p0,
+        p1: p1,
+        c0: c0,
+        c1: c1,
+        linesHtml: linesHtml,
+    }
+
+    let c0Line = drawLine(pointToXY(p0), pointToXY(c0), "control");
+    let c1Line = drawLine(pointToXY(p1), pointToXY(c1), "control");
+
+    p0.curveWhereSelfIs0 = curve;
+    p1.curveWhereSelfIs1 = curve;
+    c0.curveWhereSelfIs0 = curve;
+    c1.curveWhereSelfIs1 = curve;
+    c0.controlLineHtml = c0Line;
+    c1.controlLineHtml = c1Line;
+
+    return curve;
+}
+function createFirstCurve() {
+    let p0 = createPoint(0, 0, "point");
+    let p1 = createPoint(1, 1, "point");
+
+    let c0pos = lerp2d(pointToXY(p0), pointToXY(p1), .3);
+    let c1pos = lerp2d(pointToXY(p0), pointToXY(p1), .7);
+
+    let c0 = createPoint(c0pos.x, c0pos.y, "control");
+    let c1 = createPoint(c1pos.x, c1pos.y, "control");
+
+    return createCurve(p0, p1, c0, c1);
+}
+let firstCurve = createFirstCurve();
+
+inputValueHtml.addEventListener("keydown", (event) => {
+    if (!selectedPoint) return;
+    if (event.key === "Enter") {
+        changePointTimeAndValue(selectedPoint, selectedPoint.time, inputValueHtml.value);
+    }
+})

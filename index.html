@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="stylesheet" href="style_graph_curves.css">
+    <link rel="stylesheet" href="style_graph_toolbar.css">
+    <link rel="stylesheet" href="style_graph_grid.css">
+    <link rel="stylesheet" href="style_graph.css">
+    <link rel="stylesheet" href="style_header.css">
+    <link rel="stylesheet" href="styles.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Jockey+One&display=swap" rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bezier Editor</title>
+</head>
+
+<body>
+    <header>
+        <span class="header-title">BEZIER EDITOR</span>
+        <button class="header-introduction">
+            Introduction
+            <img src="images/arrow_diagonal.svg" alt="diagonal arrow">
+        </button>
+        <button class="header-catalog">
+            Catalog
+            <img src="images/arrow_diagonal.svg" alt="diagonal arrow">
+        </button>
+        <button class="header-help">
+            Help
+            <img src="images/arrow_vertical.svg" alt="vertical arrow">
+        </button>
+
+        <button class="header-signup">
+            Sign-up
+            <img src="images/arrow_vertical.svg" alt="vertical arrow">
+        </button>
+        <button class="header-login">
+            Log-in
+            <img src="images/arrow_vertical.svg" alt="vertical arrow">
+        </button>
+    </header>
+    <main>
+        <div class="graph-editor">
+            <div class="toolbar">
+                <img class="toolbar-corner-left" src="images/graph_corner.svg">
+                <div class="toolbar-main-background">
+                    <div class="toolbar-main">
+                        <button class="graph-button graph-button-add">Add</button>
+                        <button class="graph-button graph-button-remove">Remove</button>
+                        <button class="graph-button graph-button-export">Export</button>
+                        <button class="graph-button graph-button-history">History</button>
+
+                        <label class="graph-button graph-input-value">
+                            <span>Value</span>
+                            <input type="text" value="">
+                        </label>
+                        <label class="graph-button graph-input-time">
+                            <span>Time</span>
+                            <input type="text" value="">
+                        </label>
+                        <label class="graph-button graph-input-samples">
+                            <span>Samples</span>
+                            <input type="text" value="10000">
+                        </label>
+                    </div>
+                </div>
+                <img class="toolbar-corner-right" src="images/graph_corner.svg">
+            </div>
+            <div class="graph-canvas-background">
+                <div class="graph-canvas-visible">
+                    <span class="graph-vertical-label">Value</span>
+                    <span class="graph-horizontal-label">Time</span>
+
+                    <div class="graph-grid-elements">
+                        <span class="graph-column-tick">0</span>
+                        <span class="graph-column-tick">0.25</span>
+                        <span class="graph-column-tick">0.25</span>
+                        <span class="graph-column-tick">0.5</span>
+                        <span class="graph-column-tick">0.75</span>
+                        <span class="graph-column-tick">0.75</span>
+                        <span class="graph-column-tick">1</span>
+                    </div>
+                    <div class="graph-grid-elements">
+                        <div class="graph-column-tick-line"></div>
+                        <div class="graph-column-tick-line"></div>
+                        <div class="graph-column-tick-line"></div>
+                        <div class="graph-column-tick-line"></div>
+                        <div class="graph-column-tick-line"></div>
+                        <div class="graph-column-tick-line"></div>
+                        <div class="graph-column-tick-line"></div>
+                    </div>
+                    <div class="graph-grid-elements">
+                        <span class="graph-row-tick">0</span>
+                        <span class="graph-row-tick">0.25</span>
+                        <span class="graph-row-tick">0.25</span>
+                        <span class="graph-row-tick">0.5</span>
+                        <span class="graph-row-tick">0.75</span>
+                        <span class="graph-row-tick">0.75</span>
+                        <span class="graph-row-tick">1</span>
+                    </div>
+                    <div class="graph-grid-elements">
+                        <div class="graph-row-tick-line"></div>
+                        <div class="graph-row-tick-line"></div>
+                        <div class="graph-row-tick-line"></div>
+                        <div class="graph-row-tick-line"></div>
+                        <div class="graph-row-tick-line"></div>
+                        <div class="graph-row-tick-line"></div>
+                        <div class="graph-row-tick-line"></div>
+                    </div>
+                </div>
+                <div class="graph-canvas">
+                    <div class="graph-grid-elements">
+                        <div class="graph-column-grid-line"></div>
+                        <div class="graph-column-grid-line"></div>
+                        <div class="graph-column-grid-line"></div>
+                        <div class="graph-column-grid-line"></div>
+                        <div class="graph-column-grid-line"></div>
+                        <div class="graph-column-grid-line"></div>
+                        <div class="graph-column-grid-line"></div>
+                    </div>
+                    <div class="graph-grid-elements">
+                        <div class="graph-row-grid-line"></div>
+                        <div class="graph-row-grid-line"></div>
+                        <div class="graph-row-grid-line"></div>
+                        <div class="graph-row-grid-line"></div>
+                        <div class="graph-row-grid-line"></div>
+                        <div class="graph-row-grid-line"></div>
+                        <div class="graph-row-grid-line"></div>
+                    </div>
+                    <div class="graph-point-selection-box"></div>
+                    <div class="graph-canvas-curves"></div>
+                </div>
+            </div>
+        </div>
+        <!-- <div class="history">
+            <div class="toolbar">
+        </div> -->
+    </main>
+    <script src="graph_grid.js"></script>
+    <script src="graph_curves.js"></script>
+</body>
+
+</html>

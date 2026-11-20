@@ -1,0 +1,83 @@
+.graph-column-tick {
+    position: absolute;
+    color: #aaa;
+    font-size: 1.4rem;
+    right: calc(100% + 8px + 4px);
+    transform: translateY(50%);
+}
+
+.graph-column-tick-line {
+    position: absolute;
+    background: #aaa;
+    height: 4px;
+    width: 12px;
+    left: -8px;
+    transform: translateY(50%);
+    z-index: 2;
+}
+
+.graph-column-grid-line {
+    position: absolute;
+    background: #444;
+    height: 4px;
+    width: 100%;
+    left: 0;
+    transform: translateY(50%);
+}
+
+.graph-row-tick {
+    position: absolute;
+    color: #aaa;
+    font-size: 1.4rem;
+    top: calc(100% + 8px);
+    transform: translateX(-50%);
+}
+
+.graph-row-tick-line {
+    position: absolute;
+    background: #aaa;
+    height: 12px;
+    width: 4px;
+    bottom: -8px;
+    transform: translateX(-50%);
+    z-index: 2;
+}
+
+.graph-row-grid-line {
+    position: absolute;
+    background: #444;
+    height: 100%;
+    width: 4px;
+    bottom: 0;
+    transform: translateX(-50%);
+}
+
+.graph-grid-elements>.graph-row-tick-line:first-child,
+.graph-grid-elements>.graph-column-tick-line:first-child,
+.graph-grid-elements>.graph-row-tick-line:last-child,
+.graph-grid-elements>.graph-column-tick-line:last-child {
+    display: none;
+}
+
+.graph-grid-tick-big {
+    font-size: 1.8rem;
+}
+
+.graph-vertical-label,
+.graph-horizontal-label {
+    position: absolute;
+    font-size: 1.8rem;
+    color: #ccc;
+}
+
+.graph-vertical-label {
+    left: -70px;
+    top: 50%;
+    transform: translate(-50%, -50%) rotate(-90deg);
+}
+
+.graph-horizontal-label {
+    bottom: -80px;
+    left: 50%;
+    transform: translateX(-50%);
+}
