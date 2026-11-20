@@ -2,10 +2,16 @@ const canvasHtml = document.querySelector(".graph-canvas-curves");
 const selectionBoxHtml = document.querySelector(".graph-point-selection-box");
 const inputValueHtml = document.querySelector(".graph-input-value input");
 const inputTimeHtml = document.querySelector(".graph-input-time input");
-const samples = 20;
+const graphCurves = [];
+let samples = 20;
 
 let selectedPoint;
 
+function decimalPlaces(value, maxDecimal) {
+    maxDecimal = Math.pow(10, maxDecimal);
+    
+    return Math.round(value * maxDecimal) / maxDecimal;
+}
 function clamp(value, min, max) {
     return Math.min(Math.max(value, min), max);
 }
@@ -101,20 +107,25 @@ function selectPoint(point) {
     selectionBoxHtml.style.display = "block";
     positionSelectionBox(point);
 
-    let curveWhereSelfIs0 = point.curveWhereSelfIs0;
-    let curveWhereSelfIs1 = point.curveWhereSelfIs1;
-
     showControlPointAndLine(point, true);
 }
 function redrawCurve(curve) {
-    curve.linesHtml.forEach(lineHtml => {
-        lineHtml.remove();
-    });
-
     curve.c0.controlLineHtml.remove();
     curve.c1.controlLineHtml.remove();
 
-    return createCurve(curve.p0, curve.p1, curve.c0, curve.c1);
+    const newCurve = createCurve(curve.p0, curve.p1, curve.c0, curve.c1);
+    removeCurve(curve);
+    return newCurve;
+}
+function pointToInputValue(point) {
+    let time = Number(point.time);
+    let value = Number(point.value);
+
+    time = decimalPlaces(time, 3);
+    value = decimalPlaces(value, 3);
+
+    inputTimeHtml.value = time;
+    inputValueHtml.value = value;
 }
 function changePointTimeAndValue(point, time, value) {
     const pointHtml = point.htmlElement
@@ -127,6 +138,8 @@ function changePointTimeAndValue(point, time, value) {
 
     if (point == selectedPoint) {
         positionSelectionBox(point);
+
+        pointToInputValue(point);
     }
 
     if (point.curveWhereSelfIs0) {
@@ -195,8 +208,18 @@ function drawLine(xy1, xy2, lineType) {
 
     return lineHtml;
 }
+function removeCurve(curve) {
+    curve.linesHtml.forEach(lineHtml => {
+        lineHtml.remove();
+    });
+
+    Object.keys(curve).forEach(key => delete curve[key]);
+    
+    graphCurves.splice(graphCurves.indexOf(curve), 1);
+}
 function createCurve(p0, p1, c0, c1) {
     const linesHtml = [];
+    
 
     let prevXY = pointToXY(p0);
     for (let i = 1; i < samples + 1; i++) {
@@ -236,6 +259,8 @@ function createCurve(p0, p1, c0, c1) {
         c1.controlLineHtml.style.display = "block";
     }
 
+    graphCurves.push(curve);
+
     return curve;
 }
 function createFirstCurve() {
@@ -255,12 +280,24 @@ let firstCurve = createFirstCurve();
 inputValueHtml.addEventListener("keydown", (event) => {
     if (!selectedPoint) return;
     if (event.key === "Enter") {
-        changePointTimeAndValue(selectedPoint, selectedPoint.time, inputValueHtml.value);
+        changePointTimeAndValue(selectedPoint, selectedPoint.time, Number(inputValueHtml.value));
     }
 })
 inputTimeHtml.addEventListener("keydown", (event) => {
     if (!selectedPoint) return;
     if (event.key === "Enter") {
-        changePointTimeAndValue(selectedPoint, selectedPoint.time, inputTimeHtml.value);
+        changePointTimeAndValue(selectedPoint, Number(inputTimeHtml.value), selectedPoint.value);
     }
 })
+
+const observer = new ResizeObserver((entries) => {
+    for (const entry of entries) {
+        const { width, height } = entry.contentRect;
+
+        graphCurves.forEach(curve => {
+            redrawCurve(curve);
+        });
+    }
+})
+
+observer.observe(canvasHtml);
