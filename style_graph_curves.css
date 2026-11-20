@@ -30,6 +30,7 @@
 .graph-control-point {
     background: #60A5FF;
     border-radius: 100%;
+    display: none;
 }
 
 .graph-line {
@@ -45,4 +46,5 @@
     background: #3871BC;
     z-index: 2;
     height: 2px;
+    display: none;
 }

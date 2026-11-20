@@ -21,16 +21,6 @@ function lerp2d(xy1, xy2, t) {
 function pointToXY(point) {
     return { x: point.time, y: point.value }
 }
-function redrawCurve(curve) {
-    curve.linesHtml.forEach(lineHtml => {
-        lineHtml.remove();
-    });
-
-    curve.c0.controlLineHtml.remove();
-    curve.c1.controlLineHtml.remove();
-
-    return createCurve(curve.p0, curve.p1, curve.c0, curve.c1);
-}
 function dragPoint(mouse) {
     const rect = canvasHtml.getBoundingClientRect();
 
@@ -44,13 +34,6 @@ function dragPoint(mouse) {
     const time = mouseX;
 
     changePointTimeAndValue(selectedPoint, time, value);
-
-    if (selectedPoint.curveWhereSelfIs0) {
-        redrawCurve(selectedPoint.curveWhereSelfIs0)
-    }
-    if (selectedPoint.curveWhereSelfIs1) {
-        redrawCurve(selectedPoint.curveWhereSelfIs1)
-    }
 }
 function stopPointDrag() {
     document.removeEventListener("pointermove", dragPoint);
@@ -96,6 +79,16 @@ function unselectPoint() {
 
     document.removeEventListener("pointerdown", unselectPoint);
 }
+function redrawCurve(curve) {
+    curve.linesHtml.forEach(lineHtml => {
+        lineHtml.remove();
+    });
+
+    curve.c0.controlLineHtml.remove();
+    curve.c1.controlLineHtml.remove();
+
+    return createCurve(curve.p0, curve.p1, curve.c0, curve.c1);
+}
 function changePointTimeAndValue(point, time, value) {
     const pointHtml = point.htmlElement
 
@@ -107,6 +100,13 @@ function changePointTimeAndValue(point, time, value) {
 
     if (point == selectedPoint) {
         positionSelectionBox(point);
+    }
+
+    if (point.curveWhereSelfIs0) {
+        redrawCurve(point.curveWhereSelfIs0)
+    }
+    if (point.curveWhereSelfIs1) {
+        redrawCurve(point.curveWhereSelfIs1)
     }
 }
 function createPoint(time, value, pointType) {
@@ -210,8 +210,8 @@ function createFirstCurve() {
     let p0 = createPoint(0, 0, "point");
     let p1 = createPoint(1, 1, "point");
 
-    let c0pos = lerp2d(pointToXY(p0), pointToXY(p1), .3);
-    let c1pos = lerp2d(pointToXY(p0), pointToXY(p1), .7);
+    let c0pos = lerp2d(pointToXY(p0), pointToXY(p1), .2);
+    let c1pos = lerp2d(pointToXY(p0), pointToXY(p1), .8);
 
     let c0 = createPoint(c0pos.x, c0pos.y, "control");
     let c1 = createPoint(c1pos.x, c1pos.y, "control");
@@ -224,5 +224,11 @@ inputValueHtml.addEventListener("keydown", (event) => {
     if (!selectedPoint) return;
     if (event.key === "Enter") {
         changePointTimeAndValue(selectedPoint, selectedPoint.time, inputValueHtml.value);
+    }
+})
+inputTimeHtml.addEventListener("keydown", (event) => {
+    if (!selectedPoint) return;
+    if (event.key === "Enter") {
+        changePointTimeAndValue(selectedPoint, selectedPoint.time, inputTimeHtml.value);
     }
 })
