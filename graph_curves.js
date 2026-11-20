@@ -27,7 +27,7 @@ function dragPoint(mouse) {
     let mouseX = (mouse.clientX - rect.x) / canvasHtml.clientWidth;
     let mouseY = (mouse.clientY - rect.y) / canvasHtml.clientHeight;
 
-    mouseX = clamp(mouseX, 0, 1);
+    mouseX = clamp(mouseX, 0, 1); // remove both clamps once the editor can be moved and/or zoomed around
     mouseY = clamp(mouseY, 0, 1);
 
     const value = 1 - mouseY;
@@ -44,14 +44,46 @@ function positionSelectionBox(point) {
     selectionBoxHtml.style.width = `${point.time * 100}%`;
     selectionBoxHtml.style.height = `${point.value * 100}%`;
 }
-function onDocumentPointerDown(event) {
-    if (selectedPoint && selectedPoint.htmlElement.contains(event.target)) {
-        return;
+function showControlPointAndLine(point, show) {
+    let curveWhereSelfIs0 = selectedPoint.curveWhereSelfIs0;
+    let curveWhereSelfIs1 = selectedPoint.curveWhereSelfIs1;
+
+    let displayStyle = show ? "block" : "none";
+
+    if (curveWhereSelfIs0) {
+        curveWhereSelfIs0.c0.htmlElement.style.display = displayStyle;
+        curveWhereSelfIs0.c1.htmlElement.style.display = displayStyle;
+        curveWhereSelfIs0.c0.controlLineHtml.style.display = displayStyle;
+        curveWhereSelfIs0.c1.controlLineHtml.style.display = displayStyle;
     }
+    if (curveWhereSelfIs1) {
+        curveWhereSelfIs1.c0.htmlElement.style.display = displayStyle;
+        curveWhereSelfIs1.c1.htmlElement.style.display = displayStyle;
+        curveWhereSelfIs1.c0.controlLineHtml.style.display = displayStyle;
+        curveWhereSelfIs1.c1.controlLineHtml.style.display = displayStyle;
+    }
+}
+function onDocumentPointerDown(event) {
+    if (selectedPoint && selectedPoint.htmlElement.contains(event.target)) return;
     if (event.target.closest(".graph-button")) return;
+
     unselectPoint();
 }
+function unselectPoint() {
+    if (!selectedPoint) return;
+
+    const htmlElement = selectedPoint.htmlElement;
+
+    htmlElement.classList.remove("graph-point-selected");
+    selectionBoxHtml.style.display = "none";
+
+    document.removeEventListener("pointerdown", onDocumentPointerDown);
+
+    showControlPointAndLine(selectedPoint, false);
+}
 function selectPoint(point) {
+    if (selectedPoint) unselectPoint();
+
     selectedPoint = point;
 
     const htmlElement = point.htmlElement;
@@ -68,16 +100,11 @@ function selectPoint(point) {
 
     selectionBoxHtml.style.display = "block";
     positionSelectionBox(point);
-}
-function unselectPoint() {
-    if (!selectPoint) return;
 
-    const htmlElement = selectedPoint.htmlElement;
+    let curveWhereSelfIs0 = point.curveWhereSelfIs0;
+    let curveWhereSelfIs1 = point.curveWhereSelfIs1;
 
-    htmlElement.classList.remove("graph-point-selected");
-    selectionBoxHtml.style.display = "none";
-
-    document.removeEventListener("pointerdown", unselectPoint);
+    showControlPointAndLine(point, true);
 }
 function redrawCurve(curve) {
     curve.linesHtml.forEach(lineHtml => {
@@ -203,6 +230,11 @@ function createCurve(p0, p1, c0, c1) {
     c1.curveWhereSelfIs1 = curve;
     c0.controlLineHtml = c0Line;
     c1.controlLineHtml = c1Line;
+
+    if (selectedPoint == p0 || selectedPoint == p1 || selectedPoint == c0 || selectedPoint == c1) {
+        c0.controlLineHtml.style.display = "block";
+        c1.controlLineHtml.style.display = "block";
+    }
 
     return curve;
 }
