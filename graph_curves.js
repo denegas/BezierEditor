@@ -1,10 +1,16 @@
 const canvasHtml = document.querySelector('.graph-canvas-curves');
+const mainCanvasHtml = document.querySelector('.graph-canvas');
 const selectionBoxHtml = document.querySelector('.graph-point-selection-box');
 const inputValueHtml = document.querySelector('.graph-input-value input');
 const inputTimeHtml = document.querySelector('.graph-input-time input');
 const inputSamplesHtml = document.querySelector('.graph-input-samples input');
 const graphCurves = [];
 const defaultSampleCount = 20;
+
+const dragCanvasData = {
+    mouseXY: { x: 0, y: 0 },
+    canvasXY: { x: 0, y: 0 },
+}
 
 let sampleCount;
 let selectedPoint;
@@ -29,14 +35,14 @@ function lerp2d(xy1, xy2, t) {
 function pointToXY(point) {
     return { x: point.time, y: point.value }
 }
-function dragPoint(mouse) {
+function dragPoint(event) {
     const rect = canvasHtml.getBoundingClientRect();
 
-    let mouseX = (mouse.clientX - rect.x) / canvasHtml.clientWidth;
-    let mouseY = (mouse.clientY - rect.y) / canvasHtml.clientHeight;
+    let mouseX = (event.clientX - rect.x) / canvasHtml.clientWidth;
+    let mouseY = (event.clientY - rect.y) / canvasHtml.clientHeight;
 
-    mouseX = clamp(mouseX, 0, 1); // remove both clamps once the editor can be moved and/or zoomed around
-    mouseY = clamp(mouseY, 0, 1);
+    //mouseX = clamp(mouseX, 0, 1); // remove both clamps once the editor can be moved and/or zoomed around
+    //mouseY = clamp(mouseY, 0, 1);
 
     const value = 1 - mouseY;
     const time = mouseX;
@@ -90,7 +96,7 @@ function unselectPoint() {
 
     inputTimeHtml.value = '';
     inputValueHtml.value = '';
-    
+
     inputTimeHtml.readOnly = true;
     inputValueHtml.readOnly = true;
 
@@ -115,7 +121,7 @@ function selectPoint(point) {
 
     inputTimeHtml.readOnly = false;
     inputValueHtml.readOnly = false;
-    
+
     setTimeout(() => {
         document.addEventListener('pointerdown', onDocumentPointerDown);
     }, 0);
@@ -285,6 +291,22 @@ function redrawGraph() {
         redrawCurve(curve);
     });
 }
+function stopCanvasDrag() {
+    document.removeEventListener('mousemove', dragCanvas);
+    document.removeEventListener('mouseup', stopCanvasDrag);
+}
+function dragCanvas(event) {
+    const rect = mainCanvasHtml.getBoundingClientRect();
+
+    let mouseDeltaX = event.clientX - dragCanvasData.mouseXY.x;
+    let mouseDeltaY = event.clientY - dragCanvasData.mouseXY.y;
+
+    let posX = dragCanvasData.canvasXY.x + (mouseDeltaX / rect.width) * 100;
+    let posY = dragCanvasData.canvasXY.y + (mouseDeltaY / rect.height) * 100;
+
+    canvasHtml.style.left = `${posX}%`;
+    canvasHtml.style.top = `${posY}%`;
+}
 function createFirstCurve() {
     let p0 = createPoint(0, 0, 'point');
     let p1 = createPoint(1, 1, 'point');
@@ -301,6 +323,17 @@ function createFirstCurve() {
 setSamples(defaultSampleCount);
 createFirstCurve();
 
+mainCanvasHtml.addEventListener('mousedown', (event) => {
+    dragCanvasData.mouseXY.x = event.clientX;
+    dragCanvasData.mouseXY.y = event.clientY;
+    dragCanvasData.canvasXY.x = parseFloat(canvasHtml.style.left) || 0;
+    dragCanvasData.canvasXY.y = parseFloat(canvasHtml.style.top) || 0;
+
+    if (event.button === 1) {
+        document.addEventListener('mousemove', dragCanvas);
+        document.addEventListener('mouseup', stopCanvasDrag)
+    }
+})
 inputValueHtml.addEventListener('keydown', (event) => {
     if (!selectedPoint) return;
     if (event.key === 'Enter') {

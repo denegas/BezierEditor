@@ -17,6 +17,7 @@
 }
 
 .graph-canvas {
+    position: absolute;
     overflow: clip;
 }
 
@@ -28,6 +29,7 @@
 }
 
 .graph-canvas-curves {
+    position: absolute;
     height: 100%;
     width: 100%;
 }
