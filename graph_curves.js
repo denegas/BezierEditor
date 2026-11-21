@@ -15,6 +15,10 @@ const dragCanvasData = {
 let sampleCount;
 let selectedPoint;
 
+function isNumericString(str) {
+    if (typeof str !== 'string') return false;
+    return str.trim() !== '' && Number.isFinite(Number(str));
+}
 function decimalPlaces(value, maxDecimal) {
     maxDecimal = Math.pow(10, maxDecimal);
 
@@ -165,6 +169,35 @@ function changePointTimeAndValue(point, time, value) {
         redrawCurve(point.curveWhereSelfIs1)
     }
 }
+function changePointTimeAndValueFromInput(inputType) {
+    let time;
+    let value;
+
+    if (inputType == 'time') {
+        let timeStr = inputTimeHtml.value;
+
+        if (!isNumericString(timeStr)) {
+            alert("Incorrect 'time' input");
+            return;
+        }
+        
+        value = selectedPoint.value;
+        time = Number(timeStr);
+    }
+    if (inputType == 'value') {
+        let valueStr = inputValueHtml.value;
+
+        if (!isNumericString(valueStr)) {
+            alert("Incorrect 'value' input");
+            return;
+        }
+        
+        time = selectedPoint.time;
+        value = Number(valueStr);
+    }
+
+    changePointTimeAndValue(selectedPoint, time, value);
+}
 function createPoint(time, value, pointType) {
     const pointHtml = document.createElement('div');
     pointHtml.style.left = `${time * 100}%`;
@@ -235,7 +268,6 @@ function removeCurve(curve) {
 }
 function createCurve(p0, p1, c0, c1) {
     const linesHtml = [];
-
 
     let prevXY = pointToXY(p0);
     for (let i = 1; i < sampleCount + 1; i++) {
@@ -334,16 +366,16 @@ mainCanvasHtml.addEventListener('mousedown', (event) => {
         document.addEventListener('mouseup', stopCanvasDrag)
     }
 })
-inputValueHtml.addEventListener('keydown', (event) => {
-    if (!selectedPoint) return;
-    if (event.key === 'Enter') {
-        changePointTimeAndValue(selectedPoint, selectedPoint.time, Number(inputValueHtml.value));
-    }
-})
 inputTimeHtml.addEventListener('keydown', (event) => {
     if (!selectedPoint) return;
     if (event.key === 'Enter') {
-        changePointTimeAndValue(selectedPoint, Number(inputTimeHtml.value), selectedPoint.value);
+        changePointTimeAndValueFromInput('time');
+    }
+})
+inputValueHtml.addEventListener('keydown', (event) => {
+    if (!selectedPoint) return;
+    if (event.key === 'Enter') {
+        changePointTimeAndValueFromInput('value');
     }
 })
 inputSamplesHtml.addEventListener('keydown', (event) => {
