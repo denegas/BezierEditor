@@ -24,14 +24,14 @@ export default class Curve {
         this.c0 = c0;
         this.c1 = c1;
         this.samples = samples;
-        
+
         this.p0.curveAs0 = this;
         this.p1.curveAs1 = this;
         this.c0.curveAs0 = this;
         this.c1.curveAs1 = this;
         this.c0.controlLineHtml = this.createLine('control');
         this.c1.controlLineHtml = this.createLine('control');
-        
+
         for (let i = 0; i < samples; i++) {
             const lineHtml = this.createLine();
             this.#htmlLines.push(lineHtml);
@@ -40,7 +40,24 @@ export default class Curve {
         this.draw();
     }
     draw(samples) {
-        this.samples = samples ? samples : this.samples;
+        if (samples) {
+            const sampleDifference = samples - this.samples;
+            const iterations = Math.abs(sampleDifference);
+
+            if (sampleDifference > 0) {
+                for (let i = 0; i < iterations; i++) {
+                    const lineHtml = this.createLine();
+                    this.#htmlLines.push(lineHtml);
+                }
+            }
+            else if (sampleDifference < 0) {
+                for (let i = 0; i < iterations; i++) {
+                    const lineHtml = this.#htmlLines.pop();
+                    lineHtml.remove();
+                }
+            }
+            this.samples = samples;
+        }
 
         let prevXY = this.p0;
         for (let i = 0; i < this.samples; i++) {
@@ -53,7 +70,7 @@ export default class Curve {
             let nextXY = lerp2d(xy4, xy5, t);
 
             const lineHtml = this.#htmlLines[i];
-            
+
             this.drawLine(lineHtml, prevXY, nextXY);
             prevXY = nextXY;
         }
@@ -69,7 +86,7 @@ export default class Curve {
         if (lineType === 'control') {
             lineHtml.classList.add('graph-control-line');
         }
-        
+
         canvasHtml.appendChild(lineHtml);
 
         return lineHtml;

@@ -36,4 +36,8 @@ export default class Point {
         this.curveAs0?.draw();
         this.curveAs1?.draw();
     }
+    showControlPointAndLine(show) {
+        this.htmlElement.style.display = show ? 'block' : 'none';
+        this.controlLineHtml.style.display = show ? 'block' : 'none';
+    }
 }

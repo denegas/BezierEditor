@@ -9,12 +9,14 @@ const inputSamplesHtml = document.querySelector('.graph-input-samples input');
 const canvasHtml = document.querySelector('.graph-canvas-curves')
 
 const curves = [];
+let selectedPoint;
+let sampleCount;
 
 function createPoint(x, y, pointType) {
     const point = new Point(x, y, pointType);
     const pointHtml = point.htmlElement;
 
-    pointHtml.addEventListener('pointerdown', () => selectionManager.selectPoint(point));
+    pointHtml.addEventListener('pointerdown', () => selectPoint(point));
 
     return point;
 }
@@ -53,3 +55,13 @@ inputSamplesHtml.addEventListener('keydown', (event) => {
         });
     }
 })
+const observer = new ResizeObserver((entries) => {
+    for (const entry of entries) {
+        const { width, height } = entry.contentRect;
+
+        curves.forEach(curve => {
+            curve.draw(toolbar.sampleCount);
+        });;
+    }
+})
+observer.observe(canvasHtml);
