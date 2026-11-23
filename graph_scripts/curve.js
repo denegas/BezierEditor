@@ -39,7 +39,9 @@ export default class Curve {
 
         this.draw();
     }
-    draw() {
+    draw(samples) {
+        this.samples = samples ? samples : this.samples;
+
         let prevXY = this.p0;
         for (let i = 0; i < this.samples; i++) {
             let t = (i + 1) / this.samples;

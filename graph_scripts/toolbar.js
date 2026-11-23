@@ -1,14 +1,13 @@
-import * as selectionManager from './selection.js'
-
 const inputValueHtml = document.querySelector('.graph-input-value input');
 const inputTimeHtml = document.querySelector('.graph-input-time input');
 const inputSamplesHtml = document.querySelector('.graph-input-samples input');
 
+export let sampleCount = 0;
 function isNumericString(str) {
     if (typeof str !== 'string') return false;
     return str.trim() !== '' && Number.isFinite(Number(str));
 }
-function inputPositionPoint(inputType) {
+export function inputPositionPoint(point, inputType) {
     let x;
     let y;
 
@@ -20,7 +19,7 @@ function inputPositionPoint(inputType) {
             return;
         }
 
-        y = selectionManager.selectedPoint.y;
+        y = point.y;
         x = Number(xStr);
     }
     else if (inputType == 'value') {
@@ -31,31 +30,24 @@ function inputPositionPoint(inputType) {
             return;
         }
 
-        x = selectionManager.selectedPoint.x;
+        x = point.x;
         y = Number(yStr);
     }
-    
-    selectionManager.selectedPoint.position(x, y);
-    selectionManager.positionSelectionBox();
-}
-function inputSetSamples() {
-    
-}
 
-inputTimeHtml.addEventListener('keydown', (event) => {
-    if (!selectionManager.selectedPoint) return;
-    if (event.key === 'Enter') {
-        inputPositionPoint('time');
+    point.position(x, y);
+}
+export function inputSetSamples() {
+    let samplesStr = inputSamplesHtml.value;
+
+    if (!isNumericString(samplesStr)) {
+        alert("Incorrect 'samples' input");
+        return;
     }
-})
-inputValueHtml.addEventListener('keydown', (event) => {
-    if (!selectionManager.selectedPoint) return;
-    if (event.key === 'Enter') {
-        inputPositionPoint('value');
-    }
-})
-inputSamplesHtml.addEventListener('keydown', (event) => {
-    if (event.key === 'Enter') {
-        setSamples(Number(inputSamplesHtml.value));
-    }
-})
+
+    setSamples(Number(samplesStr));
+}
+export function setSamples(samples) {
+    sampleCount = samples;
+
+    inputSamplesHtml.value = samples;
+}

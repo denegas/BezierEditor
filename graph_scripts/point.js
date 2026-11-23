@@ -1,5 +1,3 @@
-import * as selectionManager from "./selection.js";
-
 const canvasHtml = document.querySelector('.graph-canvas-curves');
 
 export default class Point {
@@ -27,10 +25,6 @@ export default class Point {
         }
         canvasHtml.appendChild(pointHtml);
         this.htmlElement = pointHtml;
-
-        pointHtml.addEventListener('pointerdown', () => {
-            selectionManager.selectPoint(this);
-        })
     }
     position(x, y) {
         this.x = x;
