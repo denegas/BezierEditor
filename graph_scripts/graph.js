@@ -1,29 +1,56 @@
+import Point from './point.js';
+const canvasHtml = document.querySelector('.graph-canvas-curves');
 const selectionBoxHtml = document.querySelector('.graph-point-selection-box');
 const inputValueHtml = document.querySelector('.graph-input-value input');
 const inputTimeHtml = document.querySelector('.graph-input-time input');
 const inputSamplesHtml = document.querySelector('.graph-input-samples input');
 
-const curves = [];
-let selectedPoint;
-let samplesCount;
+export const curves = [];
+export let selectedPoint;
+export let samplesCount;
 
-function selectPoint(point) {
+export function addCurve(curve) {
+    curves.push(curve);
+}
+export function selectPoint(point) {
     selectedPoint = point;
     selectionBoxHtml.display = 'block';
-    positionSelectionBox(point);
-    setInputValues(point);
+    showInputValues(true);
     showControlPointAndLine(point, true);
-}
-function unselectPoint() {
-    selectedPoint = null;
-    selectionBoxHtml.display = 'none';
-    hideInputValues();
-    showControlPointAndLine(point, false);
-}
-function dragPoint(point, newX, newY) {
     positionSelectionBox(point);
     setInputValues(point);
-    point.position(newX, newY);
+    enablePointDrag();
+}
+export function unselectPoint() {
+    if (!selectedPoint) return;
+    selectionBoxHtml.display = 'none';
+    showInputValues(false);
+    showControlPointAndLine(selectedPoint, false);
+    disablePointDrag();
+    selectedPoint = null;
+}
+function enablePointDrag() {
+    document.addEventListener('pointermove', dragPoint);
+    document.addEventListener('pointerup', disablePointDrag);
+    document.addEventListener('pointercancel', disablePointDrag);
+}
+function disablePointDrag() {
+    document.removeEventListener('pointermove', dragPoint);
+    document.removeEventListener('pointerup', disablePointDrag);
+    document.removeEventListener('pointercancel', disablePointDrag);
+}
+function dragPoint(event) {
+    const rect = canvasHtml.getBoundingClientRect();
+
+    let mouseX = (event.clientX - rect.x) / canvasHtml.clientWidth;
+    let mouseY = (event.clientY - rect.y) / canvasHtml.clientHeight;
+
+    const x = mouseX;
+    const y = 1 - mouseY;
+
+    selectedPoint.position(x, y);
+    positionSelectionBox(selectedPoint);
+    setInputValues(selectedPoint);
 }
 function redrawCurves() {
     curves.forEach(curve => {
@@ -35,7 +62,7 @@ function positionSelectionBox(point) {
     selectionBoxHtml.style.height = `${point.y * 100}%`;
 }
 function setInputValues(point) {
-    inputValueHtml.value = decimalPlaces(point.x, 3);
+    inputTimeHtml.value = decimalPlaces(point.x, 3);
     inputValueHtml.value = decimalPlaces(point.y, 3);
 }
 function setInputValuesUser() {
@@ -46,15 +73,15 @@ function setInputValuesUser() {
         alert("Incorrect 'time' input");
         return
     }
-    if (!isNumericString(valueStr)) {
+    else if (!isNumericString(valueStr)) {
         alert("Incorrect 'value' input");
         return
     }
 
-    const time = Number(timeStr);
-    const value = Number(valueStr);
+    const x = Number(timeStr);
+    const y = Number(valueStr);
 
-    selectedPoint.position(time, value);
+    selectedPoint.position(x, y);
     setInputValues(selectedPoint);
 }
 function setSamples(samples) {
@@ -67,18 +94,20 @@ function setSamplesUser() {
         alert("Incorrect 'samples' input");
         return
     }
-    
     const samples = Number(samplesStr);
     if (samples <= 0) {
         alert("'samples' must be greater than 0");
         return;
     }
-    
     setSamples(samples);
 }
-function hideInputValues() {
-    inputValueHtml.value = '';
-    inputValueHtml.value = '';
+function showInputValues(show) {
+    inputTimeHtml.readOnly = !show;
+    inputValueHtml.readOnly = !show;
+    if (!show) {
+        inputTimeHtml.value = '';
+        inputValueHtml.value = '';
+    }
 }
 function showControlPointAndLine(point, show) {
     const curveAs0 = point.curveAs0;
