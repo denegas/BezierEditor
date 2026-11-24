@@ -37,18 +37,3 @@ function positionAllGraphGridElements() {
 }
 
 positionAllGraphGridElements();
-
-// let graph = {
-//     curve: {
-//         p0: {time: 0, value: 0},
-//         p1: {time: 0.45, value: 0.6},
-//         c0: {time: 0.1, value: 1},
-//         c1: {time: 0.35, value: 0.5},
-//     },
-//     curve: {
-//         p0: {time: 0.45, value: 0.8},
-//         p1: {time: 1, value: 1},
-//         c0: {time: 0.75, value: .9},
-//         c1: {time: 0.8, value: 0.6},
-//     }
-// }
