@@ -1,4 +1,5 @@
 const canvasHtml = document.querySelector('.graph-canvas-curves');
+import * as graph from './graph.js';
 
 export default class Point {
     x = 0;
@@ -35,6 +36,25 @@ export default class Point {
         
         this.curveAs0?.draw();
         this.curveAs1?.draw();
+    }
+    select() {
+        graph.selectPoint(this);
+    unselect() {
+        graph.unselectPoint();
+    }
+    drag() {
+        const rect = canvasHtml.getBoundingClientRect();
+
+        let mouseX = (event.clientX - rect.x) / canvasHtml.clientWidth;
+        let mouseY = (event.clientY - rect.y) / canvasHtml.clientHeight;
+
+        //mouseX = clamp(mouseX, 0, 1); // remove both clamps once the editor can be moved and/or zoomed around
+        //mouseY = clamp(mouseY, 0, 1);
+
+        const x = mouseX
+        const y = 1 - mouseY;
+
+        graph.dragPoint(this, x, y);
     }
     showControlPointAndLine(show) {
         this.htmlElement.style.display = show ? 'block' : 'none';
