@@ -75,7 +75,7 @@ function positionSelectionBox(point) {
     const yDiff = (canvasRect.top - mainCanvasRect.top) / canvasRect.height;
 
     selectionBoxHtml.style.width = `${(point.x + xDiff) * 100}%`;
-    selectionBoxHtml.style.height = `${(point.y + Math.abs(yDiff)) * 100}%`;
+    selectionBoxHtml.style.height = `${(point.y - yDiff) * 100}%`;
 }
 function showInputValues(show) {
     inputTimeHtml.readOnly = !show;
@@ -153,7 +153,7 @@ function dragCanvas(event) {
     let posY = dragCanvasData.canvasXY.y + (mouseDeltaY / rect.height) * 100;
 
     canvasHtml.style.left = `${posX}%`;
-    canvasHtml.style.top = `${posY}%`;
+    // canvasHtml.style.top = `${posY}%`;
 }
 
 function decimalPlaces(value, maxDecimal) {
