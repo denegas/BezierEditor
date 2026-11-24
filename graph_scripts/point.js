@@ -1,5 +1,6 @@
 import * as graph from './graph.js';
 const canvasHtml = document.querySelector('.graph-canvas-curves');
+import * as graph from './graph.js';
 
 export default class Point {
     x = 0;
