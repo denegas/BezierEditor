@@ -51,13 +51,37 @@
     bottom: 0;
     transform: translateX(-50%);
 }
+/* 
+.graph-grid-row {
+    position: absolute;
+    width: 100%;
+    bottom: 0;
+    overflow-x: clip;
+    overflow-y: visible;
+}
 
-.graph-grid-elements>.graph-row-tick-line:first-child,
+.graph-grid-column {
+    position: absolute;
+    height: 100%;
+    left: 0;
+    overflow-x: visible;
+    overflow-y: clip;
+} */
+
+/* .graph-grid-elements>.graph-row-tick-line:first-child,
 .graph-grid-elements>.graph-column-tick-line:first-child,
 .graph-grid-elements>.graph-row-tick-line:last-child,
 .graph-grid-elements>.graph-column-tick-line:last-child {
     display: none;
+} */
+/* 
+.graph-grid-elements>.graph-row-tick-line:first-child {
+    height: 6px;
 }
+
+.graph-grid-elements>.graph-column-tick-line:first-child {
+    width: 6px;
+} */
 
 .graph-grid-tick-big {
     font-size: 1.8rem;
