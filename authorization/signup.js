@@ -97,7 +97,6 @@ function setCreate() {
                 email: emailValue,
                 password: passwordValue
             }
-            fetch()
         }
         else {
             alert(errorMsg);
