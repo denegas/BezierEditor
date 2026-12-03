@@ -69,15 +69,19 @@
     display: flex;
     flex-direction: column;
     gap: 8px;
+    padding: 4px;
+    box-sizing: border-box;
 }
 
 /* property */
 .property {
     display: flex;
+    height: 60px;
 }
 
 .property :is(label, input) {
     padding-left: 10px;
+    box-sizing: border-box;
 }
 
 .property:is(label, input, button),
@@ -95,6 +99,14 @@
 .property:is(button),
 .property :is(button) {
     cursor: pointer;
+    text-decoration: underline;
+    justify-content: center;
+}
+
+.property:is(button, label),
+.property :is(button, label) {
+    display: inline-flex;
+    align-items: center;
 }
 
 .property input::placeholder {
@@ -126,10 +138,11 @@
     padding: 0px 8px;
 
     height: 100%;
+    background: #000;
 }
 
 .property-password div button img {
-    width: 100%;
+    height: 100%;
 }
 
 .property-password div input {
@@ -141,6 +154,4 @@
 /* property button */
 .property-button {
     width: 100%;
-    display: inline-flex;
-    justify-content: center;
 }
