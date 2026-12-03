@@ -1,0 +1,146 @@
+.window {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    color: white;
+}
+
+/* toolbar */
+.toolbar {
+    display: flex;
+    width: 100%;
+    height: 40px;
+}
+
+.toolbar-corner-left,
+.toolbar-corner-right {
+    height: 75%;
+    align-self: flex-end;
+}
+
+.toolbar-corner-right {
+    transform: scaleX(-1);
+}
+
+.toolbar-main-background {
+    background: #222;
+    width: 100%;
+    height: 100%;
+    border-radius: 10px 10px 0 0;
+}
+
+.toolbar-main {
+    position: relative;
+    width: calc(100% - 16px);
+    left: 8px;
+    height: calc(100% - 8px);
+    bottom: -8px;
+}
+
+/* main window */
+.window-main-background {
+    height: 100%;
+    width: 100%;
+    background: #222;
+}
+
+.window-main {
+    position: relative;
+    height: calc(100% - 16px);
+    width: calc(100% - 16px);
+    left: 8px;
+    top: 8px;
+    background: #444;
+}
+
+/* some premade styles */
+/* title toolbar */
+.title-toolbar {
+    display: flex;
+    justify-content: center;
+}
+
+.title-toolbar span {
+    font-size: 1.5rem;
+}
+
+/* properties window */
+.window-properties {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* property */
+.property {
+    display: flex;
+}
+
+.property :is(label, input) {
+    padding-left: 10px;
+}
+
+.property:is(label, input, button),
+.property :is(label, input, button) {
+    color: white;
+    font-size: 1.5rem;
+}
+
+.property:is(button, input),
+.property :is(button, input) {
+    background: #333;
+    border: none;
+}
+
+.property:is(button),
+.property :is(button) {
+    cursor: pointer;
+}
+
+.property input::placeholder {
+    color: #777;
+}
+
+/* property text */
+.property-text label {
+    width: 50%;
+}
+
+.property-text input {
+    width: 50%;
+}
+
+/* property password */
+.property-password label {
+    width: 50%;
+}
+
+.property-password div {
+    width: 50%;
+    height: 100%;
+    display: flex;
+}
+
+.property-password div button {
+    border: none;
+    padding: 0px 8px;
+
+    height: 100%;
+}
+
+.property-password div button img {
+    width: 100%;
+}
+
+.property-password div input {
+    width: 100%;
+
+    color: white;
+}
+
+/* property button */
+.property-button {
+    width: 100%;
+    display: inline-flex;
+    justify-content: center;
+}
