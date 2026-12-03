@@ -36,7 +36,6 @@
 
 .toolbar-main {
     position: relative;
-    background: #333;
     width: calc(100% - (var(--window-thickness)) * 2); /* calc(100% - 16px) (analogy for the default 8px) */
     left: var(--window-thickness); /* 8px */
     height: calc(100% - var(--window-thickness)); /* calc(100% - 8px) */
@@ -71,92 +70,11 @@
     font-size: 1.5rem;
 }
 
-/* properties window */
+/* window properties */
 .window-properties {
     display: flex;
     flex-direction: column;
     gap: 8px;
     padding: 4px;
     box-sizing: border-box;
-}
-
-/* property */
-.property {
-    display: flex;
-    height: 40px;
-}
-
-.property :is(label, input) {
-    padding-left: 10px;
-    box-sizing: border-box;
-}
-
-.property:is(label, input, button),
-.property :is(label, input, button) {
-    color: white;
-    font-size: 1.5rem;
-    border-radius: 4px;
-}
-
-.property:is(button, input),
-.property :is(button, input) {
-    background: #333;
-    border: none;
-}
-
-.property:is(button),
-.property :is(button) {
-    cursor: pointer;
-    text-decoration: underline;
-    justify-content: center;
-}
-
-.property:is(button, label),
-.property :is(button, label) {
-    display: inline-flex;
-    align-items: center;
-}
-
-.property input::placeholder {
-    color: #777;
-}
-
-/* property text */
-.property-text label {
-    width: 50%;
-}
-
-.property-text input {
-    width: 50%;
-}
-
-/* property password */
-.property-password label {
-    width: 50%;
-}
-
-.property-password div {
-    width: 50%;
-    height: 100%;
-    display: flex;
-}
-
-.property-password div button {
-    padding: 0 8px;
-    height: 100%;
-    aspect-ratio: 1;
-}
-
-.property-password div button img {
-    width: 100%;
-}
-
-.property-password div input {
-    width: 100%;
-    color: white;
-}
-
-/* property button */
-.property-button {
-    width: 100%;
 }
