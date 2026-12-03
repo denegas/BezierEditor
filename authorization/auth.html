@@ -3,9 +3,9 @@
 
 <head>
     <link rel="stylesheet" href="../styles.css">
-    <link rel="stylesheet" href="style_auth.css">
     <link rel="stylesheet" href="style_window.css">
     <link rel="stylesheet" href="style_properties.css">
+    <link rel="stylesheet" href="style_auth.css">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,7 +16,7 @@
 </head>
 
 <body>
-    <div style="width: 30vw; left: 50%; top: 50%; transform: translate(-50%, -50%);" class="window">
+    <div class="window signup-window">
         <div class="toolbar">
             <img class="toolbar-corner-left" src="images/toolbar_corner_blue.svg">
             <div class="toolbar-main-background">
@@ -28,12 +28,12 @@
         </div>
         <div class="window-main-background">
             <div class="window-main window-properties">
-                <div class="property property-text">
+                <div class="property property-text signup-username">
                     <label>Username</label>
                     <input placeholder="username" type="text">
                 </div>
 
-                <div class="property property-password">
+                <div class="property property-password signup-password">
                     <label>Password</label>
                     <div>
                         <button>
@@ -43,16 +43,17 @@
                     </div>
                 </div>
 
-                <div class="property property-text">
+                <div class="property property-text signup-email">
                     <label>Email</label>
                     <input placeholder="mail@gmail.com" type="text">
                 </div>
                 
-                <button style="background: #318046" class="property property-button">Create account</button>
+                <button class="property property-button signup-create">Create account</button>
             </div>
         </div>
     </div>
     <script src="properties.js"></script>
+    <script src="auth.js"></script>
 </body>
 
 </html>
