@@ -91,6 +91,13 @@ function setCreate() {
 
         if (errorMsg === '') {
             alert(`Success\nUsername: ${usernameValue}\nPassword: ${passwordValue}\nEmail: ${emailValue}`);
+            
+            const userRequest = {
+                name: usernameValue,
+                email: emailValue,
+                password: passwordValue
+            }
+            fetch()
         }
         else {
             alert(errorMsg);
