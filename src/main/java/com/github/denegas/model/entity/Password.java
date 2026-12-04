@@ -2,9 +2,11 @@ package com.github.denegas.model.entity;
 
 import jakarta.persistence.*;
 
+import java.io.Serializable;
+
 @Entity
 @Table(name = "passwords")
-public class Password {
+public class Password implements Serializable {
     @Id
     @OneToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "user_id", referencedColumnName = "id")

@@ -4,6 +4,7 @@ import com.github.denegas.model.dto.UserRequestDto;
 import com.github.denegas.model.dto.UserResponseDto;
 import com.github.denegas.model.entity.User;
 import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
 
 import java.util.List;
 
@@ -13,5 +14,8 @@ public interface UserMapper {
 
     List<UserResponseDto> toDtoList(List<User> users);
 
-    User toEntity(UserRequestDto requestDto);
+    @Mapping(target = "password.hashedValue", source = "encodedPassword")
+    @Mapping(target = "id", ignore = true)
+    @Mapping(target = "password.user", ignore = true)
+    User toEntity(UserRequestDto requestDto, String encodedPassword);
 }
