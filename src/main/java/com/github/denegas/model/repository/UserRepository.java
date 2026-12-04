@@ -1,7 +1,8 @@
 package com.github.denegas.model.repository;
 
-
 import com.github.denegas.model.entity.User;
+import jakarta.persistence.EntityManager;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
@@ -9,19 +10,32 @@ import java.util.Optional;
 
 @Repository
 public class UserRepository {
+    private final EntityManager entityManager;
+
+    @Autowired
+    public UserRepository(EntityManager entityManager) {
+        this.entityManager = entityManager;
+    }
+
     public List<User> findAll() {
-        return null;
+        return entityManager.createQuery("FROM User", User.class)
+                .getResultList();
     }
 
     public User save(User userToBeCreated) {
-        return null;
+        entityManager.persist(userToBeCreated);
+
+        return userToBeCreated;
     }
 
     public Optional<User> find(Long id) {
-        return Optional.empty();
+        User user = entityManager.find(User.class, id);
+
+        return Optional.ofNullable(user);
     }
 
     public void delete(Long id) {
-
+        User userProxy = entityManager.getReference(User.class, id);
+        entityManager.remove(userProxy);
     }
 }
