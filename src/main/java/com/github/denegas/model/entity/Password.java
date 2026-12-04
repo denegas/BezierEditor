@@ -8,6 +8,10 @@ import java.io.Serializable;
 @Table(name = "passwords")
 public class Password implements Serializable {
     @Id
+    @Column(name = "user_id")
+    private Long id;
+
+    @MapsId
     @OneToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "user_id", referencedColumnName = "id")
     private User user;
@@ -32,5 +36,13 @@ public class Password implements Serializable {
 
     public void setHashedValue(String hashedValue) {
         this.hashedValue = hashedValue;
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
     }
 }
