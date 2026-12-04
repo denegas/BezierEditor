@@ -1,0 +1,50 @@
+package com.github.denegas.controller;
+
+
+import com.github.denegas.model.dto.UserRequestDto;
+import com.github.denegas.model.dto.UserResponseDto;
+import com.github.denegas.model.service.UserService;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotNull;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.validation.annotation.Validated;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/users")
+@Validated
+public class UserController {
+    private final UserService userService;
+
+    @Autowired
+    public UserController(UserService userService) {
+        this.userService = userService;
+    }
+
+    @GetMapping
+    public List<UserResponseDto> findUsers() {
+        return userService.findAll();
+    }
+
+    @PostMapping
+    public UserResponseDto create(@RequestBody @Valid UserRequestDto userRequestDto) {
+        return userService.create(userRequestDto);
+    }
+
+    @GetMapping("/{id}")
+    public UserResponseDto findById(@PathVariable("id")
+                                    @NotNull(message = "id is required")
+                                    Long id) {
+        return userService.findById(id);
+    }
+
+    @DeleteMapping("{id}")
+    public void deleteById(@PathVariable("id")
+                           @NotNull(message = "id is required")
+                           Long id) {
+        userService.deleteById(id);
+    }
+
+}
