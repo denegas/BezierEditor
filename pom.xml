@@ -10,6 +10,7 @@
   <properties>
     <maven.compiler.release>21</maven.compiler.release>
     <spring.version>7.0.11</spring.version>
+    <org.mapstruct.version>1.6.3</org.mapstruct.version>
 </properties>
   <dependencies>
 
@@ -63,6 +64,12 @@
     </dependency>
 
     <dependency>
+      <groupId>org.mapstruct</groupId>
+      <artifactId>mapstruct</artifactId>
+      <version>${org.mapstruct.version}</version>
+    </dependency>
+
+    <dependency>
       <groupId>org.postgresql</groupId>
       <artifactId>postgresql</artifactId>
       <version>42.7.12</version>
@@ -71,5 +78,21 @@
   </dependencies>
   <build>
     <finalName>BezierEditor</finalName>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <version>3.13.0</version>
+        <configuration>
+          <annotationProcessorPaths>
+            <path>
+              <groupId>org.mapstruct</groupId>
+              <artifactId>mapstruct-processor</artifactId>
+              <version>${org.mapstruct.version}</version>
+            </path>
+          </annotationProcessorPaths>
+        </configuration>
+      </plugin>
+    </plugins>
   </build>
 </project>
