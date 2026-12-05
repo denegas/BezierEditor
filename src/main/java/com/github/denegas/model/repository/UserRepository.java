@@ -38,4 +38,16 @@ public class UserRepository {
         User userProxy = entityManager.getReference(User.class, id);
         entityManager.remove(userProxy);
     }
+
+    public Optional<User> findByName(String name) {
+        String hql = """
+                FROM User user
+                WHERE user.name = :name
+                """;
+        User user = entityManager.createQuery(hql, User.class)
+                .setParameter("name", name)
+                .getSingleResult();
+
+        return Optional.ofNullable(user);
+    }
 }

@@ -54,6 +54,13 @@ public class UserService {
     }
 
     @Transactional
+    public UserResponseDto findByName(String name) {
+        User user = userRepository.findByName(name).orElseThrow(() -> new NotFoundException("user not found"));
+
+        return userMapper.toDto(user);
+    }
+
+    @Transactional
     public void deleteById(Long id) {
         try {
             userRepository.delete(id);
