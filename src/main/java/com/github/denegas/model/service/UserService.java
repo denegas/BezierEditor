@@ -1,14 +1,18 @@
 package com.github.denegas.model.service;
 
+import com.github.denegas.model.dto.UserPatchDto;
 import com.github.denegas.model.dto.UserRequestDto;
 import com.github.denegas.model.dto.UserResponseDto;
 import com.github.denegas.model.entity.User;
 import com.github.denegas.model.exception.AlreadyExistsException;
 import com.github.denegas.model.exception.NotFoundException;
+import com.github.denegas.model.exception.WrongPasswordException;
 import com.github.denegas.model.mapper.UserMapper;
 import com.github.denegas.model.repository.UserRepository;
+import com.github.denegas.model.validator.UserValidator;
 import jakarta.persistence.EntityNotFoundException;
 import org.hibernate.exception.ConstraintViolationException;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -20,11 +24,14 @@ public class UserService {
     private final UserRepository userRepository;
     private final UserMapper userMapper;
     private final PasswordEncoder passwordEncoder;
+    private final UserValidator userValidator;
 
-    public UserService(UserRepository userRepository, UserMapper userMapper, PasswordEncoder passwordEncoder) {
+    @Autowired
+    public UserService(UserRepository userRepository, UserMapper userMapper, PasswordEncoder passwordEncoder, UserValidator userValidator) {
         this.userRepository = userRepository;
         this.userMapper = userMapper;
         this.passwordEncoder = passwordEncoder;
+        this.userValidator = userValidator;
     }
 
     @Transactional
@@ -68,4 +75,28 @@ public class UserService {
             throw new NotFoundException("not found deleting user");
         }
     }
+
+    @Transactional
+    public void updateById(UserPatchDto userPatchDto, Long id) {
+        User userToBeUpdated = userRepository.find(id).orElseThrow(() -> new NotFoundException("user not found"));
+        String encodedPassword = userToBeUpdated.getPassword().getHashedValue();
+        if (!passwordEncoder.matches(userPatchDto.oldPassword(), encodedPassword)) {
+            throw new WrongPasswordException("old password doesn't match to the actual one");
+        }
+        String updatedName = userPatchDto.name();
+        if (userValidator.isValidUsername(updatedName)) {
+            if (userRepository.findByName(updatedName).isPresent()) {
+                throw new AlreadyExistsException("user with that name already exists");
+            }
+            userToBeUpdated.setName(updatedName);
+        }
+
+        String rawUpdatedPassword = userPatchDto.newPassword();
+        if (userValidator.isValidPassword(rawUpdatedPassword)) {
+            String encodedUpdatedPassword = passwordEncoder.encode(rawUpdatedPassword);
+            userToBeUpdated.updatePassword(encodedUpdatedPassword);
+        }
+    }
+
+
 }

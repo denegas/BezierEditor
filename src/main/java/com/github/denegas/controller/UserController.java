@@ -1,6 +1,7 @@
 package com.github.denegas.controller;
 
 
+import com.github.denegas.model.dto.UserPatchDto;
 import com.github.denegas.model.dto.UserRequestDto;
 import com.github.denegas.model.dto.UserResponseDto;
 import com.github.denegas.model.service.UserService;
@@ -42,14 +43,23 @@ public class UserController {
         return userService.findById(id);
     }
 
-    @DeleteMapping("{id}")
+    @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void deleteById(@PathVariable("id")
                            @Positive(message = "id must be positive")
                            @NotNull(message = "id is required")
-                           Long id)
-    {
+                           Long id) {
         userService.deleteById(id);
+    }
+
+    @PatchMapping("/{id}")
+    public void updateById(@RequestBody UserPatchDto userPatchDto,
+                           @PathVariable("id")
+                           @Positive(message = "id must be positive")
+                           @NotNull(message = "id is required")
+                           Long id) {
+
+        userService.updateById(userPatchDto, id);
     }
 
 }

@@ -54,4 +54,8 @@ public class User {
         this.password = password;
         this.password.setUser(this);
     }
+
+    public void updatePassword(String encodedPassword) {
+        this.password.setHashedValue(encodedPassword);
+    }
 }

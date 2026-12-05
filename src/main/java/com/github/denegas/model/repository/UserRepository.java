@@ -44,10 +44,10 @@ public class UserRepository {
                 FROM User user
                 WHERE user.name = :name
                 """;
-        User user = entityManager.createQuery(hql, User.class)
-                .setParameter("name", name)
-                .getSingleResult();
 
-        return Optional.ofNullable(user);
+        return entityManager.createQuery(hql, User.class)
+                .setParameter("name", name)
+                .getResultStream()
+                .findFirst();
     }
 }
