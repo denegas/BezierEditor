@@ -7,6 +7,7 @@ import com.github.denegas.model.exception.AlreadyExistsException;
 import com.github.denegas.model.exception.NotFoundException;
 import com.github.denegas.model.mapper.UserMapper;
 import com.github.denegas.model.repository.UserRepository;
+import jakarta.persistence.EntityNotFoundException;
 import org.hibernate.exception.ConstraintViolationException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -54,6 +55,10 @@ public class UserService {
 
     @Transactional
     public void deleteById(Long id) {
-        userRepository.delete(id);
+        try {
+            userRepository.delete(id);
+        } catch (EntityNotFoundException e) {
+            throw new NotFoundException("not found deleting user");
+        }
     }
 }
