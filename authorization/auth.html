@@ -31,33 +31,37 @@
             <img class="toolbar-corner-right" src="images/toolbar_corner_blue.svg">
         </div>
         <div class="window-main-background">
-            <div class="window-main window-properties">
+            <div class="window-main properties">
+
                 <div class="property property-text signup-username">
                     <label>Username</label>
                     <input autocomplete="off" placeholder="username" type="text" data-dialog-hover>
                 </div>
+                <span class="property property-hint signup-username-hint"></span>
 
                 <div class="property property-password signup-password">
                     <label>Password</label>
                     <div>
+                        <input autocomplete="off" placeholder="password" type="password" data-dialog-hover>
                         <button data-dialog-hover>
                             <img src="images/visibility_hidden.svg" alt="toggle password visibility">
                         </button>
-                        <input autocomplete="off" placeholder="password" type="password" data-dialog-hover>
                     </div>
                 </div>
+                <span class="property property-hint signup-password-hint"></span>
 
                 <div class="property property-text signup-email">
                     <label>Email</label>
                     <input autocomplete="off" placeholder="mail@gmail.com" type="text">
                 </div>
+                <span class="property property-hint signup-email-hint"></span>
 
                 <button class="property property-button signup-create">Create account</button>
             </div>
         </div>
     </div>
-    <script src="properties.js"></script>
-    <script src="signup.js"></script>
+    <script type="module" src="properties.js"></script>
+    <script type="module" src="signup.js"></script>
     <script src="dialog.js"></script>
 </body>
 

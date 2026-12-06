@@ -17,3 +17,10 @@ document.querySelectorAll('.property-password').forEach(el => {
         divInput.type = passwordVisible ? 'text' : 'password';
     });
 });
+
+export function setHint(property, text) {
+    const hint = property.nextElementSibling;
+    hint.style.display = text === '' ? '' : 'block';
+    hint.textContent = text;
+    property.style.marginBottom = text === '' ? '' : '0';
+}

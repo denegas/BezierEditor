@@ -69,12 +69,3 @@
 .title-toolbar span {
     font-size: 1.5rem;
 }
-
-/* window properties */
-.window-properties {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    padding: 4px;
-    box-sizing: border-box;
-}
