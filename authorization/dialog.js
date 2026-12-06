@@ -21,7 +21,7 @@ document.querySelectorAll('[data-dialog-hover]').forEach(el => {
         const dialogRect = dialog.getBoundingClientRect();
 
         dialog.style.left = `${elRect.left}px`;
-        dialog.style.top = `${elRect.top - dialogRect.height}px`;
+        dialog.style.top = `${elRect.top - dialogRect.height - 4}px`;
     }
     function disable() {
         active = false;
