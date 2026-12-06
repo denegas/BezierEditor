@@ -29,7 +29,7 @@ document.querySelectorAll('[data-dialog-hover]').forEach(el => {
         dialog.style.display = 'none';
     }
     function onCancel() {
-        disable();
+        onLeave();
         document.addEventListener('pointermove', onEnter, { once: true });
     }
 
