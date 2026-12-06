@@ -1,36 +1,60 @@
 const dialog = document.querySelector('.dialog');
 const dialogDelay = 500; // in ms
 
-function enable(el) {
-    dialog.style.display = 'block';
-    dialog.textContent = el.dataset.dialogHover;
-
-    const elRect = el.getBoundingClientRect();
-    const dialogRect = dialog.getBoundingClientRect();
-
-    dialog.style.left = `${elRect.left}px`;
-    dialog.style.top = `${elRect.top - dialogRect.height}px`;
-}
-function disable() {
-    dialog.style.display = 'none';
-}
+const dialogCancelEvents = [
+    'pointerdown',
+    'pointerup',
+    'keydown',
+]
 
 document.querySelectorAll('[data-dialog-hover]').forEach(el => {
-    let enter;
+    let enterTimeout;
+    let active = false;
+
+    function enable() {
+        active = true;
+
+        dialog.style.display = 'block';
+        dialog.textContent = el.dataset.dialogHover;
+
+        const elRect = el.getBoundingClientRect();
+        const dialogRect = dialog.getBoundingClientRect();
+
+        dialog.style.left = `${elRect.left}px`;
+        dialog.style.top = `${elRect.top - dialogRect.height}px`;
+    }
+    function disable() {
+        active = false;
+
+        dialog.style.display = 'none';
+    }
+    function onCancel() {
+        disable();
+        document.addEventListener('pointermove', onEnter, { once: true });
+    }
 
     function onEnter() {
-        enter = setTimeout(() => {
+        enterTimeout = setTimeout(() => {
             enable(el);
-            enter = null;
+            enterTimeout = null;
+
+            dialogCancelEvents.forEach(event => {
+                document.addEventListener(event, onCancel);
+            });
         }, dialogDelay);
     }
     function onLeave() {
-        if (enter) {
-            clearTimeout(enter);
-            enter = null;
+        if (enterTimeout) {
+            clearTimeout(enterTimeout);
+            enterTimeout = null;
         }
         else {
             disable();
+
+            dialogCancelEvents.forEach(event => {
+                document.removeEventListener(event, onCancel);
+            });
+            document.removeEventListener('pointermove', enable);
         }
     }
 

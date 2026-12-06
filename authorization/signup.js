@@ -7,7 +7,7 @@ const usernameRegex = /^[a-zA-Z0-9_-]{3,20}$/;
 const passwordRegex = /^(?=.*[A-Z])(?=.*[0-9])(?=.*[!?@#$%&*\-_.])[a-zA-Z0-9!?@#$%&*\-_.]{8,64}$/;
 const emailRegex = /^((?!\.)[\w\-_.]*[^.])(@\w+)(\.\w+(\.\w+)?[^.\W])$/;
 
-const usernameDialog = 'Must contain 3-18 characters. Can contain numbers, "_" and "-". Capital letters do not matter.';
+const usernameDialog = 'Must contain 3-18 characters. Can contain numbers, "_" and "-". Capitalization does not matter.';
 const passwordDialog = 'Must contain: 8-64 characters, capital letters, numbers and special characters (!?@#$%&*-_.).';
 
 let usernameReady = false;
@@ -27,19 +27,21 @@ function setUsername() {
         const isEmpty = text === '';
         const validated = usernameRegex.test(text);
 
-        showWarning(!isEmpty && !validated);
-        usernameReady = !isEmpty && validated;
-
-        usernameValue = text;
+        usernameValue = validated ? text : '';
+        
+        if (isEmpty) {
+            showApproved(input, false);
+            showWarning(input, false);
+        }
+        else if (validated) {
+            showWarning(input, false);
+            showApproved(input, true);
+        }
+        else if (!validated) {
+            showApproved(input, false);
+            showWarning(input, true);
+        }
     });
-    function showWarning(show) {
-        if (show) {
-            input.classList.add('property-warning');
-        }
-        else {
-            input.classList.remove('property-warning')
-        }
-    }
 };
 function setPassword() {
     const div = passwordProperty.querySelector('div');
@@ -52,8 +54,7 @@ function setPassword() {
         const isEmpty = text === '';
         const validated = passwordRegex.test(text);
 
-        passwordReady = !isEmpty && validated;
-        passwordValue = text;
+        passwordValue = validated ? text : '';
 
         if (isEmpty) {
             showApproved(input, false);
@@ -77,26 +78,28 @@ function setEmail() {
         const isEmpty = text === '';
         const validated = emailRegex.test(text);
 
-        showWarning(!isEmpty && !validated);
-        emailReady = !isEmpty && validated;
+        emailValue = validated ? text : '';
 
-        emailValue = text;
+        if (isEmpty) {
+            showApproved(input, false);
+            showWarning(input, false);
+        }
+        else if (validated) {
+            showWarning(input, false);
+            showApproved(input, true);
+        }
+        else if (!validated) {
+            showApproved(input, false);
+            showWarning(input, true);
+        }
     });
-    function showWarning(input, show) {
-        if (show) {
-            input.classList.add('property-warning');
-        }
-        else {
-            input.classList.remove('property-warning')
-        }
-    }
 };
 function setCreate() {
     createProperty.addEventListener('click', (e) => {
         let errorMsg = '';
-        errorMsg += !usernameReady ? 'Username incorrect\n' : '';
-        errorMsg += !passwordReady ? 'Password incorrect\n' : '';
-        errorMsg += !emailReady ? 'Email incorrect\n' : '';
+        errorMsg += !usernameValue ? 'Username incorrect\n' : '';
+        errorMsg += !passwordValue ? 'Password incorrect\n' : '';
+        errorMsg += !emailValue ? 'Email incorrect\n' : '';
 
         if (errorMsg === '') {
             alert(`Success\nUsername: ${usernameValue}\nPassword: ${passwordValue}\nEmail: ${emailValue}`);
