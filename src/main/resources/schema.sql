@@ -10,7 +10,17 @@ CREATE TABLE users
 CREATE UNIQUE INDEX users_email_lower_idx ON users (lower(email));
 
 
-CREATE TABLE passwords(
-    user_id int8 references users(id) ON DELETE CASCADE PRIMARY KEY,
+CREATE TABLE passwords
+(
+    user_id  int8 references users (id) ON DELETE CASCADE PRIMARY KEY NOT NULL,
     password varchar(255) NOT NULL
+);
+
+CREATE TABLE histories
+(
+    id      int8 PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
+    user_id int8 references users (id) ON DELETE CASCADE NOT NULL,
+    graph   JSONB NOT NULL,
+    title   varchar(50) NOT NULL,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
