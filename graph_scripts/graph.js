@@ -158,7 +158,6 @@ function dragCanvas(event) {
 
 function decimalPlaces(value, maxDecimal) {
     maxDecimal = Math.pow(10, maxDecimal);
-
     return Math.round(value * maxDecimal) / maxDecimal;
 }
 function isNumericString(str) {

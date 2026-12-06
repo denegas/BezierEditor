@@ -6,16 +6,20 @@
     <link rel="stylesheet" href="style_window.css">
     <link rel="stylesheet" href="style_properties.css">
     <link rel="stylesheet" href="style_auth.css">
+    <link rel="stylesheet" href="style_dialog.css">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Jockey+One&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Jockey+One&family=Kadwa:wght@400;700&display=swap"
+        rel="stylesheet">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Authorization</title>
 </head>
 
 <body>
+    <div class="dialog">dialog</div>
     <div class="window signup-window">
         <div class="toolbar">
             <img class="toolbar-corner-left" src="images/toolbar_corner_blue.svg">
@@ -30,16 +34,16 @@
             <div class="window-main window-properties">
                 <div class="property property-text signup-username">
                     <label>Username</label>
-                    <input autocomplete="off" placeholder="username" type="text">
+                    <input autocomplete="off" placeholder="username" type="text" data-dialog-hover>
                 </div>
 
                 <div class="property property-password signup-password">
                     <label>Password</label>
                     <div>
-                        <button>
+                        <button data-dialog-hover>
                             <img src="images/visibility_hidden.svg" alt="toggle password visibility">
                         </button>
-                        <input autocomplete="off" placeholder="password" type="password">
+                        <input autocomplete="off" placeholder="password" type="password" data-dialog-hover>
                     </div>
                 </div>
 
@@ -47,13 +51,14 @@
                     <label>Email</label>
                     <input autocomplete="off" placeholder="mail@gmail.com" type="text">
                 </div>
-                
+
                 <button class="property property-button signup-create">Create account</button>
             </div>
         </div>
     </div>
     <script src="properties.js"></script>
     <script src="signup.js"></script>
+    <script src="dialog.js"></script>
 </body>
 
 </html>

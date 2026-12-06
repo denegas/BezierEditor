@@ -7,6 +7,9 @@ const usernameRegex = /^[a-zA-Z0-9_-]{3,20}$/;
 const passwordRegex = /^(?=.*[A-Z])(?=.*[0-9])(?=.*[!?@#$%&*\-_.])[a-zA-Z0-9!?@#$%&*\-_.]{8,64}$/;
 const emailRegex = /^((?!\.)[\w\-_.]*[^.])(@\w+)(\.\w+(\.\w+)?[^.\W])$/;
 
+const usernameDialog = 'Must contain 3-18 characters. Can contain numbers, "_" and "-". Capital letters do not matter.';
+const passwordDialog = 'Must contain: 8-64 characters, capital letters, numbers and special characters (!?@#$%&*-_.).';
+
 let usernameReady = false;
 let passwordReady = false;
 let emailReady = false;
@@ -17,6 +20,7 @@ let emailValue = '';
 
 function setUsername() {
     const input = usernameProperty.querySelector('input');
+    input.dataset.dialogHover = usernameDialog;
 
     input.addEventListener('blur', (e) => {
         const text = input.value;
@@ -41,24 +45,29 @@ function setPassword() {
     const div = passwordProperty.querySelector('div');
     const input = div.querySelector('input');
 
+    input.dataset.dialogHover = passwordDialog;
+
     input.addEventListener('blur', (e) => {
         const text = input.value;
         const isEmpty = text === '';
         const validated = passwordRegex.test(text);
 
-        showWarning(!isEmpty && !validated);
         passwordReady = !isEmpty && validated;
-        
         passwordValue = text;
+
+        if (isEmpty) {
+            showApproved(input, false);
+            showWarning(input, false);
+        }
+        else if (validated) {
+            showWarning(input, false);
+            showApproved(input, true);
+        }
+        else if (!validated) {
+            showApproved(input, false);
+            showWarning(input, true);
+        }
     });
-    function showWarning(show) {
-        if (show) {
-            input.classList.add('property-warning');
-        }
-        else {
-            input.classList.remove('property-warning')
-        }
-    }
 };
 function setEmail() {
     const input = emailProperty.querySelector('input');
@@ -70,10 +79,10 @@ function setEmail() {
 
         showWarning(!isEmpty && !validated);
         emailReady = !isEmpty && validated;
-        
+
         emailValue = text;
     });
-    function showWarning(show) {
+    function showWarning(input, show) {
         if (show) {
             input.classList.add('property-warning');
         }
@@ -91,7 +100,7 @@ function setCreate() {
 
         if (errorMsg === '') {
             alert(`Success\nUsername: ${usernameValue}\nPassword: ${passwordValue}\nEmail: ${emailValue}`);
-            
+
             const userRequest = {
                 name: usernameValue,
                 email: emailValue,
@@ -102,6 +111,22 @@ function setCreate() {
             alert(errorMsg);
         }
     })
+}
+function showApproved(el, show) {
+    if (show) {
+        el.classList.add('property-approved');
+    }
+    else {
+        el.classList.remove('property-approved')
+    }
+}
+function showWarning(el, show) {
+    if (show) {
+        el.classList.add('property-warning');
+    }
+    else {
+        el.classList.remove('property-warning')
+    }
 }
 
 setUsername();

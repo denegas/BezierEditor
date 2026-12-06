@@ -92,8 +92,12 @@
 
 @layer properties-theme {
 
-    /* property warning */
+    /* property indications */
     .property-warning {
         border: 2px solid #E34444;
+    }
+
+    .property-approved {
+        border: 2px solid #5CE07F;
     }
 }
