@@ -1,4 +1,22 @@
 package com.github.denegas.model.entity.valueobjects;
 
-public record Curve(Point startPoint, Point endPoint, Point startControlPoint, Point endControlPoint) {
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotNull;
+
+public record Curve(
+        @NotNull(message = "startPoint is required")
+        @Valid
+        Point startPoint,
+
+        @NotNull(message = "endPoint is required")
+        @Valid
+        Point endPoint,
+
+        @NotNull(message = "startControlPoint is required")
+        @Valid
+        Point startControlPoint,
+
+        @NotNull(message = "endControlPoint is required")
+        @Valid
+        Point endControlPoint) {
 }
