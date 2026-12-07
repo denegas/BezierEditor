@@ -28,7 +28,7 @@ public class UserRepository {
         return userToBeCreated;
     }
 
-    public Optional<User> find(Long id) {
+    public Optional<User> findById(Long id) {
         User user = entityManager.find(User.class, id);
 
         return Optional.ofNullable(user);

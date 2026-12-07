@@ -55,7 +55,7 @@ public class UserService {
 
     @Transactional
     public UserResponseDto findById(Long id) {
-        User user = userRepository.find(id).orElseThrow(() -> new NotFoundException("user not found"));
+        User user = userRepository.findById(id).orElseThrow(() -> new NotFoundException("user not found"));
 
         return userMapper.toDto(user);
     }
@@ -78,7 +78,7 @@ public class UserService {
 
     @Transactional
     public void updateById(UserPatchDto userPatchDto, Long id) {
-        User userToBeUpdated = userRepository.find(id).orElseThrow(() -> new NotFoundException("user not found"));
+        User userToBeUpdated = userRepository.findById(id).orElseThrow(() -> new NotFoundException("user not found"));
         String encodedPassword = userToBeUpdated.getPassword().getHashedValue();
         if (!passwordEncoder.matches(userPatchDto.oldPassword(), encodedPassword)) {
             throw new WrongPasswordException("old password doesn't match to the actual one");
