@@ -71,4 +71,9 @@ public class User {
     public void updatePassword(String encodedPassword) {
         this.password.setHashedValue(encodedPassword);
     }
+
+    public void addHistory(History history) {
+        histories.add(history);
+        history.setUser(this);
+    }
 }
