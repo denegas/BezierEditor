@@ -28,7 +28,9 @@ public class HistoryService {
 
     @Transactional
     public List<HistoryResponseDto> findAll() {
-        return historyRepository.findAll();
+        List<History> histories = historyRepository.findAll();
+
+        return historyMapper.toDtoList(histories);
     }
 
     @Transactional
@@ -58,5 +60,17 @@ public class HistoryService {
         } catch (EntityNotFoundException e) {
             throw new NotFoundException("not found deleting history");
         }
+    }
+
+    public HistoryResponseDto createByUserId(HistoryRequestDto historyRequestDto, Long userId) {
+        return null;
+    }
+
+    public List<HistoryResponseDto> findAllByUserId(Long userId) {
+        return null;
+    }
+
+    public HistoryResponseDto findByUserIdAndTitle(Long userId, String title) {
+        return null;
     }
 }
