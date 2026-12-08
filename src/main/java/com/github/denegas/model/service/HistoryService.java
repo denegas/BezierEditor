@@ -34,18 +34,6 @@ public class HistoryService {
     }
 
     @Transactional
-    public HistoryResponseDto create(HistoryRequestDto historyRequestDto) {
-        History historyToBeCreated = historyMapper.toEntity(historyRequestDto);
-        History createdHistory;
-        try {
-            createdHistory = historyRepository.save(historyToBeCreated);
-        } catch (ConstraintViolationException e) {
-            throw new AlreadyExistsException("creating history with the same title already exists on this account");
-        }
-        return historyMapper.toDto(createdHistory);
-    }
-
-    @Transactional
     public HistoryResponseDto findById(Long id) {
         History history = historyRepository.findById(id)
                 .orElseThrow(() -> new NotFoundException("history not found"));
@@ -62,15 +50,30 @@ public class HistoryService {
         }
     }
 
+    @Transactional
     public HistoryResponseDto createByUserId(HistoryRequestDto historyRequestDto, Long userId) {
-        return null;
+        History historyToBeCreated = historyMapper.toEntity(historyRequestDto);
+        History createdHistory;
+        try {
+            createdHistory = historyRepository.save(historyToBeCreated, userId);
+        } catch (ConstraintViolationException e) {
+            throw new AlreadyExistsException("creating history with the same title already exists on this account");
+        }
+        return historyMapper.toDto(createdHistory);
     }
 
+    @Transactional
     public List<HistoryResponseDto> findAllByUserId(Long userId) {
-        return null;
+        List<History> histories = historyRepository.findAllByUserId(userId);
+
+        return historyMapper.toDtoList(histories);
     }
 
+    @Transactional
     public HistoryResponseDto findByUserIdAndTitle(Long userId, String title) {
-        return null;
+        History history = historyRepository.findByUserIdAndTitle(userId, title)
+                .orElseThrow(() -> new NotFoundException("history not found"));
+
+        return historyMapper.toDto(history);
     }
 }
