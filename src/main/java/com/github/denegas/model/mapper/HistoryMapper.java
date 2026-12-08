@@ -10,6 +10,7 @@ import java.util.List;
 
 @Mapper(componentModel = "spring")
 public interface HistoryMapper {
+    @Mapping(target = "userId", source = "history.user.id")
     HistoryResponseDto toDto(History history);
 
     List<HistoryResponseDto> toDtoList(List<History> histories);
