@@ -2,7 +2,9 @@ package com.github.denegas.model.entity;
 
 import com.github.denegas.model.entity.valueobjects.Graph;
 import jakarta.persistence.*;
+import org.hibernate.annotations.Generated;
 import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.generator.EventType;
 import org.hibernate.type.SqlTypes;
 
 import java.time.Instant;
@@ -20,6 +22,7 @@ public class History {
     private Graph graph;
 
     @Column(name = "created_at")
+    @Generated(event = EventType.INSERT)
     private Instant createdAt;
 
     @Column(name = "title")
