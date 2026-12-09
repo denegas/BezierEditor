@@ -50,4 +50,15 @@ public class UserRepository {
                 .getResultStream()
                 .findFirst();
     }
+
+    public boolean isExistsById(long id) {
+        String hql = """
+                SELECT 1 FROM User
+                WHERE id = :userId
+                """;
+        return !entityManager.createQuery(hql, Integer.class)
+                .setParameter("userId", id)
+                .getResultList()
+                .isEmpty();
+    }
 }

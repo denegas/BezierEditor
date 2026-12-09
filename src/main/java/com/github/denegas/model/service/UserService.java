@@ -98,5 +98,10 @@ public class UserService {
         }
     }
 
+    @Transactional
+    public boolean existsById(Long id) {
+        return userRepository.isExistsById(id);
+    }
+
 
 }
