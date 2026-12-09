@@ -19,21 +19,23 @@ import java.util.List;
 public class HistoryService {
     private final HistoryRepository historyRepository;
     private final HistoryMapper historyMapper;
+    private final UserService userService;
 
     @Autowired
-    public HistoryService(HistoryRepository historyRepository, HistoryMapper historyMapper) {
+    public HistoryService(HistoryRepository historyRepository, HistoryMapper historyMapper, UserService userService) {
         this.historyRepository = historyRepository;
         this.historyMapper = historyMapper;
+        this.userService = userService;
     }
 
-    @Transactional
+    @Transactional(readOnly = true)
     public List<HistoryResponseDto> findAll() {
         List<History> histories = historyRepository.findAll();
 
         return historyMapper.toDtoList(histories);
     }
 
-    @Transactional
+    @Transactional(readOnly = true)
     public HistoryResponseDto findById(Long id) {
         History history = historyRepository.findById(id)
                 .orElseThrow(() -> new NotFoundException("history not found"));
@@ -52,6 +54,8 @@ public class HistoryService {
 
     @Transactional
     public HistoryResponseDto createByUserId(HistoryRequestDto historyRequestDto, Long userId) {
+        validateUserExists(userId);
+
         History historyToBeCreated = historyMapper.toEntity(historyRequestDto);
         History createdHistory;
         try {
@@ -62,18 +66,28 @@ public class HistoryService {
         return historyMapper.toDto(createdHistory);
     }
 
-    @Transactional
+    @Transactional(readOnly = true)
     public List<HistoryResponseDto> findAllByUserId(Long userId) {
+        validateUserExists(userId);
+
         List<History> histories = historyRepository.findAllByUserId(userId);
 
         return historyMapper.toDtoList(histories);
     }
 
-    @Transactional
+    @Transactional(readOnly = true)
     public HistoryResponseDto findByUserIdAndTitle(Long userId, String title) {
+        validateUserExists(userId);
+
         History history = historyRepository.findByUserIdAndTitle(userId, title)
                 .orElseThrow(() -> new NotFoundException("history not found"));
 
         return historyMapper.toDto(history);
+    }
+
+    private void validateUserExists(Long userId) {
+        if (!userService.existsById(userId)) {
+            throw new NotFoundException("User not found");
+        }
     }
 }
