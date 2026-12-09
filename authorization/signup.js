@@ -1,6 +1,10 @@
 import * as authMessages from './auth_messages.js';
 import * as properties from './properties.js';
 
+const VALID_USERNAME_REGEX = /^[a-zA-Z0-9_-]{3,20}$/;
+const VALID_PASSWORD_REGEX = /^(?=.*[A-Z])(?=.*[0-9])(?=.*[!?@#$%&*\-_.])[a-zA-Z0-9!?@#$%&*\-_.]{8,64}$/;
+const VALID_EMAIL_REGEX = /^((?!\.)[\w\-_.]*[^.])(@\w+)(\.\w+(\.\w+)?[^.\W])$/;
+
 const usernameProperty = document.querySelector('.signup-username');
 const passwordProperty = document.querySelector('.signup-password');
 const emailProperty = document.querySelector('.signup-email');
@@ -9,10 +13,6 @@ const createProperty = document.querySelector('.signup-create');
 const usernameHintProperty = document.querySelector('.signup-username-hint');
 const passwordHintProperty = document.querySelector('.signup-password-hint');
 const emailHintProperty = document.querySelector('.signup-email-hint');
-
-const usernameRegex = /^[a-zA-Z0-9_-]{3,20}$/;
-const passwordRegex = /^(?=.*[A-Z])(?=.*[0-9])(?=.*[!?@#$%&*\-_.])[a-zA-Z0-9!?@#$%&*\-_.]{8,64}$/;
-const emailRegex = /^((?!\.)[\w\-_.]*[^.])(@\w+)(\.\w+(\.\w+)?[^.\W])$/;
 
 let usernameReady = false;
 let passwordReady = false;
@@ -23,90 +23,98 @@ let passwordValue = '';
 let emailValue = '';
 
 function setUsername() {
-    const input = usernameProperty.querySelector('input');
-    input.dataset.dialogHover = authMessages.SIGNUP_REQUIREMENTS.USERNAME_REQUIREMENTS;
+    const usernameInput = usernameProperty.querySelector('input');
+    usernameInput.dataset.dialogHover = authMessages.SIGNUP_REQUIREMENTS.USERNAME_REQUIREMENTS;
 
-    input.addEventListener('blur', (e) => {
-        const text = input.value;
+    usernameInput.addEventListener('blur', (e) => {
+        const text = usernameInput.value;
         const isEmpty = text === '';
-        const validated = usernameRegex.test(text);
+        const isValid = VALID_USERNAME_REGEX.test(text);
 
-        usernameValue = validated ? text : '';
-        
+        usernameValue = isValid ? text : '';
+
         if (isEmpty) {
-            showApproved(input, false);
-            showWarning(input, false);
-            properties.setHint(usernameProperty, '');
+            hideLabelsWhenValueEmpty(usernameInput, usernameProperty);
+
+            return;
         }
-        else if (validated) {
-            showWarning(input, false);
-            showApproved(input, true);
-            properties.setHint(usernameProperty, '');
+        else if (!isValid) {
+            showValidationLabels(usernameInput, usernameProperty, authMessages.SIGNUP_VALIDATION.USERNAME_TOO_SHORT);
+
+            return;
         }
-        else if (!validated) {
-            showApproved(input, false);
-            showWarning(input, true);
-            properties.setHint(usernameProperty, authMessages.SIGNUP_VALIDATION.USERNAME_TOO_SHORT);
-        }
+
+        showLabelsWhenValueSuccess(usernameInput, usernameProperty);
     });
 };
 function setPassword() {
-    const div = passwordProperty.querySelector('div');
-    const input = div.querySelector('input');
+    const passwordDiv = passwordProperty.querySelector('div');
+    const passwordInput = passwordDiv.querySelector('input');
 
-    input.dataset.dialogHover = authMessages.SIGNUP_REQUIREMENTS.PASSWORD_REQUIREMENTS;
+    passwordInput.dataset.dialogHover = authMessages.SIGNUP_REQUIREMENTS.PASSWORD_REQUIREMENTS;
 
-    input.addEventListener('blur', (e) => {
-        const text = input.value;
+    passwordInput.addEventListener('blur', (e) => {
+        const text = passwordInput.value;
         const isEmpty = text === '';
-        const validated = passwordRegex.test(text);
+        const isValid = VALID_PASSWORD_REGEX.test(text);
 
-        passwordValue = validated ? text : '';
+        passwordValue = isValid ? text : '';
 
         if (isEmpty) {
-            showApproved(input, false);
-            showWarning(input, false);
-            properties.setHint(passwordProperty, '');
+            hideLabelsWhenValueEmpty(passwordInput, passwordProperty);
+
+            return;
         }
-        else if (validated) {
-            showWarning(input, false);
-            showApproved(input, true);
-            properties.setHint(passwordProperty, '');
+        else if (!isValid) {
+            showValidationLabels(passwordInput, passwordProperty, authMessages.SIGNUP_VALIDATION.PASSWORD_TOO_SHORT)
+
+            return;
         }
-        else if (!validated) {
-            showApproved(input, false);
-            showWarning(input, true);
-            properties.setHint(passwordProperty, authMessages.SIGNUP_VALIDATION.PASSWORD_TOO_SHORT);
-        }
+
+        showLabelsWhenValueSuccess(passwordInput, passwordProperty);
     });
 };
+
 function setEmail() {
-    const input = emailProperty.querySelector('input');
+    const emailInput = emailProperty.querySelector('input');
 
-    input.addEventListener('blur', (e) => {
-        const text = input.value;
+    emailInput.addEventListener('blur', (e) => {
+        const text = emailInput.value;
         const isEmpty = text === '';
-        const validated = emailRegex.test(text);
+        const isValid = VALID_EMAIL_REGEX.test(text);
 
-        emailValue = validated ? text : '';
+        emailValue = isValid ? text : '';
 
         if (isEmpty) {
-            showApproved(input, false);
-            showWarning(input, false);
-            properties.setHint(emailProperty, '');
+            hideLabelsWhenValueEmpty(emailInput, emailProperty);
+
+            return;
         }
-        else if (validated) {
-            showWarning(input, false);
-            showApproved(input, true);
-            properties.setHint(emailProperty, '');
+        else if (!isValid) {
+            showValidationLabels(emailInput, emailProperty, authMessages.SIGNUP_VALIDATION.EMAIL_INVALID);
+
+            return;
         }
-        else if (!validated) {
-            showApproved(input, false);
-            showWarning(input, true);
-            properties.setHint(emailProperty, authMessages.SIGNUP_VALIDATION.EMAIL_INVALID);
-        }
+
+        showLabelsWhenValueSuccess(emailInput, emailProperty);
     });
 };
+function showLabelsWhenValueSuccess(input, property) {
+    hideWarning(input);
+    showApproved(input);
+    properties.setHint(property, '');
+}
+function hideLabelsWhenValueEmpty(input, property) {
+    hideApproved(input);
+    hideWarning(input);
+    properties.setHint(property, '');
+}
+function showValidationLabels(input, property, validationMessage) {
+    hideApproved(input);
+    showWarning(input);
+    properties.setHint(property, validationMessage);
+}
+
 function setCreate() {
     createProperty.addEventListener('click', (e) => {
         let errorMsg = '';
@@ -128,21 +136,17 @@ function setCreate() {
         }
     })
 }
-function showApproved(el, show) {
-    if (show) {
-        el.classList.add('property-approved');
-    }
-    else {
-        el.classList.remove('property-approved')
-    }
+function showApproved(element) {
+    element.classList.add('property-approved');
 }
-function showWarning(el, show) {
-    if (show) {
-        el.classList.add('property-warning');
-    }
-    else {
-        el.classList.remove('property-warning')
-    }
+function hideApproved(element) {
+    element.classList.remove('property-approved')
+}
+function showWarning(element) {
+    element.classList.add('property-warning');
+}
+function hideWarning(element) {
+    element.classList.remove('property-warning')
 }
 
 setUsername();

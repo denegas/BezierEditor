@@ -1,3 +1,5 @@
+const VISIBLE_IMAGE_PATH_TO_FILE = 'images/visibility_visible.svg';
+const HIDDEN_IMAGE_PATH_TO_FILE = 'images/visibility_hidden.svg';
 const visibilityDialog = 'Toggle to show/hide.';
 
 document.querySelectorAll('.property-password').forEach(el => {
@@ -8,19 +10,21 @@ document.querySelectorAll('.property-password').forEach(el => {
     
     divButton.dataset.dialogHover = visibilityDialog;
 
-    let passwordVisible = false;
+    let isPasswordVisible = false;
 
     divButton.addEventListener('click', (e) => {
-        passwordVisible = !passwordVisible;
+        isPasswordVisible = !isPasswordVisible;
 
-        divButtonImg.src = passwordVisible ? 'images/visibility_visible.svg' : 'images/visibility_hidden.svg';
-        divInput.type = passwordVisible ? 'text' : 'password';
+        divButtonImg.src = isPasswordVisible ? VISIBLE_IMAGE_PATH_TO_FILE : HIDDEN_IMAGE_PATH_TO_FILE;
+        divInput.type = isPasswordVisible ? 'text' : 'password';
     });
 });
 
 export function setHint(property, text) {
     const hint = property.nextElementSibling;
-    hint.style.display = text === '' ? '' : 'block';
+    const isTextEmpty = text === '';
+    
+    hint.style.display = isTextEmpty ? '' : 'block';
     hint.textContent = text;
-    property.style.marginBottom = text === '' ? '' : '0';
+    property.style.marginBottom = isTextEmpty ? '' : '0';
 }

@@ -1,5 +1,5 @@
 const dialog = document.querySelector('.dialog');
-const dialogDelay = 500; // in ms
+const DIALOG_DELAY_MS = 500;
 
 const dialogCancelEvents = [
     'pointerdown',
@@ -7,7 +7,7 @@ const dialogCancelEvents = [
     'keydown',
 ]
 
-document.querySelectorAll('[data-dialog-hover]').forEach(el => {
+document.querySelectorAll('[data-dialog-hover]').forEach(element => {
     let enterTimeout;
     let active = false;
 
@@ -15,9 +15,9 @@ document.querySelectorAll('[data-dialog-hover]').forEach(el => {
         active = true;
 
         dialog.style.display = 'block';
-        dialog.textContent = el.dataset.dialogHover;
+        dialog.textContent = element.dataset.dialogHover;
 
-        const elRect = el.getBoundingClientRect();
+        const elRect = element.getBoundingClientRect();
         const dialogRect = dialog.getBoundingClientRect();
 
         dialog.style.left = `${elRect.left}px`;
@@ -35,13 +35,13 @@ document.querySelectorAll('[data-dialog-hover]').forEach(el => {
 
     function onEnter() {
         enterTimeout = setTimeout(() => {
-            enable(el);
+            enable(element);
             enterTimeout = null;
 
             dialogCancelEvents.forEach(event => {
                 document.addEventListener(event, onCancel);
             });
-        }, dialogDelay);
+        }, DIALOG_DELAY_MS);
     }
     function onLeave() {
         if (enterTimeout) {
@@ -58,7 +58,7 @@ document.querySelectorAll('[data-dialog-hover]').forEach(el => {
         }
     }
 
-    el.addEventListener('pointerenter', onEnter);
-    el.addEventListener('pointerleave', onLeave);
-    el.addEventListener('pointercancel', onLeave);
+    element.addEventListener('pointerenter', onEnter);
+    element.addEventListener('pointerleave', onLeave);
+    element.addEventListener('pointercancel', onLeave);
 });
