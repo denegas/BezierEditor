@@ -1,0 +1,39 @@
+header {
+    background: #333;
+    padding: 4px 1vw;
+    display: flex;
+    align-items: center;
+}
+
+.header-title {
+    font-size: 2rem;
+    color: white;
+    margin: 0 1vw;
+    white-space: nowrap;
+}
+
+header a {
+    color: white;
+    border: none;
+    font-size: 1.8rem;
+    background: none;
+    margin: 0 .4vw;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+    align-self: flex-end;
+}
+
+header a:hover {
+    color: #ccc;
+}
+
+header a img {
+    height: .7em;
+}
+
+.header-signup {
+    margin-left: auto;
+}

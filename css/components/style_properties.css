@@ -1,0 +1,126 @@
+@layer properties-base, properties-theme;
+
+.properties {
+    display: flex;
+    flex-direction: column;
+    padding: 4px;
+    box-sizing: border-box;
+}
+
+.properties > :last-child {
+    margin: 0;
+}
+
+@layer properties-base {
+    .property {
+        display: flex;
+        height: 40px;
+        margin-bottom: 4px;
+    }
+
+    .property :is(label, input) {
+        padding-left: 10px;
+        box-sizing: border-box;
+    }
+
+    .property:is(label, input, button),
+    .property :is(label, input, button) {
+        color: white;
+        font-size: 1.5rem;
+        border-radius: 4px;
+    }
+
+    .property:is(button, input),
+    .property :is(button, input) {
+        background: #333;
+        border: none;
+    }
+
+    .property:is(button, input):hover,
+    .property :is(button, input):hover {
+        background: #222;
+    }
+
+    .property:is(button),
+    .property :is(button) {
+        cursor: pointer;
+        text-decoration: underline;
+        justify-content: center;
+    }
+
+    .property:is(button, label),
+    .property :is(button, label) {
+        display: inline-flex;
+        align-items: center;
+    }
+
+    .property input::placeholder {
+        color: #777;
+    }
+
+    /* property hint */
+    .property-hint {
+        height: auto;
+        padding-left: 16px;
+        font-size: .8rem;
+        color: #FF9191;
+        flex: 100%;
+        margin-bottom: 0;
+        display: none;
+    }
+
+    /* property text */
+    .property-text label {
+        flex: 50%;
+    }
+
+    .property-text input {
+        flex: 50%;
+    }
+
+    /* property password */
+    .property-password label {
+        flex: 50%;
+    }
+
+    .property-password div {
+        flex: 50%;
+        height: 100%;
+        display: flex;
+        gap: 4px;
+    }
+
+    .property-password div button {
+        padding: 0 8px;
+        height: 100%;
+        aspect-ratio: 1;
+    }
+
+    .property-password div button img {
+        width: 100%;
+    }
+
+    .property-password div input {
+        width: 100%;
+        color: white;
+    }
+
+    /* property button */
+    .property-button {
+        flex: 100%;
+    }
+}
+
+@layer properties-theme {
+
+    /* property indications */
+    .property-warning {
+        background-image: repeating-linear-gradient(60deg, #A43A3A 0px 6px, transparent 6px 24px);
+        border: 2px solid #E34444;
+    }
+
+    .property-approved {
+        background-image: repeating-linear-gradient(60deg, #317F46 0px 6px, transparent 6px 24px);
+        border: 2px solid #5CE07F;
+    }
+}
