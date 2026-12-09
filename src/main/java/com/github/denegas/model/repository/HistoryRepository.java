@@ -19,26 +19,54 @@ public class HistoryRepository {
     }
 
     public List<History> findAll() {
-        return null;
+        String hql = """
+                FROM History
+                """;
+        return entityManager.createQuery(hql, History.class)
+                .getResultList();
     }
 
     public History save(History history, long userId) {
-        return null;
+        User user = entityManager.find(User.class, userId);
+        user.addHistory(history);
+
+        entityManager.persist(history);
+
+        return history;
     }
 
     public Optional<History> findById(Long id) {
-        return Optional.empty();
+        History history = entityManager.find(History.class, id);
+
+        return Optional.ofNullable(history);
     }
 
     public void delete(Long id) {
-
+        History historyProxy = entityManager.getReference(History.class, id);
+        entityManager.remove(historyProxy);
     }
 
     public List<History> findAllByUserId(Long userId) {
-        return null;
+        String hql = """
+                FROM History h
+                WHERE h.user.id = :userId
+                """;
+        return entityManager.createQuery(hql, History.class)
+                .setParameter("userId", userId)
+                .getResultList();
     }
 
     public Optional<History> findByUserIdAndTitle(Long userId, String title) {
-        return Optional.empty();
+        String hql = """
+                FROM History h
+                WHERE h.title = :title
+                AND h.user.id = :userId
+                """;
+
+        return entityManager.createQuery(hql, History.class)
+                .setParameter("title", title)
+                .setParameter("userId", userId)
+                .getResultStream()
+                .findFirst();
     }
 }
