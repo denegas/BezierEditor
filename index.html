@@ -2,12 +2,12 @@
 <html lang="en">
 
 <head>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="style_header.css">
     <link rel="stylesheet" href="style_graph_curves.css">
     <link rel="stylesheet" href="style_graph_toolbar.css">
     <link rel="stylesheet" href="style_graph_grid.css">
     <link rel="stylesheet" href="style_graph.css">
-    <link rel="stylesheet" href="style_header.css">
-    <link rel="stylesheet" href="styles.css">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,30 +18,7 @@
 </head>
 
 <body>
-    <header>
-        <span class="header-title">BEZIER EDITOR</span>
-        <button class="header-introduction">
-            Introduction
-            <img src="images/arrow_diagonal.svg" alt="diagonal arrow">
-        </button>
-        <button class="header-catalog">
-            Catalog
-            <img src="images/arrow_diagonal.svg" alt="diagonal arrow">
-        </button>
-        <button class="header-help">
-            Help
-            <img src="images/arrow_vertical.svg" alt="vertical arrow">
-        </button>
-
-        <button class="header-signup">
-            Sign-up
-            <img src="images/arrow_vertical.svg" alt="vertical arrow">
-        </button>
-        <button class="header-login">
-            Log-in
-            <img src="images/arrow_vertical.svg" alt="vertical arrow">
-        </button>
-    </header>
+    <div id="header-placeholder"></div>
     <main>
         <div class="graph-editor">
             <div class="toolbar">
@@ -130,9 +107,9 @@
         </div> -->
     </main>
     <footer style="height: 800px"></footer>
+    <script src="../js/common.js"></script>
     <script src="graph_grid.js"></script>
-    <script type="module" src="graph_scripts/main.js"></script>
-    <!-- <script src="graph_curves.js"></script> -->
+    <script type="module" src="js/graph/main.js"></script>
 </body>
 
 </html>
