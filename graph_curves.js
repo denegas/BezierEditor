@@ -1,3 +1,11 @@
+const DEFAULT_SAMPLES_POINT = 20;
+const DEFAULT_FIRST_CONTROL_POINT_TIME = 0.2;
+const DEFAULT_SECOND_CONTROL_POINT_TIME = 0.8;
+const DEFAULT_FIRST_POINT_TIME = 0;
+const DEFAULT_FIRST_POINT_VALUE = 0;
+const DEFAULT_SECOND_POINT_TIME = 1;
+const DEFAULT_SECOND_POINT_VALUE = 1;
+
 const canvasHtml = document.querySelector('.graph-canvas-curves');
 const mainCanvasHtml = document.querySelector('.graph-canvas');
 const selectionBoxHtml = document.querySelector('.graph-point-selection-box');
@@ -5,7 +13,7 @@ const inputValueHtml = document.querySelector('.graph-input-value input');
 const inputTimeHtml = document.querySelector('.graph-input-time input');
 const inputSamplesHtml = document.querySelector('.graph-input-samples input');
 const graphCurves = [];
-const defaultSampleCount = 20;
+
 
 const dragCanvasData = {
     mouseXY: { x: 0, y: 0 },
@@ -16,7 +24,9 @@ let sampleCount;
 let selectedPoint;
 
 function isNumericString(str) {
-    if (typeof str !== 'string') return false;
+    if (typeof str !== 'string') {
+        return false;
+    }
     return str.trim() !== '' && Number.isFinite(Number(str));
 }
 function decimalPlaces(value, maxDecimal) {
@@ -180,7 +190,7 @@ function changePointTimeAndValueFromInput(inputType) {
             alert("Incorrect 'time' input");
             return;
         }
-        
+
         value = selectedPoint.value;
         time = Number(timeStr);
     }
@@ -191,7 +201,7 @@ function changePointTimeAndValueFromInput(inputType) {
             alert("Incorrect 'value' input");
             return;
         }
-        
+
         time = selectedPoint.time;
         value = Number(valueStr);
     }
@@ -340,11 +350,11 @@ function dragCanvas(event) {
     canvasHtml.style.top = `${posY}%`;
 }
 function createFirstCurve() {
-    let p0 = createPoint(0, 0, 'point');
-    let p1 = createPoint(1, 1, 'point');
+    let p0 = createPoint(DEFAULT_FIRST_POINT_TIME, DEFAULT_FIRST_POINT_VALUE, 'point');
+    let p1 = createPoint(DEFAULT_SECOND_POINT_TIME, DEFAULT_SECOND_POINT_VALUE, 'point');
 
-    let c0pos = lerp2d(pointToXY(p0), pointToXY(p1), .2);
-    let c1pos = lerp2d(pointToXY(p0), pointToXY(p1), .8);
+    let c0pos = lerp2d(pointToXY(p0), pointToXY(p1), DEFAULT_FIRST_CONTROL_POINT_TIME);
+    let c1pos = lerp2d(pointToXY(p0), pointToXY(p1), DEFAULT_SECOND_CONTROL_POINT_TIME);
 
     let c0 = createPoint(c0pos.x, c0pos.y, 'control');
     let c1 = createPoint(c1pos.x, c1pos.y, 'control');
@@ -352,7 +362,7 @@ function createFirstCurve() {
     return createCurve(p0, p1, c0, c1);
 }
 
-setSamples(defaultSampleCount);
+setSamples(DEFAULT_SAMPLES_POINT);
 createFirstCurve();
 
 mainCanvasHtml.addEventListener('mousedown', (event) => {
@@ -367,13 +377,17 @@ mainCanvasHtml.addEventListener('mousedown', (event) => {
     }
 })
 inputTimeHtml.addEventListener('keydown', (event) => {
-    if (!selectedPoint) return;
+    if (!selectedPoint) {
+        return;
+    }
     if (event.key === 'Enter') {
         changePointTimeAndValueFromInput('time');
     }
 })
 inputValueHtml.addEventListener('keydown', (event) => {
-    if (!selectedPoint) return;
+    if (!selectedPoint) {
+        return;
+    }
     if (event.key === 'Enter') {
         changePointTimeAndValueFromInput('value');
     }
