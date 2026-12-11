@@ -1,8 +1,6 @@
 package com.github.denegas.model.service;
 
-import com.github.denegas.model.dto.UserPatchDto;
-import com.github.denegas.model.dto.UserRequestDto;
-import com.github.denegas.model.dto.UserResponseDto;
+import com.github.denegas.model.dto.*;
 import com.github.denegas.model.entity.User;
 import com.github.denegas.model.exception.AlreadyExistsException;
 import com.github.denegas.model.exception.NotFoundException;
@@ -104,4 +102,7 @@ public class UserService {
     }
 
 
+    public LoginResponseDto login(LoginRequestDto loginRequestDto) {
+        return null;
+    }
 }
