@@ -103,6 +103,20 @@ public class UserService {
 
 
     public LoginResponseDto login(LoginRequestDto loginRequestDto) {
-        return null;
+        User user = userRepository.findByName(loginRequestDto.username())
+                .orElseThrow(()-> new InvalidCredentialsException("invalid username or password"));
+
+        verifyPassword(user.getId(), loginRequestDto.password());
+
+        return new LoginResponseDto(userMapper.toDto(user), "successful login");
+    }
+
+    private void verifyPassword(Long userId, String rawPassword) {
+        String encodedPassword = userRepository.findPasswordHashByUserId(userId)
+                .orElseThrow(() -> new InvalidCredentialsException("invalid username or password"));;
+
+        if (!passwordEncoder.matches(rawPassword, encodedPassword)) {
+            throw new InvalidCredentialsException("invalid username or password");
+        }
     }
 }
