@@ -4,7 +4,7 @@ import com.github.denegas.model.dto.*;
 import com.github.denegas.model.entity.User;
 import com.github.denegas.model.exception.AlreadyExistsException;
 import com.github.denegas.model.exception.NotFoundException;
-import com.github.denegas.model.exception.WrongPasswordException;
+import com.github.denegas.model.exception.InvalidCredentialsException;
 import com.github.denegas.model.mapper.UserMapper;
 import com.github.denegas.model.repository.UserRepository;
 import com.github.denegas.model.validator.UserValidator;
@@ -79,7 +79,7 @@ public class UserService {
         User userToBeUpdated = userRepository.findById(id).orElseThrow(() -> new NotFoundException("user not found"));
         String encodedPassword = userToBeUpdated.getPassword().getHashedValue();
         if (!passwordEncoder.matches(userPatchDto.oldPassword(), encodedPassword)) {
-            throw new WrongPasswordException("old password doesn't match to the actual one");
+            throw new InvalidCredentialsException("old password doesn't match to the actual one");
         }
         String updatedName = userPatchDto.name();
         if (userValidator.isValidUsername(updatedName)) {

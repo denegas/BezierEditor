@@ -2,7 +2,7 @@ package com.github.denegas.advice;
 
 import com.github.denegas.model.exception.AlreadyExistsException;
 import com.github.denegas.model.exception.NotFoundException;
-import com.github.denegas.model.exception.WrongPasswordException;
+import com.github.denegas.model.exception.InvalidCredentialsException;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
 import org.springframework.http.HttpStatus;
@@ -19,8 +19,6 @@ import java.util.Objects;
 @RestControllerAdvice
 public class GlobalExceptionHandler {
     private static final Log log = LogFactory.getLog(GlobalExceptionHandler.class);
-
-    //TODO: RUN ALL BAD SCENARIOS TESTS, ADD EXCEPTIONS HANDLE, THEN ADD MORE COMPLICATED METHODS, LIKE PATCH, VERIFY PASSWORD
 
     @ExceptionHandler(NotFoundException.class)
     public ResponseEntity<ErrorResponse> sendNotFound(NotFoundException e) {
@@ -75,10 +73,10 @@ public class GlobalExceptionHandler {
     }
 
     @ExceptionHandler
-    public ResponseEntity<ErrorResponse> sendWrongPassword(WrongPasswordException e) {
+    public ResponseEntity<ErrorResponse> sendInvalidCredentials(InvalidCredentialsException e) {
         ErrorResponse response = new ErrorResponse(e.getMessage());
 
-        return new ResponseEntity<>(response,HttpStatus.UNAUTHORIZED);
+        return new ResponseEntity<>(response, HttpStatus.UNAUTHORIZED);
     }
 
     @ExceptionHandler(Exception.class)
