@@ -44,11 +44,11 @@ public class UserRepository {
                 FROM User user
                 WHERE user.name = :name
                 """;
-
-        return entityManager.createQuery(hql, User.class)
+        User user = entityManager.createQuery(hql, User.class)
                 .setParameter("name", name)
-                .getResultStream()
-                .findFirst();
+                .getSingleResultOrNull();
+
+        return Optional.ofNullable(user);
     }
 
     public boolean isExistsById(long id) {
@@ -60,5 +60,18 @@ public class UserRepository {
                 .setParameter("userId", id)
                 .getResultList()
                 .isEmpty();
+    }
+
+    public Optional<String> findPasswordHashByUserId(long userId) {
+        String hql = """
+                SELECT u.password.hashedValue
+                FROM User u
+                WHERE u.id = :userId
+                """;
+        String hash = entityManager.createQuery(hql,String.class)
+                .setParameter("userId" ,userId)
+                .getSingleResultOrNull();
+
+        return Optional.ofNullable(hash);
     }
 }
