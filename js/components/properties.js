@@ -1,5 +1,5 @@
-const VISIBLE_IMAGE_PATH_TO_FILE = 'images/visibility_visible.svg';
-const HIDDEN_IMAGE_PATH_TO_FILE = 'images/visibility_hidden.svg';
+const VISIBLE_IMAGE_PATH_TO_FILE = '../assets/images/visibility_visible.svg';
+const HIDDEN_IMAGE_PATH_TO_FILE = '../assets/images/visibility_hidden.svg';
 const visibilityDialog = 'Toggle to show/hide.';
 
 document.querySelectorAll('.property-password').forEach(el => {

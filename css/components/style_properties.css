@@ -71,20 +71,20 @@
 
     /* property text */
     .property-text label {
-        flex: 50%;
+        width: 50%;
     }
 
     .property-text input {
-        flex: 50%;
+        width: 50%;
     }
 
     /* property password */
     .property-password label {
-        flex: 50%;
+        width: 50%;
     }
 
     .property-password div {
-        flex: 50%;
+        width: 50%;
         height: 100%;
         display: flex;
         gap: 4px;
@@ -107,7 +107,7 @@
 
     /* property button */
     .property-button {
-        flex: 100%;
+        width: 100%;
     }
 }
 

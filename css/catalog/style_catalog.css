@@ -1,0 +1,10 @@
+main {
+    display: flex;
+    flex-direction: column;
+}
+
+.catalog {
+    background: #444;
+    height: 700px;
+    width: 1400px;
+}

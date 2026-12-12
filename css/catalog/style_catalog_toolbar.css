@@ -1,0 +1,29 @@
+.catalog-toolbar {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    background: #444;
+    width: 100%;
+    justify-content: center;
+    height: 32px;
+    border: 4px solid #222;
+}
+.searchbar {
+    display: flex;
+    width: 26%;
+    padding: 4px;
+    height: 32px;
+}
+.searchbar input {
+    border-radius: 6px 0 0 6px;
+    border: none;
+    padding: 0 0 0 6px;
+    font-size: 1.2rem;
+    width: 100%;
+    z-index: 10;
+}
+.searchbar img {
+    background: #eee;
+    border-radius: 0 6px 6px 0;
+    padding: 4px;
+}

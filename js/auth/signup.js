@@ -1,5 +1,5 @@
-import * as authMessages from '../authorization/auth_messages.js';
-import * as properties from '../authorization/properties.js';
+import * as authMessages from '../auth/auth_messages.js';
+import * as properties from '../components/properties.js';
 
 const VALID_USERNAME_REGEX = /^[a-zA-Z0-9_-]{3,20}$/;
 const VALID_PASSWORD_REGEX = /^(?=.*[A-Z])(?=.*[0-9])(?=.*[!?@#$%&*\-_.])[a-zA-Z0-9!?@#$%&*\-_.]{8,64}$/;
