@@ -5,14 +5,14 @@
     background: #444;
     width: 100%;
     justify-content: center;
-    height: 32px;
+    height: 40px;
     border: 4px solid #222;
 }
 .searchbar {
     display: flex;
     width: 26%;
     padding: 4px;
-    height: 32px;
+    height: 100%;
 }
 .searchbar input {
     border-radius: 6px 0 0 6px;

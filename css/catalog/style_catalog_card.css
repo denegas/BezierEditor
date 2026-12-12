@@ -1,0 +1,31 @@
+.catalog-card {
+    display: flex;
+    flex-direction: column;
+    background: #666;
+    border: 4px solid #333;
+    padding: 8px 0;
+    width: 300px;
+}
+
+.catalog-card-fake-graph {
+    width: 70%;
+    align-self: center;
+}
+
+.catalog-card-name {
+    font-size: 2rem;
+}
+
+.catalog-card span {
+    padding-left: 8px;
+}
+
+.catalog-card-creator,
+.catalog-card-creation-date {
+    font-size: 1.2rem;
+    color: #eee;
+}
+
+.catalog-card > :nth-child(even) {
+    background: #595959;
+}

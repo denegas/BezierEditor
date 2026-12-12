@@ -7,4 +7,6 @@ main {
     background: #444;
     height: 700px;
     width: 1400px;
+    color: white;
+    padding: 20px;
 }
