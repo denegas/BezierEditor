@@ -8,6 +8,8 @@ import com.github.denegas.model.exception.NotFoundException;
 import com.github.denegas.model.mapper.HistoryMapper;
 import com.github.denegas.model.repository.HistoryRepository;
 import jakarta.persistence.EntityNotFoundException;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 import org.hibernate.exception.ConstraintViolationException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -71,6 +73,13 @@ public class HistoryService {
         validateUserExists(userId);
 
         List<History> histories = historyRepository.findAllByUserId(userId);
+
+        return historyMapper.toDtoList(histories);
+    }
+
+    @Transactional(readOnly = true)
+    public List<HistoryResponseDto> findAllByTitle(String title) {
+        List<History> histories = historyRepository.findAllByTitle(title);
 
         return historyMapper.toDtoList(histories);
     }

@@ -69,4 +69,15 @@ public class HistoryRepository {
                 .getResultStream()
                 .findFirst();
     }
+
+    public List<History> findAllByTitle(String title) {
+        String hql = """
+                FROM History h
+                WHERE h.title = :title
+                """;
+
+        return entityManager.createQuery(hql, History.class)
+                .setParameter("title", title)
+                .getResultList();
+    }
 }
