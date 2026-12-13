@@ -1,7 +1,12 @@
-* {
-  font-family: "Jockey One", sans-serif;
+@font-face {
+  font-family: "Jockey One";
+  src: url("../assets/fonts/JockeyOne-regular.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
+}
+
+* {
+  font-family: "Jockey One", sans-serif;
 }
 
 body {
@@ -14,6 +19,7 @@ main {
   align-items: center;
 }
 
-body, main {
+body,
+main {
   margin: 0;
 }

@@ -12,7 +12,7 @@ header {
     white-space: nowrap;
 }
 
-header a {
+.header-button {
     color: white;
     border: none;
     font-size: 1.8rem;
@@ -26,12 +26,12 @@ header a {
     align-self: flex-end;
 }
 
-header a:hover {
+.header-button:hover {
     color: #ccc;
 }
 
-header a img {
-    height: .7em;
+.header-button__arrow:hover {
+    color: #ccc;
 }
 
 .header-signup {

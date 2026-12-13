@@ -4,9 +4,9 @@ main {
 }
 
 .catalog {
-    background: #444;
-    height: 700px;
-    width: 1400px;
+    height: 800px;
+    width: 100%;
     color: white;
     padding: 20px;
+    box-sizing: border-box;
 }
