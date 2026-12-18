@@ -3,10 +3,10 @@
 
 <head>
     <link rel="stylesheet" href="../css/styles.css">
-    <link rel="stylesheet" href="../css/style_header.css">
-    <link rel="stylesheet" href="../css/catalog/style_catalog_toolbar.css">
-    <link rel="stylesheet" href="../css/catalog/style_catalog.css">
-    <link rel="stylesheet" href="../css/catalog/style_catalog_card.css">
+    <link rel="stylesheet" href="../css/header.css">
+    <link rel="stylesheet" href="../css/catalog/catalog_toolbar.css">
+    <link rel="stylesheet" href="../css/catalog/catalog_line.css">
+    <link rel="stylesheet" href="../css/catalog/catalog_footbar.css">
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -17,30 +17,58 @@
     <div id="header-placeholder"></div>
     <main>
         <div class="catalog-toolbar">
-            <div class="searchbar">
-                <input placeholder="Search" autocomplete="off" type="text">
-                <img src="../assets/images/search.svg" alt="Search">
-            </div>
+            <form class="searchbar" autocomplete="off">
+                <input class="searchbar-input" placeholder="Search" type="text">
+                <button class="searchbar-button">
+                    <svg class="searchbar-button-icon" viewBox="0 0 30 30" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M20 6.66667V13.3333L18.2378 15.0955L30 26.8576V30H26.8576L15.0955 18.2378L13.3333 20H6.66667L0 13.3333V6.66667L6.66667 0H13.3333L20 6.66667ZM3.33333 7.77778V12.2222L7.77778 16.6667H12.2222L16.6667 12.2222V7.77778L12.2222 3.33333H7.77778L3.33333 7.77778Z" />
+                    </svg>
+                </button>
+            </form>
         </div>
-        <div class="catalog">
-            <div class="catalog-card">
-                <img class="catalog-card-fake-graph" src="../assets/images/default_graph.svg" alt="Fake graph">
-                <span class="catalog-card-name">Cubic</span>
-                <span class="catalog-card-creator">Creator: obamabinladen2</span>
-                <span class="catalog-card-creation-date">Created: 10-12-2026</span>
+        <div class="catalog-line">
+            <div class="catalog-line-toolbar">
+                <span class="catalog-line-toolbar-text">Name</span>
+                <span class="catalog-line-toolbar-text">Creator</span>
+                <span class="catalog-line-toolbar-text">Creation date</span>
+                <span class="catalog-line-toolbar-text catalog-line-toolbar-right">Graph</span>
+            </div>
+            <div class="catalog-line-items">
+                <div class="catalog-line-item">
+                    <span class="catalog-line-item-name">Cubic</span>
+                    <span class="catalog-line-item-creator">Obamabinladen2</span>
+                    <span class="catalog-line-item-creation-date">12-11-2026</span>
+
+                    <div class="catalog-line-item-graph">
+
+                    </div>
+                </div>
             </div>
         </div>
         <div class="catalog-footbar">
-            <div class="button-previous">
-                <svg class="button-previous__arrow" stroke="currentColor" width="30" height="40" viewBox="0 0 30 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <button class="catalog-footbar-previous">
+                <svg class="catalog-footbar-previous-arrow" viewBox="0 0 30 40" xmlns="http://www.w3.org/2000/svg">
                     <path
-                        d="M30 15.3948L26.9231 18.5527L17.1755 8.54854L17.1755 39.9999L12.8247 40L12.8245 8.54854L3.07692 18.5527L0 15.3948L15 0L30 15.3948Z"
-                        fill="white" />
+                        d="M30 15.3948L26.9231 18.5527L17.1755 8.54854L17.1755 39.9999L12.8247 40L12.8245 8.54854L3.07692 18.5527L0 15.3948L15 0L30 15.3948Z" />
                 </svg>
                 Previous
+            </button>
+            <div class="catalog-footbar-pages">
+                <button class="catalog-footbar-pages-button">1</button>
+                <input class="catalog-footbar-pages-input" placeholder="..." autocomplete="off">
+                <button class="catalog-footbar-pages-button">3</button>
             </div>
+            <button class="catalog-footbar-next">
+                Next
+                <svg class="catalog-footbar-next-arrow" viewBox="0 0 30 40" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                        d="M30 15.3948L26.9231 18.5527L17.1755 8.54854L17.1755 39.9999L12.8247 40L12.8245 8.54854L3.07692 18.5527L0 15.3948L15 0L30 15.3948Z" />
+                </svg>
+            </button>
         </div>
     </main>
+    <footer style="height: 800px"></footer>
     <script src="../js/common.js"></script>
 </body>
 

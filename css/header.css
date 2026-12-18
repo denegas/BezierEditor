@@ -5,7 +5,7 @@ header {
     align-items: center;
 }
 
-.header-title {
+.header-home {
     font-size: 2rem;
     color: white;
     margin: 0 1vw;
@@ -36,4 +36,16 @@ header {
 
 .header-signup {
     margin-left: auto;
+}
+
+.header-arrow-diagonal {
+    height: .7em;
+    width: auto;
+    fill: white;
+}
+
+.header-arrow {
+    height: .9em;
+    width: auto;
+    fill: white;
 }
