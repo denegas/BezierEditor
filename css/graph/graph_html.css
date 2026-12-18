@@ -1,0 +1,18 @@
+.graph-point {
+    position: absolute;
+    background: #F9F196;
+    border-radius: 100%;
+}
+
+.graph-control-point {
+    background: #60A5FF;
+    border-radius: 0;
+}
+
+.graph-line {
+
+}
+
+.graph-control-line {
+    
+}
