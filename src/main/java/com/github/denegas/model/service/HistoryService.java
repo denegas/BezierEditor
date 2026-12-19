@@ -29,8 +29,8 @@ public class HistoryService {
     }
 
     @Transactional(readOnly = true)
-    public List<HistoryResponseDto> findAll() {
-        List<History> histories = historyRepository.findAll();
+    public List<HistoryResponseDto> findAll(Integer limit, Integer offset) {
+        List<History> histories = historyRepository.findAll(limit, offset);
 
         return historyMapper.toDtoList(histories);
     }
@@ -67,17 +67,17 @@ public class HistoryService {
     }
 
     @Transactional(readOnly = true)
-    public List<HistoryResponseDto> findAllByUserId(Long userId) {
+    public List<HistoryResponseDto> findAllByUserId(Long userId, Integer limit, Integer offset) {
         validateUserExists(userId);
 
-        List<History> histories = historyRepository.findAllByUserId(userId);
+        List<History> histories = historyRepository.findAllByUserId(userId, limit, offset);
 
         return historyMapper.toDtoList(histories);
     }
 
     @Transactional(readOnly = true)
-    public List<HistoryResponseDto> findAllByTitle(String title) {
-        List<History> histories = historyRepository.findAllByTitle(title);
+    public List<HistoryResponseDto> findAllByTitle(String title, Integer limit, Integer offset) {
+        List<History> histories = historyRepository.findAllByTitle(title, limit, offset);
 
         return historyMapper.toDtoList(histories);
     }

@@ -18,11 +18,13 @@ public class HistoryRepository {
         this.entityManager = entityManager;
     }
 
-    public List<History> findAll() {
+    public List<History> findAll(int limit, int offset) {
         String hql = """
                 FROM History
                 """;
         return entityManager.createQuery(hql, History.class)
+                .setFirstResult(offset)
+                .setMaxResults(limit)
                 .getResultList();
     }
 
@@ -46,13 +48,15 @@ public class HistoryRepository {
         entityManager.remove(historyProxy);
     }
 
-    public List<History> findAllByUserId(Long userId) {
+    public List<History> findAllByUserId(Long userId, int limit, int offset) {
         String hql = """
                 FROM History h
                 WHERE h.user.id = :userId
                 """;
         return entityManager.createQuery(hql, History.class)
                 .setParameter("userId", userId)
+                .setFirstResult(offset)
+                .setMaxResults(limit)
                 .getResultList();
     }
 
@@ -70,7 +74,7 @@ public class HistoryRepository {
                 .findFirst();
     }
 
-    public List<History> findAllByTitle(String title) {
+    public List<History> findAllByTitle(String title, int limit, int offset) {
         String hql = """
                 FROM History h
                 WHERE h.title = :title
@@ -78,6 +82,8 @@ public class HistoryRepository {
 
         return entityManager.createQuery(hql, History.class)
                 .setParameter("title", title)
+                .setFirstResult(offset)
+                .setMaxResults(limit)
                 .getResultList();
     }
 }
