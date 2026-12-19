@@ -4,7 +4,7 @@
 <head>
     <link rel="stylesheet" href="../css/styles.css">
     <link rel="stylesheet" href="../css/header.css">
-    
+
     <link rel="stylesheet" href="../css/catalog/catalog.css">
     <link rel="stylesheet" href="../css/catalog/catalog_toolbar.css">
     <link rel="stylesheet" href="../css/catalog/catalog_line.css">
@@ -36,17 +36,7 @@
                 <span class="catalog-line-toolbar-text">Creation date</span>
                 <span class="catalog-line-toolbar-text catalog-line-toolbar-right">Graph</span>
             </div>
-            <div class="catalog-line-items">
-                <div class="catalog-line-item">
-                    <span class="catalog-line-item-name">Cubic</span>
-                    <span class="catalog-line-item-creator">Obamabinladen2</span>
-                    <span class="catalog-line-item-creation-date">12-11-2026</span>
-
-                    <div class="catalog-line-item-graph">
-
-                    </div>
-                </div>
-            </div>
+            <div class="catalog-line-items"></div>
         </div>
         <div class="catalog-footbar">
             <button class="catalog-footbar-previous">
@@ -58,8 +48,10 @@
             </button>
             <div class="catalog-footbar-pages">
                 <button class="catalog-footbar-pages-button">1</button>
-                <input class="catalog-footbar-pages-input" placeholder="..." autocomplete="off">
+                <button class="catalog-footbar-pages-button">2</button>
                 <button class="catalog-footbar-pages-button">3</button>
+                <input class="catalog-footbar-pages-input" placeholder="..." autocomplete="off">
+                <button class="catalog-footbar-pages-button">10</button>
             </div>
             <button class="catalog-footbar-next">
                 Next
@@ -70,7 +62,18 @@
             </button>
         </div>
     </main>
-    <footer style="height: 800px; background: #222;"></footer>
+    <footer style="height: 200px; background: #222;"></footer>
+    <template id="catalog-line-item-template">
+        <div class="catalog-line-item">
+            <span class="catalog-line-item-name">Name</span>
+            <span class="catalog-line-item-creator">Creator</span>
+            <span class="catalog-line-item-creation-date">Creation date</span>
+
+            <div class="catalog-line-item-graph">
+
+            </div>
+        </div>
+    </template>
     <script src="../js/common.js"></script>
     <script src="../js/catalog/catalog.js"></script>
 </body>

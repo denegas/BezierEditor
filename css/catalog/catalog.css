@@ -1,10 +1,11 @@
 main {
     display: flex;
     flex-direction: column;
+    min-height: 100vh;
 }
 
 .catalog {
-    height: 800px;
+    min-height: 100px;
     width: calc(100% - 30vw);
     margin: 20px 0;
     background: #222;
