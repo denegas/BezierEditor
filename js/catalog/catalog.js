@@ -35,12 +35,12 @@ function createFakeHistory(id, userId) {
     }
 }
 
-function fakeFetchHistories() {
-    return fakeHistories.slice(historiesOffset, historiesOffset + historiesLimit);
+async function fakeFetchHistories() {
+    return await fakeHistories.slice(historiesOffset, historiesOffset + historiesLimit);
 }
 
-function fakeFetchUser(id) {
-    return fakeUsers[id];
+async function fakeFetchUser(id) {
+    return await fakeUsers[id];
 }
 
 for (let i = 0; i < fakeHistoriesAmount; i++) {
@@ -119,10 +119,12 @@ function createItem(history, user) {
 }
 
 async function loadItems() {
-    const histories = fakeFetchHistories();
+    // replace fetchHistories with fakeFetchHistories or vice-versa
+    const histories = await fakeFetchHistories();
 
-    histories.forEach(history => {
-        const userId = fakeFetchUser(history.userId);
+    histories.forEach(async history => {
+        // replace fetchUser with fakeFetchUser or vice-versa
+        const userId = await fakeFetchUser(history.userId);
         const item = createItem(history, userId);
         createCatalogLineItem(item);
     });
