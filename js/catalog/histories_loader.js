@@ -1,17 +1,7 @@
-const catalogHtml = document.querySelector('.catalog');
-const catalogLineItemsHtml = document.querySelector('.catalog-line-items');
-const catalogLineItemTemplateHtml = document.querySelector('#catalog-line-item-template');
-
 const API_BASE = 'http://127.0.0.1:5500'; // LiveServer address
 const HISTORIES_ENDPOINT = '/histories';
 const USERS_ENDPOINT = '/users';
-const DEFAULT_AMOUNT = 10;
-const DEFAULT_PAGE = 1;
-const urlParams = new URLSearchParams(window.location.search);
-const items = [];
 
-export let itemsAmount = 0;
-export let currentPage = 0;
 let historiesLimit = 0;
 let historiesOffset = 0;
 
@@ -63,32 +53,6 @@ function toDDMMYYYY(isoString) {
     }).format(d).replaceAll('/', '-');
 }
 
-function paramToInt(paramName, defaultValue) {
-    const paramString = urlParams.get(paramName);
-    let value = parseInt(paramString);
-    value = Number.isFinite(value) ? value : defaultValue;
-
-    return Math.max(value, 1);
-}
-
-function createCatalogLineItem(item) {
-    const title = item.title;
-    const creator = item.creator;
-    const creationDate = item.creationDate;
-
-    const catalogLineItemHtml = catalogLineItemTemplateHtml.content.cloneNode(true);
-
-    const nameHtml = catalogLineItemHtml.querySelector('.catalog-line-item-name');
-    const creatorHtml = catalogLineItemHtml.querySelector('.catalog-line-item-creator');
-    const creationDateHtml = catalogLineItemHtml.querySelector('.catalog-line-item-creation-date');
-
-    nameHtml.textContent = title;
-    creatorHtml.textContent = creator;
-    creationDateHtml.textContent = creationDate;
-
-    catalogLineItemsHtml.appendChild(catalogLineItemHtml);
-}
-
 async function fetchHistories() {
     const url = `${API_BASE}${HISTORIES_ENDPOINT}?limit=${historiesLimit}&offset=${historiesOffset}`;
     const res = await fetch(url, {
@@ -117,25 +81,26 @@ async function fetchUser(id) {
     return await res.json();
 }
 
-function createItem(history, user) {
-    return { title: history.title, creator: user.name, creationDate: toDDMMYYYY(history.createdAt) };
+function createItem(historyG, user) {
+    return { title: historyG.title, creator: user.name, creationDate: toDDMMYYYY(historyG.createdAt) };
 }
 
-export async function loadItems() {
-    itemsAmount = paramToInt('amount', DEFAULT_AMOUNT);
-    currentPage = paramToInt('page', DEFAULT_PAGE);
-    historiesLimit = itemsAmount;
-    historiesOffset = itemsAmount * (currentPage - 1);
+export async function loadItems(limit, offset) {
+    historiesLimit = limit;
+    historiesOffset = offset;
     
     // replace fetchHistories with fakeFetchHistories or vice-versa
     const histories = await fakeFetchHistories();
+    const items = [];
 
-    histories.forEach(async history => {
+    for (let i = 0; i < histories.length; i++) {
+        const historyG = histories[i];
         // replace fetchUser with fakeFetchUser or vice-versa
-        const userId = await fakeFetchUser(history.userId);
-        const item = createItem(history, userId);
-        createCatalogLineItem(item);
-    });
-}
+        const userId = await fakeFetchUser(historyG.userId);
+        const item = createItem(historyG, userId);
+        
+        items.push(item);
+    }
 
-loadItems();
+    return items;
+}
