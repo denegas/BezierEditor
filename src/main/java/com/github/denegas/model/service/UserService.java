@@ -33,8 +33,8 @@ public class UserService {
     }
 
     @Transactional
-    public List<UserResponseDto> findAll() {
-        List<User> users = userRepository.findAll();
+    public List<UserResponseDto> findAll(Integer limit, Integer offset) {
+        List<User> users = userRepository.findAll(limit, offset);
         return userMapper.toDtoList(users);
     }
 

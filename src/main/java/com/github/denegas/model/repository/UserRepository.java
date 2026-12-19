@@ -17,8 +17,10 @@ public class UserRepository {
         this.entityManager = entityManager;
     }
 
-    public List<User> findAll() {
+    public List<User> findAll(int limit, int offset) {
         return entityManager.createQuery("FROM User", User.class)
+                .setFirstResult(offset)
+                .setMaxResults(limit)
                 .getResultList();
     }
 

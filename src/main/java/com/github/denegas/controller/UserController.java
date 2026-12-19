@@ -6,6 +6,8 @@ import com.github.denegas.model.dto.UserRequestDto;
 import com.github.denegas.model.dto.UserResponseDto;
 import com.github.denegas.model.service.UserService;
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -25,8 +27,16 @@ public class UserController {
     }
 
     @GetMapping
-    public List<UserResponseDto> findUsers() {
-        return userService.findAll();
+    public List<UserResponseDto> findUsers(@RequestParam(name = "limit", defaultValue = "20")
+                                           @Min(value = 1, message = "limit must be greater than zero")
+                                           @Max(value = 100, message = "max limit is 100")
+                                           Integer limit,
+
+                                           @RequestParam(name = "offset", defaultValue = "0")
+                                           @Min(value = 0, message = "offset must be at least zero")
+                                           Integer offset
+                                           ) {
+        return userService.findAll(limit, offset);
     }
 
     @PostMapping
