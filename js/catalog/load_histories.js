@@ -2,24 +2,27 @@ const catalogHtml = document.querySelector('.catalog');
 const catalogLineItemsHtml = document.querySelector('.catalog-line-items');
 const catalogLineItemTemplateHtml = document.querySelector('#catalog-line-item-template');
 
-const API_BASE = 'http://127.0.0.1:5500'; // live server address
+const API_BASE = 'http://127.0.0.1:5500'; // LiveServer address
 const HISTORIES_ENDPOINT = '/histories';
 const USERS_ENDPOINT = '/users';
-const DEFAULT_LIMIT = 10;
-const DEFAULT_OFFSET = 0;
+const DEFAULT_AMOUNT = 10;
+const DEFAULT_PAGE = 1;
 const urlParams = new URLSearchParams(window.location.search);
+const items = [];
 
-let historiesLimit = paramToInt('limit', DEFAULT_LIMIT, 1);
-let historiesOffset = paramToInt('offset', DEFAULT_OFFSET);
+export let itemsAmount = 0;
+export let currentPage = 0;
+let historiesLimit = 0;
+let historiesOffset = 0;
 
 // Fakes
-const fakeHistoriesAmount = 40;
+const FAKE_HISTORIES_AMOUNT = 40;
 const fakeUsers = [];
 const fakeHistories = [];
 
 function createFakeUser(id) {
     return {
-        name: `Obamabinladen${id}`,
+        name: `Obamabinladen${id + 1}`,
         email: 'obamabest@america.com',
         id: id,
     }
@@ -30,7 +33,7 @@ function createFakeHistory(id, userId) {
         id: id,
         graph: null,
         userId: userId,
-        title: `Cubic ${id}`,
+        title: `Cubic ${id + 1}`,
         createdAt: '2026-12-11T14:30:00Z',
     }
 }
@@ -43,7 +46,7 @@ async function fakeFetchUser(id) {
     return await fakeUsers[id];
 }
 
-for (let i = 0; i < fakeHistoriesAmount; i++) {
+for (let i = 0; i < FAKE_HISTORIES_AMOUNT; i++) {
     fakeUsers.push(createFakeUser(i));
     fakeHistories.push(createFakeHistory(i, i));
 }
@@ -65,7 +68,7 @@ function paramToInt(paramName, defaultValue) {
     let value = parseInt(paramString);
     value = Number.isFinite(value) ? value : defaultValue;
 
-    return Math.max(value, 0);
+    return Math.max(value, 1);
 }
 
 function createCatalogLineItem(item) {
@@ -118,7 +121,12 @@ function createItem(history, user) {
     return { title: history.title, creator: user.name, creationDate: toDDMMYYYY(history.createdAt) };
 }
 
-async function loadItems() {
+export async function loadItems() {
+    itemsAmount = paramToInt('amount', DEFAULT_AMOUNT);
+    currentPage = paramToInt('page', DEFAULT_PAGE);
+    historiesLimit = itemsAmount;
+    historiesOffset = itemsAmount * (currentPage - 1);
+    
     // replace fetchHistories with fakeFetchHistories or vice-versa
     const histories = await fakeFetchHistories();
 
