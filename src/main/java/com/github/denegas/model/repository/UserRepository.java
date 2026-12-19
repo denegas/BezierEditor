@@ -18,7 +18,11 @@ public class UserRepository {
     }
 
     public List<User> findAll(int limit, int offset) {
-        return entityManager.createQuery("FROM User", User.class)
+        String hql = """
+                FROM User u
+                ORDER BY u.id DESC
+                """;
+        return entityManager.createQuery(hql, User.class)
                 .setFirstResult(offset)
                 .setMaxResults(limit)
                 .getResultList();

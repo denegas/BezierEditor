@@ -20,7 +20,8 @@ public class HistoryRepository {
 
     public List<History> findAll(int limit, int offset) {
         String hql = """
-                FROM History
+                FROM History h
+                ORDER BY h.createdAt DESC
                 """;
         return entityManager.createQuery(hql, History.class)
                 .setFirstResult(offset)
@@ -52,6 +53,7 @@ public class HistoryRepository {
         String hql = """
                 FROM History h
                 WHERE h.user.id = :userId
+                ORDER BY h.createdAt DESC
                 """;
         return entityManager.createQuery(hql, History.class)
                 .setParameter("userId", userId)
@@ -78,6 +80,7 @@ public class HistoryRepository {
         String hql = """
                 FROM History h
                 WHERE h.title = :title
+                ORDER BY h.createdAt DESC
                 """;
 
         return entityManager.createQuery(hql, History.class)
