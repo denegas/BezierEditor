@@ -7,11 +7,55 @@ const catalogFootbarLastHtml = document.querySelector('.catalog-footbar-last');
 const catalogFootbarPagesHtml = document.querySelector('.catalog-footbar-pages');
 
 const MAX_PAGES_DISPLAYED = 3;
-const catalogFootbarPages = [];
+const pageButtons = [];
 
-function onCatalogFootbarPagesButtonClick(event) {
+let selectedPageButton = null;
 
+function selectPageButton(pageButton) {
+    if (selectedPageButton) {
+        selectedPageButton.html.classList.remove('catalog-footbar-page-button-selected');
+        selectedPageButton = null;
+    }
+
+    const pageButtonHtml = pageButton.html;
+    pageButtonHtml.classList.add('catalog-footbar-page-button-selected');
+
+    selectedPageButton = pageButton;
 }
+
+function onPageButtonClick(event, pageButton) {
+    pageManager.updatePageWithPageParam(pageButton.pageNumber);
+}
+
+function createPageButton(pageNumber) {
+    const pageButtonHtml = document.createElement('button');
+    pageButtonHtml.textContent = pageNumber;
+    pageButtonHtml.classList.add('catalog-footbar-page-button');
+    catalogFootbarPagesHtml.appendChild(pageButtonHtml);
+
+    const pageButton = {
+        html: pageButtonHtml,
+        pageNumber: pageNumber,
+    }
+
+    pageButtons.push(pageButton);
+    pageButtonHtml.addEventListener('pointerdown', (event) => onPageButtonClick(event, pageButton));
+
+    return pageButton;
+}
+
+function createAllPageButtons() {
+    for (let i = 0; i < pageManager.pagesTotal; i++) {
+        const pageNumber = i + 1;
+        const pageButton = createPageButton(pageNumber);
+
+        if (pageNumber == pageManager.currentPage) {
+            selectPageButton(pageButton);
+        }
+    }
+}
+
+createAllPageButtons();
 
 catalogFootbarNextHtml.addEventListener('pointerdown', (event) => {
     const newPage = pageManager.currentPage + 1;
@@ -37,6 +81,18 @@ catalogFootbarLastHtml.addEventListener('pointerdown', (event) => {
     pageManager.updatePageWithPageParam(newPage);
 })
 
-catalogFootbarPagesHtml.querySelectorAll('.catalog-footbar-pages-button').forEach(button => {
-    button.addEventListener('pointerdown', onCatalogFootbarPagesButtonClick);
-});
+window.addEventListener('catalog:pageupdate', (event) => {
+    const items = event.detail.items;
+    const page = event.detail.page;
+    let currentPageButton;
+
+    for (let i = 0; i < pageButtons.length; i++) {
+        const pageButton = pageButtons[i];
+        if (pageButton.pageNumber !== page) continue
+        
+        currentPageButton = pageButton;
+        break;
+    }
+    
+    selectPageButton(currentPageButton);
+})

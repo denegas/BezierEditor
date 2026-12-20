@@ -33,11 +33,16 @@ function paramToInt(paramName, defaultValue) {
 
 function assignUrlParams() {
     urlParams = new URLSearchParams(window.location.search);
+    const newItems = paramToInt('items', DEFAULT_ITEMS);
+    const newPage = paramToInt('page', DEFAULT_PAGE);
 
-    itemsPerPage = paramToInt('items', DEFAULT_ITEMS);
-    currentPage = paramToInt('page', DEFAULT_PAGE);
+    if (newItems === itemsPerPage && newPage === currentPage) return false;
+    itemsPerPage = newItems;
+    currentPage = newPage;
+
     historiesLimit = itemsPerPage;
     historiesOffset = itemsPerPage * (currentPage - 1);
+    return true;
 }
 
 function updateTotalPages() {
@@ -64,17 +69,17 @@ function createCatalogLineItem(item) {
     catalogLineItems.push(catalogLineItemHtml);
 }
 
+function createAllCatalogLineItems(items) {
+    items.forEach(item => {
+        createCatalogLineItem(item);
+    });
+}
+
 function removeCatalogLineItems() {
     catalogLineItems.forEach(catalogLineItemHtml => {
         catalogLineItemHtml.remove();
     });
     catalogLineItems.length = 0;
-}
-
-function createAllCatalogLineItems(items) {
-    items.forEach(item => {
-        createCatalogLineItem(item);
-    });
 }
 
 export function updateUrlParams(items, page) {
@@ -87,16 +92,25 @@ export function updateUrlParams(items, page) {
 }
 
 export async function updatePage() {
+    const paramsChanged = assignUrlParams();
+    if (!paramsChanged) return;
+
     if (updatePageFetching) return;
     updatePageFetching = true;
 
     removeCatalogLineItems();
-    assignUrlParams();
 
     const items = await historiesLoader.loadItems(historiesLimit, historiesOffset);
     createAllCatalogLineItems(items);
 
     updatePageFetching = false;
+
+    window.dispatchEvent(new CustomEvent('catalog:pageupdate', {
+        detail: {
+            items: itemsPerPage,
+            page: currentPage,
+        },
+    }));
 }
 
 export async function updatePageWithParams(items, page) {
