@@ -1,3 +1,8 @@
+const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+function randomInt(min, max) {
+    return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
 const API_BASE = 'http://127.0.0.1:5500'; // LiveServer address
 const HISTORIES_ENDPOINT = '/histories';
 const USERS_ENDPOINT = '/users';
@@ -6,7 +11,11 @@ let historiesLimit = 0;
 let historiesOffset = 0;
 
 // Fakes
-const FAKE_HISTORIES_AMOUNT = 40;
+const FAKE_FETCH_HISTORIES_DELAY_MS = 0;
+const FAKE_FETCH_USER_DELAY_MS = 0;
+const FAKE_FETCH_HISTORIES_TOTAL_DELAY_MS = 0;
+
+const FAKE_HISTORIES_TOTAL = 40;
 const fakeUsers = [];
 const fakeHistories = [];
 
@@ -29,18 +38,37 @@ function createFakeHistory(id, userId) {
 }
 
 async function fakeFetchHistories() {
+    await delay(FAKE_FETCH_HISTORIES_DELAY_MS);
     return await fakeHistories.slice(historiesOffset, historiesOffset + historiesLimit);
 }
 
 async function fakeFetchUser(id) {
+    await delay(FAKE_FETCH_USER_DELAY_MS);
     return await fakeUsers[id];
 }
 
-for (let i = 0; i < FAKE_HISTORIES_AMOUNT; i++) {
+export async function fakeFetchHistoriesTotal() {
+    await delay(FAKE_FETCH_HISTORIES_TOTAL_DELAY_MS);
+    return await fakeHistories.length;
+}
+
+for (let i = 0; i < FAKE_HISTORIES_TOTAL; i++) {
     fakeUsers.push(createFakeUser(i));
     fakeHistories.push(createFakeHistory(i, i));
 }
 // Fakes end
+
+export async function fetchAndLog(fn, ...args) {
+    const start = performance.now();
+    // console.log(`fetchAndLog: '${fn.name}' start`);
+
+    const result = await fn(args);
+
+    const elapsedMs = performance.now() - start;
+    console.log(`fetchAndLog: '${fn.name}' finish: ${elapsedMs}ms`);
+
+    return result;
+}
 
 function toDDMMYYYY(isoString) {
     const d = new Date(isoString);
@@ -81,24 +109,38 @@ async function fetchUser(id) {
     return await res.json();
 }
 
-function createItem(historyG, user) {
-    return { title: historyG.title, creator: user.name, creationDate: toDDMMYYYY(historyG.createdAt) };
+export async function fetchHistoriesTotal() {
+    const url = `${API_BASE}${HISTORIES_ENDPOINT}idk`;
+    const res = await fetch(url, {
+        method: 'GET',
+        headers: {
+            'Accept': 'application/json',
+        }
+    });
+
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+    return await res.json();
+}
+
+function createItem(historyGr, user) {
+    return { title: historyGr.title, creator: user.name, creationDate: toDDMMYYYY(historyGr.createdAt) };
 }
 
 export async function loadItems(limit, offset) {
     historiesLimit = limit;
     historiesOffset = offset;
-    
+
     // replace fetchHistories with fakeFetchHistories or vice-versa
-    const histories = await fakeFetchHistories();
+    const histories = await fetchAndLog(fakeFetchHistories);
     const items = [];
 
     for (let i = 0; i < histories.length; i++) {
-        const historyG = histories[i];
+        const historyGr = histories[i];
         // replace fetchUser with fakeFetchUser or vice-versa
-        const userId = await fakeFetchUser(historyG.userId);
-        const item = createItem(historyG, userId);
-        
+        const userId = await fetchAndLog(fakeFetchUser, historyGr.userId);
+        const item = createItem(historyGr, userId);
+
         items.push(item);
     }
 

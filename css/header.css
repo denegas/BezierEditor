@@ -5,15 +5,8 @@ header {
     align-items: center;
 }
 
-.header-home {
-    font-size: 2rem;
-    color: white;
-    margin: 0 1vw;
-    white-space: nowrap;
-}
-
 .header-button {
-    color: white;
+    color: #eee;
     border: none;
     font-size: 1.8rem;
     background: none;
@@ -26,12 +19,18 @@ header {
     align-self: flex-end;
 }
 
-.header-button:hover {
-    color: #ccc;
+.header-home {
+    font-size: 2rem;
+    color: #fff;
+    margin: 0 1vw;
+    white-space: nowrap;
 }
 
-.header-button__arrow:hover {
+.header-button:hover,
+.header-button:hover .header-arrow-diagonal,
+.header-button:hover .header-arrow {
     color: #ccc;
+    fill: #ccc;
 }
 
 .header-signup {
@@ -39,13 +38,13 @@ header {
 }
 
 .header-arrow-diagonal {
-    height: .7em;
+    height: .8em;
     width: auto;
-    fill: white;
+    fill: #eee;
 }
 
 .header-arrow {
-    height: .9em;
+    height: 1em;
     width: auto;
-    fill: white;
+    fill: #eee;
 }
