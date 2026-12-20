@@ -93,7 +93,7 @@
 }
 
 .catalog-footbar-page-button,
-.catalog-footbar-page-input {
+.catalog-footbar-page-inbetween {
     border: none;
     background: none;
     color: #fff;
@@ -101,14 +101,13 @@
     padding: 0 8px;
 }
 
-.catalog-footbar-page-input {
+.catalog-footbar-page-inbetween {
     field-sizing: content;
     text-align: center;
     padding: 0 10px;
 }
 
-.catalog-footbar-page-button:not(.catalog-footbar-page-button-selected):hover,
-.catalog-footbar-page-input:hover {
+.catalog-footbar-page-button:not(.catalog-footbar-page-button-selected):hover {
     background: #555;
 }
 

@@ -7,15 +7,15 @@ const API_BASE = 'http://127.0.0.1:5500'; // LiveServer address
 const HISTORIES_ENDPOINT = '/histories';
 const USERS_ENDPOINT = '/users';
 
-let historiesLimit = 0;
-let historiesOffset = 0;
+let historiesLimit;
+let historiesOffset;
 
 // Fakes
 const FAKE_FETCH_HISTORIES_DELAY_MS = 0;
 const FAKE_FETCH_USER_DELAY_MS = 0;
 const FAKE_FETCH_HISTORIES_TOTAL_DELAY_MS = 0;
 
-const FAKE_HISTORIES_TOTAL = 40;
+const FAKE_HISTORIES_TOTAL = 32;
 const fakeUsers = [];
 const fakeHistories = [];
 
@@ -60,12 +60,12 @@ for (let i = 0; i < FAKE_HISTORIES_TOTAL; i++) {
 
 export async function fetchAndLog(fn, ...args) {
     const start = performance.now();
-    // console.log(`fetchAndLog: '${fn.name}' start`);
+    // console.info(`fetchAndLog: '${fn.name}' start`);
 
     const result = await fn(args);
 
     const elapsedMs = performance.now() - start;
-    console.log(`fetchAndLog: '${fn.name}' finish: ${elapsedMs}ms`);
+    console.info(`fetchAndLog: '${fn.name}' finish: ${elapsedMs}ms`);
 
     return result;
 }

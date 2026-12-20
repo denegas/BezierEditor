@@ -10,14 +10,13 @@ const catalogLineItems = [];
 
 let urlParams = new URLSearchParams(window.location.search);
 
-export let pagesTotal = 0;
-export let itemsPerPage = 0;
-export let currentPage = 0;
+export let pagesTotal;
+export let itemsPerPage;
+export let currentPage;
 
-let historiesLimit = 0;
-let historiesOffset = 0;
-
-let historiesTotal = 0;
+let historiesLimit;
+let historiesOffset;
+let historiesTotal;
 
 let updatePageFetching = false;
 
