@@ -1,4 +1,5 @@
 import * as pageManager from './page_manager.js';
+import * as algorithms from './algorithms.js';
 
 const catalogFootbarNextHtml = document.querySelector('.catalog-footbar-next');
 const catalogFootbarBackHtml = document.querySelector('.catalog-footbar-back');
@@ -8,6 +9,7 @@ const catalogFootbarPagesHtml = document.querySelector('.catalog-footbar-pages')
 
 const PAGE_BUTTONS_LIMIT = 3;
 const pageButtons = [];
+const inbetweenElements = [];
 
 let selectedPageButton = null;
 
@@ -47,12 +49,13 @@ function createPageButton(pageNumber) {
     }
 }
 
-function removePageButton(pageButton) {
-    const pageButtonHtml = pageButton.html;
-    const i = pageButtons.indexOf(pageButton);
+function removePageButtons() {
+    pageButtons.forEach(pageButton => {
+        const pageButtonHtml = pageButton.html;
+        pageButtonHtml.remove();
+    });
 
-    pageButtons.splice(i, 1);
-    pageButtonHtml.remove();
+    pageButtons.length = 0;
 }
 
 function createInbetweenElement() {
@@ -61,70 +64,31 @@ function createInbetweenElement() {
     inbetweenHtml.classList.add('catalog-footbar-page-inbetween');
     inbetweenHtml.textContent = '...';
     catalogFootbarPagesHtml.appendChild(inbetweenHtml);
+
+    inbetweenElements.push(inbetweenHtml);
 }
 
-const PGC_INBETWEEN_LENGTH_MIN = 2;
-const PGC_HIDE_AMOUNT_MIN = 1;
-const PGC_BORDER_MIN = 1;
+function removeInbetweenElements() {
+    inbetweenElements.forEach(inbetweenElement => {
+        inbetweenElement.remove();
+    })
 
-/**
- * ![diagram](https://c.tenor.com/LOrC1FwduFsAAAAC/tenor.gif)
- * function priorities: hideAmount > inbetweenLength > border. less important values may be changed inside the function depending on count and number.
- * @param {*} count - pages count.
- * @param {*} number - selected page.
- * @param {*} hideAmount - how many numbers to hide either from one or both sides.
- * @param {*} inbetweenLength - how many numbers to show inbetween.
- * @param {*} border - how many extreme numbers (smallest and biggest) to show at each end.
- */
-function pageRangeClamping(count, number, hideAmount = PGC_HIDE_AMOUNT_MIN, inbetweenLength = PGC_INBETWEEN_LENGTH_MIN, border = PGC_BORDER_MIN) {
-    const order = [];
-
-    count = 10;
-    number = 2;
-
-    if (count < 6) {
-        for (let i = 0; i < count; i++) {
-            order[i] = i + 1;
-        }
-    }
-    else {
-        hideAmount = Math.max(PGC_HIDE_AMOUNT_MIN, hideAmount);
-        inbetweenLength = Math.max(PGC_INBETWEEN_LENGTH_MIN, inbetweenLength);
-        border = Math.max(PGC_BORDER_MIN, border);
-
-        const min = hideAmount + border;
-        const fullLength = inbetweenLength + border * 2;
-
-        if (number <= min) {
-            for (let i = 0; i < inbetweenLength; i++) {
-                order[i + border] = i + border + 1;
-            }
-        }
-        else if (number > min && number <= count - min) {
-            const maxStart = count - hideAmount - inbetweenLength;
-            const numberToUse = Math.min(maxStart, number);
-
-            for (let i = 0; i < inbetweenLength; i++) {
-                order[i + border] = numberToUse + i;
-            }
-        }
-        else if (number > count - min) {
-            for (let i = 0; i < inbetweenLength; i++) {
-                const index = inbetweenLength - i;
-
-                order[i + border] = count - index;
-            }
-        }
-
-        order[0] = 1;
-        order[fullLength - 1] = count;
-    }
-
-    console.log(order);
+    inbetweenElements.length = 0;
 }
 
 function createAllPageButtons() {
-    pageRangeClamping();
+    const pageButtonsOrder = algorithms.pageRangeClamping(pageManager.pagesTotal, pageManager.currentPage);
+
+    for (let i = 0; i < pageButtonsOrder.length; i++) {
+        const number = pageButtonsOrder[i];
+
+        if (number > 0) {
+            createPageButton(number);
+        }
+        else if (number === -1) {
+            createInbetweenElement();
+        }
+    }
 }
 
 createAllPageButtons();
@@ -156,21 +120,27 @@ catalogFootbarLastHtml.addEventListener('pointerdown', (event) => {
 window.addEventListener('catalog:pageupdate', (event) => {
     const items = event.detail.items;
     const page = event.detail.page;
-    let currentPageButton;
 
-    for (let i = 0; i < pageButtons.length; i++) {
-        const pageButton = pageButtons[i];
+    removePageButtons();
+    removeInbetweenElements();
 
-        if (pageButton.pageNumber === page) {
-            currentPageButton = pageButton;
-            break;
-        }
-    }
+    createAllPageButtons();
 
-    if (currentPageButton) {
-        selectPageButton(currentPageButton);
-    }
-    else {
-        selectPageButton(null);
-    }
+    // let currentPageButton;
+
+    // for (let i = 0; i < pageButtons.length; i++) {
+    //     const pageButton = pageButtons[i];
+
+    //     if (pageButton.pageNumber === page) {
+    //         currentPageButton = pageButton;
+    //         break;
+    //     }
+    // }
+
+    // if (currentPageButton) {
+    //     selectPageButton(currentPageButton);
+    // }
+    // else {
+    //     selectPageButton(null);
+    // }
 })

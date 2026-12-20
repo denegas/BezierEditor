@@ -15,7 +15,7 @@ const FAKE_FETCH_HISTORIES_DELAY_MS = 0;
 const FAKE_FETCH_USER_DELAY_MS = 0;
 const FAKE_FETCH_HISTORIES_TOTAL_DELAY_MS = 0;
 
-const FAKE_HISTORIES_TOTAL = 32;
+const FAKE_HISTORIES_TOTAL = 40;
 const fakeUsers = [];
 const fakeHistories = [];
 
