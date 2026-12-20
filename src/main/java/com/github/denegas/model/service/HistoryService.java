@@ -2,6 +2,7 @@ package com.github.denegas.model.service;
 
 import com.github.denegas.model.dto.HistoryRequestDto;
 import com.github.denegas.model.dto.HistoryResponseDto;
+import com.github.denegas.model.dto.PageResponseDto;
 import com.github.denegas.model.entity.History;
 import com.github.denegas.model.exception.AlreadyExistsException;
 import com.github.denegas.model.exception.NotFoundException;
@@ -29,10 +30,12 @@ public class HistoryService {
     }
 
     @Transactional(readOnly = true)
-    public List<HistoryResponseDto> findAll(Integer limit, Integer offset) {
+    public PageResponseDto<HistoryResponseDto> findAll(Integer limit, Integer offset) {
         List<History> histories = historyRepository.findAll(limit, offset);
+        List<HistoryResponseDto> historyResponseDtos = historyMapper.toDtoList(histories);
+        Long totalElements = historyRepository.count();
 
-        return historyMapper.toDtoList(histories);
+        return new PageResponseDto<>(historyResponseDtos, limit, offset, totalElements);
     }
 
     @Transactional(readOnly = true)
@@ -67,19 +70,24 @@ public class HistoryService {
     }
 
     @Transactional(readOnly = true)
-    public List<HistoryResponseDto> findAllByUserId(Long userId, Integer limit, Integer offset) {
+    public PageResponseDto<HistoryResponseDto> findAllByUserId(Long userId, Integer limit, Integer offset) {
         validateUserExists(userId);
 
         List<History> histories = historyRepository.findAllByUserId(userId, limit, offset);
+        Long totalElements = historyRepository.countPerUser(userId);
+        List<HistoryResponseDto> historyResponseDtos = historyMapper.toDtoList(histories);
 
-        return historyMapper.toDtoList(histories);
+        return new PageResponseDto<>(historyResponseDtos, limit, offset, totalElements);
     }
 
     @Transactional(readOnly = true)
-    public List<HistoryResponseDto> findAllByTitle(String title, Integer limit, Integer offset) {
+    public PageResponseDto<HistoryResponseDto> findAllByTitle(String title, Integer limit, Integer offset) {
         List<History> histories = historyRepository.findAllByTitle(title, limit, offset);
+        Long totalElements = historyRepository.countByTitle(title);
 
-        return historyMapper.toDtoList(histories);
+        List<HistoryResponseDto> historyResponseDtos = historyMapper.toDtoList(histories);
+
+        return new PageResponseDto<>(historyResponseDtos, limit, offset, totalElements);
     }
 
     @Transactional(readOnly = true)

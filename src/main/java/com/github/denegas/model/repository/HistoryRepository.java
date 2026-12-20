@@ -89,4 +89,38 @@ public class HistoryRepository {
                 .setMaxResults(limit)
                 .getResultList();
     }
+
+    public Long count() {
+        String hql = """
+                SELECT COUNT(h)
+                FROM History h
+                """;
+
+        return entityManager.createQuery(hql, Long.class)
+                .getSingleResult();
+    }
+
+    public Long countByTitle(String title) {
+        String hql = """
+                SELECT COUNT(h)
+                FROM History h
+                WHERE h.title =: title
+                """;
+
+        return entityManager.createQuery(hql, Long.class)
+                .setParameter("title", title)
+                .getSingleResult();
+    }
+
+    public Long countPerUser(long userId) {
+        String hql = """
+                SELECT COUNT(h)
+                FROM History h
+                WHERE h.user.id =: userId
+                """;
+
+        return entityManager.createQuery(hql, Long.class)
+                .setParameter("userId", userId)
+                .getSingleResult();
+    }
 }

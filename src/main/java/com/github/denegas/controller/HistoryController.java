@@ -1,13 +1,13 @@
 package com.github.denegas.controller;
 
 import com.github.denegas.model.dto.HistoryResponseDto;
+import com.github.denegas.model.dto.PageResponseDto;
 import com.github.denegas.model.service.HistoryService;
 import jakarta.validation.constraints.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
 
 @RestController
 @RequestMapping("/histories")
@@ -28,31 +28,31 @@ public class HistoryController {
     }
 
     @GetMapping(params = "!title")
-    public List<HistoryResponseDto> findAll(@RequestParam(name = "limit", defaultValue = "20")
-                                            @Min(value = 1, message = "limit must be greater than zero")
-                                            @Max(value = 100, message = "max limit is 100")
-                                            Integer limit,
+    public PageResponseDto<HistoryResponseDto> findAll(@RequestParam(name = "limit", defaultValue = "20")
+                                                       @Min(value = 1, message = "limit must be greater than zero")
+                                                       @Max(value = 100, message = "max limit is 100")
+                                                       Integer limit,
 
-                                            @RequestParam(name = "offset", defaultValue = "0")
-                                            @Min(value = 0, message = "offset must be at least zero")
-                                            Integer offset) {
+                                                       @RequestParam(name = "offset", defaultValue = "0")
+                                                       @Min(value = 0, message = "offset must be at least zero")
+                                                       Integer offset) {
         return historyService.findAll(limit, offset);
     }
 
     @GetMapping(params = "title")
-    public List<HistoryResponseDto> findAllByTitle(@RequestParam("title")
-                                                   @NotBlank(message = "title is required")
-                                                   @Size(min = 3, max = 50, message = "history title length must be between 3 and 50")
-                                                   String title,
+    public PageResponseDto<HistoryResponseDto> findAllByTitle(@RequestParam("title")
+                                                              @NotBlank(message = "title is required")
+                                                              @Size(min = 3, max = 50, message = "history title length must be between 3 and 50")
+                                                              String title,
 
-                                                   @RequestParam(name = "limit", defaultValue = "20")
-                                                   @Min(value = 1, message = "limit must be greater than zero")
-                                                   @Max(value = 100, message = "max limit is 100")
-                                                   Integer limit,
+                                                              @RequestParam(name = "limit", defaultValue = "20")
+                                                              @Min(value = 1, message = "limit must be greater than zero")
+                                                              @Max(value = 100, message = "max limit is 100")
+                                                              Integer limit,
 
-                                                   @RequestParam(name = "offset", defaultValue = "0")
-                                                   @Min(value = 0, message = "offset must be at least zero")
-                                                   Integer offset) {
+                                                              @RequestParam(name = "offset", defaultValue = "0")
+                                                              @Min(value = 0, message = "offset must be at least zero")
+                                                              Integer offset) {
 
         return historyService.findAllByTitle(title, limit, offset);
     }
