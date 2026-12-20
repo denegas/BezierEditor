@@ -31,7 +31,7 @@ function paramToInt(paramName, defaultValue) {
     return value;
 }
 
-function updateParams() {
+function assignUrlParams() {
     urlParams = new URLSearchParams(window.location.search);
 
     itemsPerPage = paramToInt('items', DEFAULT_ITEMS);
@@ -77,17 +77,39 @@ function createAllCatalogLineItems(items) {
     });
 }
 
+export function updateUrlParams(items, page) {
+    const url = new URL(window.location.href);
+
+    url.searchParams.set('items', items);
+    url.searchParams.set('page', page);
+
+    history.pushState({}, '', url);
+}
+
 export async function updatePage() {
     if (updatePageFetching) return;
     updatePageFetching = true;
 
     removeCatalogLineItems();
-    updateParams();
+    assignUrlParams();
 
     const items = await historiesLoader.loadItems(historiesLimit, historiesOffset);
     createAllCatalogLineItems(items);
 
     updatePageFetching = false;
+}
+
+export async function updatePageWithParams(items, page) {
+    updateUrlParams(items, page);
+    updatePage();
+}
+
+export async function updatePageWithItemsParam(items) {
+    updatePageWithParams(items, currentPage);
+}
+
+export async function updatePageWithPageParam(page) {
+    updatePageWithParams(itemsPerPage, page);
 }
 
 window.addEventListener('popstate', (event) => {

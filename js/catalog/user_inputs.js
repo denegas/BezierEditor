@@ -1,41 +1,42 @@
-import * as pageMananger from './page_manager.js';
+import * as pageManager from './page_manager.js';
 
 const catalogFootbarNextHtml = document.querySelector('.catalog-footbar-next');
 const catalogFootbarBackHtml = document.querySelector('.catalog-footbar-back');
 const catalogFootbarFirstHtml = document.querySelector('.catalog-footbar-first');
 const catalogFootbarLastHtml = document.querySelector('.catalog-footbar-last');
+const catalogFootbarPagesHtml = document.querySelector('.catalog-footbar-pages');
 
 const MAX_PAGES_DISPLAYED = 3;
-
 const catalogFootbarPages = [];
 
-function changeUrlParams(items, page) {
-    const url = new URL(window.location.href);
+function onCatalogFootbarPagesButtonClick(event) {
 
-    url.searchParams.set('items', items);
-    url.searchParams.set('page', page);
-
-    history.pushState({}, '', url);
 }
 
 catalogFootbarNextHtml.addEventListener('pointerdown', (event) => {
-    if (pageMananger.currentPage + 1 > pageMananger.pagesTotal) return;
-    changeUrlParams(pageMananger.itemsPerPage, pageMananger.currentPage + 1);
-    pageMananger.updatePage();
+    const newPage = pageManager.currentPage + 1;
+    if (newPage > pageManager.pagesTotal) return;
+
+    pageManager.updatePageWithPageParam(newPage);
 })
 
 catalogFootbarBackHtml.addEventListener('pointerdown', (event) => {
-    if (pageMananger.currentPage - 1 <= 0) return;
-    changeUrlParams(pageMananger.itemsPerPage, pageMananger.currentPage - 1);
-    pageMananger.updatePage();
+    const newPage = pageManager.currentPage - 1;
+    if (newPage <= 0) return;
+
+    pageManager.updatePageWithPageParam(newPage);
 })
 
 catalogFootbarFirstHtml.addEventListener('pointerdown', (event) => {
-    changeUrlParams(pageMananger.itemsPerPage, 1);
-    pageMananger.updatePage();
+    const newPage = 1;
+    pageManager.updatePageWithPageParam(newPage);
 })
 
 catalogFootbarLastHtml.addEventListener('pointerdown', (event) => {
-    changeUrlParams(pageMananger.itemsPerPage, pageMananger.pagesTotal);
-    pageMananger.updatePage();
+    const newPage = pageManager.pagesTotal;
+    pageManager.updatePageWithPageParam(newPage);
 })
+
+catalogFootbarPagesHtml.querySelectorAll('.catalog-footbar-pages-button').forEach(button => {
+    button.addEventListener('pointerdown', onCatalogFootbarPagesButtonClick);
+});
