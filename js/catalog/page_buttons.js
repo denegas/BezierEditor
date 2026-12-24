@@ -2,7 +2,6 @@ import * as algorithms from './algorithms.js';
 
 const catalogFootbarPagesHtml = document.querySelector('.catalog-footbar-pages');
 
-const PAGE_BUTTONS_LIMIT = 3;
 const pageButtons = [];
 const inbetweenElements = [];
 
@@ -33,11 +32,32 @@ function createPageButton(pageNumber, currentPage, inputFn) {
     }
 
     pageButtons.push(pageButton);
-    pageButtonHtml.addEventListener('pointerdown', (event) => inputFn(event, pageButton));
+    pageButtonHtml.addEventListener('pointerdown', () => inputFn(pageButton));
 
     if (pageNumber == currentPage) {
         selectPageButton(pageButton);
     }
+}
+
+function createInbetweenElement(inputFn) {
+    const inbetweenHtml = document.createElement('input');
+
+    inbetweenHtml.classList.add('catalog-footbar-page-inbetween');
+    inbetweenHtml.placeholder = '...';
+    catalogFootbarPagesHtml.appendChild(inbetweenHtml);
+
+    inbetweenElements.push(inbetweenHtml);
+
+    inbetweenHtml.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter') {
+            const value = inbetweenHtml.value;
+
+            inputFn(value);
+        }
+    })
+    inbetweenHtml.addEventListener('blur', (event) => {
+        inbetweenHtml.value = '';
+    })
 }
 
 function removePageButtons() {
@@ -49,16 +69,6 @@ function removePageButtons() {
     pageButtons.length = 0;
 }
 
-function createInbetweenElement() {
-    const inbetweenHtml = document.createElement('span');
-
-    inbetweenHtml.classList.add('catalog-footbar-page-inbetween');
-    inbetweenHtml.textContent = '...';
-    catalogFootbarPagesHtml.appendChild(inbetweenHtml);
-
-    inbetweenElements.push(inbetweenHtml);
-}
-
 function removeInbetweenElements() {
     inbetweenElements.forEach(inbetweenElement => {
         inbetweenElement.remove();
@@ -67,17 +77,17 @@ function removeInbetweenElements() {
     inbetweenElements.length = 0;
 }
 
-export function createAllPageButtons(pagesTotal, currentPage, inputFn) {
+export function createAllPageButtons(pagesTotal, currentPage, pageButtonFn, inbetweenElementFn) {
     const pageButtonsOrder = algorithms.pageRangeClamping(pagesTotal, currentPage);
 
     for (let i = 0; i < pageButtonsOrder.length; i++) {
         const number = pageButtonsOrder[i];
 
         if (number > 0) {
-            createPageButton(number, currentPage, inputFn);
+            createPageButton(number, currentPage, pageButtonFn);
         }
         else if (number === -1) {
-            createInbetweenElement();
+            createInbetweenElement(inbetweenElementFn);
         }
     }
 }

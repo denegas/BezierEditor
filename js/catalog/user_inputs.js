@@ -6,12 +6,19 @@ const catalogFootbarBackHtml = document.querySelector('.catalog-footbar-back');
 const catalogFootbarFirstHtml = document.querySelector('.catalog-footbar-first');
 const catalogFootbarLastHtml = document.querySelector('.catalog-footbar-last');
 
-function onPageButtonClick(event, pageButton) {
+function onPageButtonClick(pageButton) {
     pageManager.updatePageWithPageParam(pageButton.pageNumber);
 }
 
+function onInbetweenElementClick(value) {
+    const pageNumber = parseInt(value);
+    if (Number.isNaN(pageNumber)) return;
+
+    pageManager.updatePageWithPageParam(pageNumber);
+}
+
 function createAllPageButtons() {
-    pageButtons.createAllPageButtons(pageManager.pagesTotal, pageManager.currentPage, onPageButtonClick);
+    pageButtons.createAllPageButtons(pageManager.pagesTotal, pageManager.currentPage, onPageButtonClick, onInbetweenElementClick);
 }
 
 function updatePageButtons() {
