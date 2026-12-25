@@ -131,5 +131,7 @@ window.addEventListener('popstate', (event) => {
 
 updatePage();
 
-historiesTotal = await historiesLoader.fetchAndLog(historiesLoader.fakeFetchHistoriesTotal);
+const pageResponse = await historiesLoader.fetchAndLog(historiesLoader.fakeFetchPage, 0, 0);
+historiesTotal = pageResponse.totalElements;
+
 updateTotalPages();

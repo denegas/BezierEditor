@@ -13,7 +13,6 @@ let historiesOffset;
 // Fakes
 const FAKE_FETCH_HISTORIES_DELAY_MS = 0;
 const FAKE_FETCH_USER_DELAY_MS = 0;
-const FAKE_FETCH_HISTORIES_TOTAL_DELAY_MS = 0;
 
 const FAKE_HISTORIES_TOTAL = 40;
 const fakeUsers = [];
@@ -37,19 +36,22 @@ function createFakeHistory(id, userId) {
     }
 }
 
-async function fakeFetchHistories() {
+export async function fakeFetchPage(limit, offset) {
     await delay(FAKE_FETCH_HISTORIES_DELAY_MS);
-    return await fakeHistories.slice(historiesOffset, historiesOffset + historiesLimit);
+    const histories = fakeHistories.slice(offset, offset + limit);
+    
+    const json = {
+        content: histories,
+        totalElements: fakeHistories.length,
+        limit: historiesLimit,
+        offset: historiesOffset,
+    }
+    return json;
 }
 
 async function fakeFetchUser(id) {
     await delay(FAKE_FETCH_USER_DELAY_MS);
     return await fakeUsers[id];
-}
-
-export async function fakeFetchHistoriesTotal() {
-    await delay(FAKE_FETCH_HISTORIES_TOTAL_DELAY_MS);
-    return await fakeHistories.length;
 }
 
 for (let i = 0; i < FAKE_HISTORIES_TOTAL; i++) {
@@ -62,7 +64,7 @@ export async function fetchAndLog(fn, ...args) {
     const start = performance.now();
     // console.info(`fetchAndLog: '${fn.name}' start`);
 
-    const result = await fn(args);
+    const result = await fn(...args);
 
     const elapsedMs = performance.now() - start;
     console.info(`fetchAndLog: '${fn.name}' finish: ${elapsedMs}ms`);
@@ -81,8 +83,8 @@ function toDDMMYYYY(isoString) {
     }).format(d).replaceAll('/', '-');
 }
 
-async function fetchHistories() {
-    const url = `${API_BASE}${HISTORIES_ENDPOINT}?limit=${historiesLimit}&offset=${historiesOffset}`;
+export async function fetchPage(limit, offset) {
+    const url = `${API_BASE}${HISTORIES_ENDPOINT}?limit=${limit}&offset=${offset}`;
     const res = await fetch(url, {
         method: 'GET',
         headers: {
@@ -131,14 +133,16 @@ export async function loadItems(limit, offset) {
     historiesLimit = limit;
     historiesOffset = offset;
 
-    // replace fetchHistories with fakeFetchHistories or vice-versa
-    const histories = await fetchAndLog(fakeFetchHistories);
+    // replace fetchPage with fakeFetchPage or vice-versa
+    const pageResponse = await fetchAndLog(fakeFetchPage, historiesLimit, historiesOffset);
+    const histories = pageResponse.content;
     const items = [];
 
     for (let i = 0; i < histories.length; i++) {
         const historyGr = histories[i];
         // replace fetchUser with fakeFetchUser or vice-versa
-        const userId = await fetchAndLog(fakeFetchUser, historyGr.userId);
+        const userResponse = await fetchAndLog(fakeFetchUser, historyGr.userId);
+        const userId = userResponse.id;
         const item = createItem(historyGr, userId);
 
         items.push(item);
