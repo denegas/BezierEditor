@@ -1,4 +1,4 @@
-import * as historiesLoader from './histories_loader.js';
+import * as pageLoader from './page_loader.js';
 
 const catalogLineItemsHtml = document.querySelector('.catalog-line-items');
 const catalogLineItemTemplateHtml = document.querySelector('#catalog-line-item-template');
@@ -17,8 +17,6 @@ export let currentPage;
 let historiesLimit;
 let historiesOffset;
 let historiesTotal;
-
-let updatePageFetching = false;
 
 function paramToInt(paramName, defaultValue) {
     const paramString = urlParams.get(paramName);
@@ -94,15 +92,10 @@ export async function updatePage() {
     const paramsChanged = assignUrlParams();
     if (!paramsChanged) return;
 
-    if (updatePageFetching) return;
-    updatePageFetching = true;
-
+    
+    const items = await pageLoader.loadItems(historiesLimit, historiesOffset);
     removeCatalogLineItems();
-
-    const items = await historiesLoader.loadItems(historiesLimit, historiesOffset);
     createAllCatalogLineItems(items);
-
-    updatePageFetching = false;
 
     window.dispatchEvent(new CustomEvent('catalog:pageupdate', {
         detail: {
@@ -129,9 +122,9 @@ window.addEventListener('popstate', (event) => {
     updatePage();
 })
 
-updatePage();
-
-const pageResponse = await historiesLoader.fetchAndLog(historiesLoader.fakeFetchPage, 0, 0);
+const pageResponse = await pageLoader.fetchAndLog(pageLoader.fakeFetchPage, 0, 0);
 historiesTotal = pageResponse.totalElements;
+
+updatePage();
 
 updateTotalPages();
