@@ -37,14 +37,8 @@ header {
     margin-left: auto;
 }
 
-.header-arrow-diagonal {
-    height: .8em;
-    width: auto;
-    fill: #eee;
-}
-
 .header-arrow {
-    height: 1em;
-    width: auto;
+    height: auto;
+    width: .8em;
     fill: #eee;
 }

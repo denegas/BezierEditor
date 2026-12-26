@@ -74,10 +74,10 @@
 
 .catalog-footbar-first-arrow,
 .catalog-footbar-last-arrow {
-    fill: #222;
+    fill: #000;
     height: 1.6em;
-    aspect-ratio: 1 / 1;
     width: auto;
+    aspect-ratio: 1 / 1;
 }
 
 .catalog-footbar-first-arrow {
