@@ -9,7 +9,7 @@
     <link rel="stylesheet" href="../css/catalog/catalog_toolbar.css">
     <link rel="stylesheet" href="../css/catalog/catalog_content.css">
     <link rel="stylesheet" href="../css/catalog/catalog_sidebar.css">
-    <link rel="stylesheet" href="../css/catalog/catalog_line.css">
+    <link rel="stylesheet" href="../css/catalog/catalog_cards.css">
     <link rel="stylesheet" href="../css/catalog/catalog_footbar.css">
 
     <meta charset="UTF-8">
@@ -32,32 +32,129 @@
             </form>
         </div>
         <div class="catalog-content">
-            <div class="catalog-sidebar">
-                <div class="catalog-smallbar">
-                    <span class="catalog-smallbar-text">Options & Filters</span>
-                </div>
-                <div class="catalog-sidebar-items">
-                    <div class="catalog-sidebar-item">
+            <div class="catalog-container catalog-sidebar">
+                <span class="catalog-title">Options & Filters</span>
+                <div class="catalog-container-items">
+                    <div class="catalog-sidebar-item catalog-container-item">
                         <span class="catalog-sidebar-item-name">Items per page</span>
 
-                        <input class="catalog-sidebar-item-input" type="number">
-                        
-                        <input class="catalog-sidebar-item-button" type="radio" name="catalog-sidebar-items_per_page-radio">
-                        <input class="catalog-sidebar-item-button" type="radio" name="catalog-sidebar-items_per_page-radio">
-                        <input class="catalog-sidebar-item-button" type="radio" name="catalog-sidebar-items_per_page-radio">
-                        <input class="catalog-sidebar-item-button" type="radio" name="catalog-sidebar-items_per_page-radio">
-                        <input class="catalog-sidebar-item-button" type="radio" name="catalog-sidebar-items_per_page-radio">
+                        <input class="catalog-sidebar-item-input" type="number" placeholder="Amount">
+
+                        <div class="catalog-sidebar-item-option">
+                            <input class="catalog-sidebar-item-option-button" type="radio" name="items-per-page">
+                            <label class="catalog-sidebar-item-option-label">5</label>
+                        </div>
+                        <div class="catalog-sidebar-item-option">
+                            <input class="catalog-sidebar-item-option-button" type="radio" name="items-per-page">
+                            <label class="catalog-sidebar-item-option-label">10</label>
+                        </div>
+                        <div class="catalog-sidebar-item-option">
+                            <input class="catalog-sidebar-item-option-button" type="radio" name="items-per-page">
+                            <label class="catalog-sidebar-item-option-label">15</label>
+                        </div>
+                        <div class="catalog-sidebar-item-option">
+                            <input class="catalog-sidebar-item-option-button" type="radio" name="items-per-page">
+                            <label class="catalog-sidebar-item-option-label">20</label>
+                        </div>
+                        <div class="catalog-sidebar-item-option">
+                            <input class="catalog-sidebar-item-option-button" type="radio" name="items-per-page">
+                            <label class="catalog-sidebar-item-option-label">50</label>
+                        </div>
+                    </div>
+                    <div class="catalog-sidebar-item catalog-container-item">
+                        <span class="catalog-sidebar-item-name">Items per page</span>
+
+                        <input class="catalog-sidebar-item-input" type="number" placeholder="Amount">
+
+                        <div class="catalog-sidebar-item-option">
+                            <input class="catalog-sidebar-item-option-button" type="radio" name="items-per-page">
+                            <label class="catalog-sidebar-item-option-label">5</label>
+                        </div>
+                        <div class="catalog-sidebar-item-option">
+                            <input class="catalog-sidebar-item-option-button" type="radio" name="items-per-page">
+                            <label class="catalog-sidebar-item-option-label">10</label>
+                        </div>
+                        <div class="catalog-sidebar-item-option">
+                            <input class="catalog-sidebar-item-option-button" type="radio" name="items-per-page">
+                            <label class="catalog-sidebar-item-option-label">15</label>
+                        </div>
+                        <div class="catalog-sidebar-item-option">
+                            <input class="catalog-sidebar-item-option-button" type="radio" name="items-per-page">
+                            <label class="catalog-sidebar-item-option-label">20</label>
+                        </div>
+                        <div class="catalog-sidebar-item-option">
+                            <input class="catalog-sidebar-item-option-button" type="radio" name="items-per-page">
+                            <label class="catalog-sidebar-item-option-label">50</label>
+                        </div>
+                    </div>
+                    <div class="catalog-sidebar-item catalog-container-item">
+                        <span class="catalog-sidebar-item-name">Items per page</span>
+
+                        <input class="catalog-sidebar-item-input" type="number" placeholder="Amount">
+
+                        <div class="catalog-sidebar-item-option">
+                            <input class="catalog-sidebar-item-option-button" type="radio" name="items-per-page">
+                            <label class="catalog-sidebar-item-option-label">5</label>
+                        </div>
+                        <div class="catalog-sidebar-item-option">
+                            <input class="catalog-sidebar-item-option-button" type="radio" name="items-per-page">
+                            <label class="catalog-sidebar-item-option-label">10</label>
+                        </div>
+                        <div class="catalog-sidebar-item-option">
+                            <input class="catalog-sidebar-item-option-button" type="radio" name="items-per-page">
+                            <label class="catalog-sidebar-item-option-label">15</label>
+                        </div>
+                        <div class="catalog-sidebar-item-option">
+                            <input class="catalog-sidebar-item-option-button" type="radio" name="items-per-page">
+                            <label class="catalog-sidebar-item-option-label">20</label>
+                        </div>
+                        <div class="catalog-sidebar-item-option">
+                            <input class="catalog-sidebar-item-option-button" type="radio" name="items-per-page">
+                            <label class="catalog-sidebar-item-option-label">50</label>
+                        </div>
                     </div>
                 </div>
             </div>
-            <div class="catalog catalog-line">
-                <div class="catalog-smallbar">
-                    <span class="catalog-smallbar-text">Name</span>
-                    <span class="catalog-smallbar-text">Creator</span>
-                    <span class="catalog-smallbar-text">Creation date</span>
-                    <span class="catalog-smallbar-text catalog-smallbar-right">Graph</span>
+            <div class="catalog-container catalog">
+                <span class="catalog-title">Graphs</span>
+                <div class="catalog-container-items">
+                    <div class="catalog-container-item catalog-card">
+                        <div class="catalog-card-graph"></div>
+                        <span class="catalog-card-name">
+                            Cubic1
+                        </span>
+                        <span class="catalog-card-creator">
+                            Creator: Obamabinladen1
+                        </span>
+                        <span class="catalog-card-creation-date">
+                            Creation date: 18-12-2026
+                        </span>
+                    </div>
+                    <div class="catalog-container-item catalog-card">
+                        <div class="catalog-card-graph"></div>
+                        <span class="catalog-card-name">
+                            Cubic1
+                        </span>
+                        <span class="catalog-card-creator">
+                            Creator: Obamabinladen1
+                        </span>
+                        <span class="catalog-card-creation-date">
+                            Creation date: 18-12-2026
+                        </span>
+                    </div>
+                    <div class="catalog-container-item catalog-card">
+                        <div class="catalog-card-graph"></div>
+                        <span class="catalog-card-name">
+                            Cubic1
+                        </span>
+                        <span class="catalog-card-creator">
+                            Creator: Obamabinladen1
+                        </span>
+                        <span class="catalog-card-creation-date">
+                            Creation date: 18-12-2026
+                        </span>
+                    </div>
                 </div>
-                <div class="catalog-line-items"></div>
             </div>
         </div>
         <div class="catalog-footbar">
