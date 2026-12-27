@@ -91,7 +91,6 @@ export function updateUrlParams(items, page) {
 export async function updatePage() {
     const paramsChanged = assignUrlParams();
     if (!paramsChanged) return;
-
     
     const items = await pageLoader.loadItems(historiesLimit, historiesOffset);
     removeCatalogLineItems();

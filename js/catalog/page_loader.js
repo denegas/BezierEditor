@@ -141,9 +141,9 @@ export async function loadItems(limit, offset) {
     for (let i = 0; i < histories.length; i++) {
         const historyGr = histories[i];
         // replace fetchUser with fakeFetchUser or vice-versa
-        const userResponse = await fetchAndLog(fakeFetchUser, historyGr.userId);
-        const userId = userResponse.id;
-        const item = createItem(historyGr, userId);
+        const userId = historyGr.id;
+        const userResponse = await fetchAndLog(fakeFetchUser, userId);
+        const item = createItem(historyGr, userResponse);
 
         items.push(item);
     }
