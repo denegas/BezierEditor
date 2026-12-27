@@ -3,10 +3,3 @@ main {
     flex-direction: column;
     min-height: 100vh;
 }
-
-.catalog {
-    min-height: 40px;
-    width: calc(100% - 30vw);
-    margin: 20px 0;
-    background: #222;
-}

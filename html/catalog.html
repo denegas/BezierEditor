@@ -7,6 +7,8 @@
 
     <link rel="stylesheet" href="../css/catalog/catalog.css">
     <link rel="stylesheet" href="../css/catalog/catalog_toolbar.css">
+    <link rel="stylesheet" href="../css/catalog/catalog_content.css">
+    <link rel="stylesheet" href="../css/catalog/catalog_sidebar.css">
     <link rel="stylesheet" href="../css/catalog/catalog_line.css">
     <link rel="stylesheet" href="../css/catalog/catalog_footbar.css">
 
@@ -29,14 +31,34 @@
                 </button>
             </form>
         </div>
-        <div class="catalog catalog-line">
-            <div class="catalog-line-toolbar">
-                <span class="catalog-line-toolbar-text">Name</span>
-                <span class="catalog-line-toolbar-text">Creator</span>
-                <span class="catalog-line-toolbar-text">Creation date</span>
-                <span class="catalog-line-toolbar-text catalog-line-toolbar-right">Graph</span>
+        <div class="catalog-content">
+            <div class="catalog-sidebar">
+                <div class="catalog-smallbar">
+                    <span class="catalog-smallbar-text">Options & Filters</span>
+                </div>
+                <div class="catalog-sidebar-items">
+                    <div class="catalog-sidebar-item">
+                        <span class="catalog-sidebar-item-name">Items per page</span>
+
+                        <input class="catalog-sidebar-item-input" type="number">
+                        
+                        <input class="catalog-sidebar-item-button" type="radio" name="catalog-sidebar-items_per_page-radio">
+                        <input class="catalog-sidebar-item-button" type="radio" name="catalog-sidebar-items_per_page-radio">
+                        <input class="catalog-sidebar-item-button" type="radio" name="catalog-sidebar-items_per_page-radio">
+                        <input class="catalog-sidebar-item-button" type="radio" name="catalog-sidebar-items_per_page-radio">
+                        <input class="catalog-sidebar-item-button" type="radio" name="catalog-sidebar-items_per_page-radio">
+                    </div>
+                </div>
             </div>
-            <div class="catalog-line-items"></div>
+            <div class="catalog catalog-line">
+                <div class="catalog-smallbar">
+                    <span class="catalog-smallbar-text">Name</span>
+                    <span class="catalog-smallbar-text">Creator</span>
+                    <span class="catalog-smallbar-text">Creation date</span>
+                    <span class="catalog-smallbar-text catalog-smallbar-right">Graph</span>
+                </div>
+                <div class="catalog-line-items"></div>
+            </div>
         </div>
         <div class="catalog-footbar">
             <button class="catalog-footbar-first">
@@ -70,12 +92,12 @@
             <span class="catalog-line-item-creation-date">Creation date</span>
 
             <div class="catalog-line-item-graph">
-                
+
             </div>
         </div>
     </template>
     <script src="../js/common.js"></script>
-    
+
     <script type="module" src="../js/catalog/user_inputs.js"></script>
 </body>
 

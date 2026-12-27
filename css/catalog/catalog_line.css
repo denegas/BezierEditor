@@ -3,23 +3,6 @@
     flex-direction: column;
 }
 
-.catalog-line-toolbar {
-    display: flex;
-    height: 24px;
-    align-items: center;
-    padding: 0 10px;
-    gap: 1.4vw;
-}
-
-.catalog-line-toolbar-text {
-    font-size: 1.2rem;
-    color: #fff;
-}
-
-.catalog-line-toolbar-right {
-    margin-left: auto;
-}
-
 .catalog-line-items {
     display: flex;
     flex-direction: column;
