@@ -10,8 +10,20 @@
   <properties>
     <maven.compiler.release>21</maven.compiler.release>
     <spring.version>7.0.11</spring.version>
+    <spring-security.version>7.0.9</spring-security.version>
     <org.mapstruct.version>1.6.3</org.mapstruct.version>
 </properties>
+  <dependencyManagement>
+    <dependencies>
+      <dependency>
+        <groupId>org.springframework</groupId>
+        <artifactId>spring-framework-bom</artifactId>
+        <version>${spring.version}</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+    </dependencies>
+  </dependencyManagement>
   <dependencies>
 
     <dependency>
@@ -28,9 +40,20 @@
 
     <dependency>
       <groupId>org.springframework.security</groupId>
-      <artifactId>spring-security-crypto</artifactId>
-      <version>7.0.9</version>
+      <artifactId>spring-security-web</artifactId>
+      <version>${spring-security.version}</version>
     </dependency>
+    <dependency>
+      <groupId>org.springframework.security</groupId>
+      <artifactId>spring-security-config</artifactId>
+      <version>${spring-security.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>org.springframework.security</groupId>
+      <artifactId>spring-security-crypto</artifactId>
+      <version>${spring-security.version}</version>
+    </dependency>
+
 
     <dependency>
       <groupId>jakarta.servlet</groupId>

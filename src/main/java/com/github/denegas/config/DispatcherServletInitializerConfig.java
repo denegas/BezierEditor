@@ -1,12 +1,13 @@
 package com.github.denegas.config;
 
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 import org.springframework.web.servlet.support.AbstractAnnotationConfigDispatcherServletInitializer;
 
 public class DispatcherServletInitializerConfig extends AbstractAnnotationConfigDispatcherServletInitializer {
     @Override
     protected Class<?> @Nullable [] getRootConfigClasses() {
-        return null;
+        return new Class[]{SpringSecurityConfig.class, HibernateConfig.class};
     }
 
     @Override
@@ -15,6 +16,7 @@ public class DispatcherServletInitializerConfig extends AbstractAnnotationConfig
     }
 
     @Override
+    @NullMarked
     protected String[] getServletMappings() {
         return new String[]{"/"};
     }

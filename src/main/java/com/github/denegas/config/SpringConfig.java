@@ -5,7 +5,7 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.web.servlet.config.annotation.EnableWebMvc;
 
 @Configuration
-@ComponentScan("com.github.denegas")
+@ComponentScan({"com.github.denegas.controller", "com.github.denegas.advice"})
 @EnableWebMvc
 public class SpringConfig {
 }

@@ -20,8 +20,8 @@ public class AuthenticationController {
         this.userService = userService;
     }
 
-    @PostMapping("/login")
-    public LoginResponseDto login(@RequestBody @Valid LoginRequestDto loginRequestDto) {
-        return userService.login(loginRequestDto);
-    }
+//    @PostMapping("/login")
+//    public LoginResponseDto login(@RequestBody @Valid LoginRequestDto loginRequestDto) {
+//        return userService.login(loginRequestDto);
+//    }
 }
