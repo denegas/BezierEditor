@@ -1,0 +1,39 @@
+.catalog-content {
+    display: flex;
+    width: 80vw;
+    gap: 8px;
+    margin: 40px 0;
+    /* align-items: flex-start; */
+}
+
+.catalog-title {
+    height: 32px;
+    font-size: 1.4rem;
+    color: #fff;
+    padding-left: 4px;
+}
+
+.catalog-container {
+    background: #222;
+    padding: 4px;
+    display: flex;
+    flex-direction: column;
+}
+
+.catalog-container-items {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.catalog-container-items > *:nth-child(odd) {
+    background: #333;
+}
+
+.catalog-container-items > *:nth-child(even) {
+    background: #292929;
+}
+
+.catalog-container-item {
+    padding: 4px;
+}

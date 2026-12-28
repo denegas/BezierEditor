@@ -7,7 +7,6 @@
     position: absolute;
     display: flex;
     flex-direction: column;
-    color: white;
 }
 
 /* toolbar */
@@ -19,8 +18,9 @@
 
 .toolbar-corner-left,
 .toolbar-corner-right {
-    height: 75%;
-    align-self: flex-end;
+    height: 100%;
+    fill: var(--window-color);
+    flex-shrink: 0;
 }
 
 .toolbar-corner-right {
@@ -31,7 +31,6 @@
     background: var(--window-color);
     width: 100%;
     height: 100%;
-    border-radius: 10px 10px 0 0;
 }
 
 .toolbar-main {
@@ -61,11 +60,12 @@
 
 /* some premade styles */
 /* title toolbar */
-.title-toolbar {
+.toolbar-title {
     display: flex;
     justify-content: center;
+    color: #fff;
 }
 
-.title-toolbar span {
+.toolbar-title-text {
     font-size: 1.5rem;
 }

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/header.css">
+    <link rel="stylesheet" href="../css/components/window.css">
+    <link rel="stylesheet" href="../css/components/properties.css">
+    <link rel="stylesheet" href="../css/authentication/signup.css">
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Authorization</title>
+</head>
+
+<body>
+    <div id="header-placeholder"></div>
+    <main>
+        <div class="window signup-window">
+            <div class="toolbar">
+                <div class="toolbar-corner-left" data-svg="../assets/icons/smooth_corner.svg"></div>
+                <div class="toolbar-main-background">
+                    <div class="toolbar-main toolbar-title">
+                        <span class="toolbar-title-text">Sign-up</span>
+                    </div>
+                </div>
+                <div class="toolbar-corner-right" data-svg="../assets/icons/smooth_corner.svg"></div>
+            </div>
+            <div class="window-main-background">
+                <div class="window-main properties">
+                    <div class="property-field property-text">
+                        <label class="property-label">Username</label>
+                        <input class="property-input" type="text" placeholder="username">
+                        <span class="property-hint">Incorrect username</span>
+                    </div>
+
+                    <div class="property-field property-password">
+                        <label class="property-label">Password</label>
+                        <input class="property-input" type="password" placeholder="password">
+                        <button class="property-toggle">
+                            <div class="property-toggle-icon" data-svg="../assets/icons/visibility_off.svg"></div>
+                        </button>
+                        <span class="property-hint">Incorrect username</span>
+                    </div>
+
+                    <div class="property-field property-text">
+                        <label class="property-label">Email</label>
+                        <input class="property-input" type="text" placeholder="mail@gmail.com">
+                        <span class="property-hint">Incorrect username</span>
+                    </div>
+
+                    <button class="property-button signup-create">Create account</button>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script src="../js/common.js"></script>
+</body>
+
+</html>

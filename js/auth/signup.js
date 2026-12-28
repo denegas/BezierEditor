@@ -10,87 +10,62 @@ const passwordProperty = document.querySelector('.signup-password');
 const emailProperty = document.querySelector('.signup-email');
 const createProperty = document.querySelector('.signup-create');
 
-let usernameValue = '';
-let passwordValue = '';
-let emailValue = '';
+const propertiesData = {
+    Username: {
+        Value: '',
+        Html: usernameProperty,
+        DialogMsg: authMessages.SIGNUP_REQUIREMENTS.USERNAME_REQUIREMENTS,
+        Regex: VALID_USERNAME_REGEX,
+    },
+    Password: {
+        Value: '',
+        Html: passwordProperty,
+        DialogMsg: authMessages.SIGNUP_REQUIREMENTS.PASSWORD_REQUIREMENTS,
+        Regex: VALID_PASSWORD_REGEX,
+    },
+    Email: {
+        Value: '',
+        Html: emailProperty,
+        DialogMsg: null,
+        Regex: VALID_EMAIL_REGEX,
+    },
+}
 
-function setUsername() {
-    const usernameInput = usernameProperty.querySelector('input');
-    usernameInput.dataset.dialogHover = authMessages.SIGNUP_REQUIREMENTS.USERNAME_REQUIREMENTS;
+function setInputProperty(propertyName) {
+    const propertyData = propertiesData[propertyName]
+    const propertyHtml = propertyData.Html;
+    const dialogMsg = propertyData.DialogMsg;
+    const regex = propertyData.Regex;
 
-    usernameInput.addEventListener('blur', (e) => {
-        const text = usernameInput.value;
+    const inputHtml = propertyHtml.querySelector('input');
+
+    if (dialogMsg) {
+        inputHtml.dataset.dialogHover = dialogMsg;
+    }
+
+    inputHtml.addEventListener('blur', (e) => {
+        const text = inputHtml.value;
         const isEmpty = text === '';
-        const isValid = VALID_USERNAME_REGEX.test(text);
+        const isValid = regex.test(text);
 
-        usernameValue = isValid ? text : '';
+        propertyData.Value = isValid ? text : '';
 
         if (isEmpty) {
-            hideLabelsWhenValueEmpty(usernameInput, usernameProperty);
+            hideLabelsWhenValueEmpty(inputHtml, propertyHtml);
 
             return;
         }
         else if (!isValid) {
-            showValidationLabels(usernameInput, usernameProperty, authMessages.SIGNUP_VALIDATION.USERNAME_TOO_SHORT);
+            // will change this line when implementing different validation errors
+            showValidationLabels(inputHtml, propertyHtml, authMessages.SIGNUP_VALIDATION.USERNAME_TOO_SHORT);
 
             return;
         }
 
-        showLabelsWhenValueSuccess(usernameInput, usernameProperty);
+        showLabelsWhenValueSuccess(inputHtml, propertyHtml);
     });
-};
-function setPassword() {
-    const passwordDiv = passwordProperty.querySelector('div');
-    const passwordInput = passwordDiv.querySelector('input');
+}
 
-    passwordInput.dataset.dialogHover = authMessages.SIGNUP_REQUIREMENTS.PASSWORD_REQUIREMENTS;
-
-    passwordInput.addEventListener('blur', (e) => {
-        const text = passwordInput.value;
-        const isEmpty = text === '';
-        const isValid = VALID_PASSWORD_REGEX.test(text);
-
-        passwordValue = isValid ? text : '';
-
-        if (isEmpty) {
-            hideLabelsWhenValueEmpty(passwordInput, passwordProperty);
-
-            return;
-        }
-        else if (!isValid) {
-            showValidationLabels(passwordInput, passwordProperty, authMessages.SIGNUP_VALIDATION.PASSWORD_TOO_SHORT)
-
-            return;
-        }
-
-        showLabelsWhenValueSuccess(passwordInput, passwordProperty);
-    });
-};
-
-function setEmail() {
-    const emailInput = emailProperty.querySelector('input');
-
-    emailInput.addEventListener('blur', (e) => {
-        const text = emailInput.value;
-        const isEmpty = text === '';
-        const isValid = VALID_EMAIL_REGEX.test(text);
-
-        emailValue = isValid ? text : '';
-
-        if (isEmpty) {
-            hideLabelsWhenValueEmpty(emailInput, emailProperty);
-
-            return;
-        }
-        else if (!isValid) {
-            showValidationLabels(emailInput, emailProperty, authMessages.SIGNUP_VALIDATION.EMAIL_INVALID);
-
-            return;
-        }
-
-        showLabelsWhenValueSuccess(emailInput, emailProperty);
-    });
-};
 function showLabelsWhenValueSuccess(input, property) {
     hideWarning(input);
     showApproved(input);
@@ -107,21 +82,23 @@ function showValidationLabels(input, property, validationMessage) {
     properties.setHint(property, validationMessage);
 }
 
-function setCreate() {
+function setCreateProperty() {
     createProperty.addEventListener('click', (e) => {
         let errorMsg = '';
-        errorMsg += !usernameValue ? 'Username incorrect\n' : '';
-        errorMsg += !passwordValue ? 'Password incorrect\n' : '';
-        errorMsg += !emailValue ? 'Email incorrect\n' : '';
+        for (const key in propertiesData) {
+            const propertyData = propertiesData[key];
+            errorMsg += !propertyData.Value ? `${key} incorrect\n` : '';
+        }
 
         if (errorMsg === '') {
-            alert(`Success\nUsername: ${usernameValue}\nPassword: ${passwordValue}\nEmail: ${emailValue}`);
-
-            const userRequest = {
-                name: usernameValue,
-                email: emailValue,
-                password: passwordValue
+            let successMsg = '';
+            
+            for (const key in propertiesData) {
+                const propertyData = propertiesData[key];
+                successMsg += `${key}: ${propertyData.Value}\n`
             }
+
+            alert(successMsg);
         }
         else {
             alert(errorMsg);
@@ -141,7 +118,7 @@ function hideWarning(element) {
     element.classList.remove('property-warning')
 }
 
-setUsername();
-setPassword();
-setEmail();
-setCreate();
+setInputProperty('Username');
+setInputProperty('Password');
+setInputProperty("Email");
+setCreateProperty();

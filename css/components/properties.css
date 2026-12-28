@@ -1,125 +1,131 @@
-@layer properties-base, properties-theme;
+:root {
+    --property-gap: 4px;
+}
 
 .properties {
     display: flex;
     flex-direction: column;
     padding: 4px;
     box-sizing: border-box;
+    color: #fff;
+    gap: var(--property-gap);
 }
 
-.properties > :last-child {
-    margin: 0;
+.properties> :last-child {
+    margin-bottom: 0;
 }
 
-@layer properties-base {
-    .property {
-        display: flex;
-        height: 40px;
-        margin-bottom: 4px;
-    }
-
-    .property :is(label, input) {
-        padding-left: 10px;
-        box-sizing: border-box;
-    }
-
-    .property:is(label, input, button),
-    .property :is(label, input, button) {
-        color: white;
-        font-size: 1.5rem;
-        border-radius: 4px;
-    }
-
-    .property:is(button, input),
-    .property :is(button, input) {
-        background: #333;
-        border: none;
-    }
-
-    .property:is(button, input):hover,
-    .property :is(button, input):hover {
-        background: #222;
-    }
-
-    .property:is(button),
-    .property :is(button) {
-        cursor: pointer;
-        text-decoration: underline;
-        justify-content: center;
-    }
-
-    .property:is(button, label),
-    .property :is(button, label) {
-        display: inline-flex;
-        align-items: center;
-    }
-
-    .property input::placeholder {
-        color: #777;
-    }
-
-    /* property hint */
-    .property-hint {
-        height: auto;
-        padding-left: 16px;
-        font-size: .8rem;
-        color: #FF9191;
-        width: 100%;
-        margin-bottom: 0;
-        display: none;
-    }
-
-    /* property text */
-    .property-text label {
-        width: 50%;
-    }
-
-    .property-text input {
-        width: 50%;
-    }
-
-    /* property password */
-    .property-password label {
-        width: 50%;
-    }
-
-    .property-password div {
-        width: 50%;
-        height: 100%;
-        display: flex;
-        gap: 4px;
-    }
-
-    .property-password div button {
-        padding: 0 8px;
-        height: 100%;
-        aspect-ratio: 1;
-    }
-
-    .property-password div button img {
-        width: 100%;
-    }
-
-    .property-password div input {
-        width: 100%;
-    }
-
-    /* property button */
-    .property-button {
-        width: 100%;
-    }
+.property-hint {
+    grid-column: span 2;
+    font-size: .8rem;
+    padding-left: 16px;
+    color: #FF9191;
+    display: none;
 }
 
-@layer properties-theme {
-
-    /* property indications */
-    .property-warning {
-        background-image: repeating-linear-gradient(60deg, #A43A3A 0px 6px, transparent 6px 24px);
-        border: 2px solid #E34444;
-    }
-
-    .property-approved {
-        background-image: repeating-linear-gradient(60deg, #317F46 0px 6px, transparent 6px 24px);
-        border: 2px solid #5CE07F;
-    }
+.property-input:hover,
+.property-button:hover,
+.property-toggle:hover {
+    background: #222;
 }
+
+.property-field {
+    align-items: center;
+    column-gap: var(--property-gap);
+}
+
+.property-text {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+}
+
+.property-label {
+    font-size: 1.6rem;
+    padding-left: 8px;
+    color: #fff;
+}
+
+.property-input {
+    padding: 0;
+    border: 0;
+    min-width: 0;
+
+    font-size: 1.6rem;
+    border-radius: 4px;
+    padding-left: 8px;
+    background: #333;
+    color: #fff;
+}
+
+.property-input::placeholder {
+    color: #555;
+}
+
+.property-password {
+    display: grid;
+    grid-template-columns: calc(50% - (var(--property-gap) / 2)) minmax(0, 1fr) auto;
+    grid-template-rows: auto auto;
+}
+
+.property-toggle {
+    border: none;
+    padding: 0;
+    height: 100%;
+    width: auto;
+    background: #333;
+    border-radius: 4px;
+    padding: 4px;
+}
+
+.property-toggle-icon {
+    fill: #fff;
+    height: 2em;
+}
+
+.property-button {
+    border: none;
+    padding: 0;
+    font-size: 1.6rem;
+    border-radius: 4px;
+    background: #333;
+    color: #fff;
+}
+
+/* .property {
+    display: flex;
+    gap: var(--property-gap);
+    align-items: center;
+    margin-bottom: 0;
+}
+
+.property-label {
+    width: calc(50% - (var(--property-gap) / 2));
+    box-sizing: border-box;
+
+    padding-left: 4px;
+    font-size: 1.4rem;
+}
+
+.property-input {
+    width: calc(50% - (var(--property-gap) / 2));
+    box-sizing: border-box;
+
+    padding: 0;
+    border: 0;
+
+    padding-left: 4px;
+    font-size: 1.4rem;
+    border-radius: 4px;
+}
+
+.property-hint {
+    width: 100%;
+    box-sizing: border-box;
+    
+    height: auto;
+    padding-left: 16px;
+    font-size: .8rem;
+    color: #FF9191;
+    display: none;
+} */

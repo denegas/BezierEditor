@@ -1,0 +1,46 @@
+.catalog-cards {
+    flex: 1;
+}
+
+.catalog-card {
+    display: grid;
+    grid-template-columns: 6vw 8px 1fr;
+    grid-template-rows: 1.8fr 1fr 1fr;
+    align-items: center;
+}
+
+.catalog-card:hover {
+    background: #666;
+}
+
+.catalog-card-graph {
+    grid-column: 1;
+    grid-row: span 3;
+
+    background: #000;
+    aspect-ratio: 1 / 1;
+}
+
+.catalog-card-name {
+    grid-column: 3;
+    grid-row: 1;
+
+    color: #fff;
+    font-size: 2.6rem;
+}
+
+.catalog-card-creator {
+    grid-column: 3;
+    grid-row: 2;
+
+    color: #fff;
+    font-size: 1.4rem;
+}
+
+.catalog-card-creation-date {
+    grid-column: 3;
+    grid-row: 3;
+
+    color: #fff;
+    font-size: 1.4rem;
+}
