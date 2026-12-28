@@ -3,11 +3,13 @@ package com.github.denegas.advice;
 import com.github.denegas.model.exception.AlreadyExistsException;
 import com.github.denegas.model.exception.NotFoundException;
 import com.github.denegas.model.exception.InvalidCredentialsException;
+import jakarta.servlet.annotation.ServletSecurity;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.security.authorization.AuthorizationDeniedException;
 import org.springframework.web.HttpRequestMethodNotSupportedException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -91,6 +93,12 @@ public class GlobalExceptionHandler {
         ErrorResponse response = new ErrorResponse("Method not allowed");
 
         return new ResponseEntity<>(response,HttpStatus.METHOD_NOT_ALLOWED);
+    }
+    @ExceptionHandler(AuthorizationDeniedException.class)
+    public ResponseEntity<ErrorResponse> sendAuthorizationDenied(AuthorizationDeniedException e){
+        ErrorResponse response = new ErrorResponse("no rules for that action");
+
+        return new ResponseEntity<>(response, HttpStatus.FORBIDDEN);
     }
 
     @ExceptionHandler(Exception.class)
