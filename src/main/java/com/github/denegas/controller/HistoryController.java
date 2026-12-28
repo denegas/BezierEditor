@@ -3,9 +3,12 @@ package com.github.denegas.controller;
 import com.github.denegas.model.dto.HistoryResponseDto;
 import com.github.denegas.model.dto.PageResponseDto;
 import com.github.denegas.model.service.HistoryService;
+import com.github.denegas.security.UserDetailsImpl;
 import jakarta.validation.constraints.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
 
 
@@ -62,8 +65,11 @@ public class HistoryController {
     public void deleteById(@PathVariable("id")
                            @NotNull(message = "history id is required")
                            @Positive(message = "id must be positive")
-                           Long id) {
-        historyService.deleteById(id);
+                           Long id,
+
+                           @AuthenticationPrincipal
+                           UserDetailsImpl currentUserDetails) {
+        historyService.deleteByIdAndCurrentUserId(id, currentUserDetails.getId());
     }
 
 }

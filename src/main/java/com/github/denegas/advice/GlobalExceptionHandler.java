@@ -3,13 +3,14 @@ package com.github.denegas.advice;
 import com.github.denegas.model.exception.AlreadyExistsException;
 import com.github.denegas.model.exception.NotFoundException;
 import com.github.denegas.model.exception.InvalidCredentialsException;
-import jakarta.servlet.annotation.ServletSecurity;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.authorization.AuthorizationDeniedException;
+import org.springframework.web.HttpMediaTypeNotSupportedException;
 import org.springframework.web.HttpRequestMethodNotSupportedException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -56,6 +57,13 @@ public class GlobalExceptionHandler {
         ErrorResponse response = new ErrorResponse("bad parameters");
         return new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);
     }
+    @ExceptionHandler(HttpMediaTypeNotSupportedException.class)
+    public ResponseEntity<ErrorResponse> sendHttpMediaTypeNotSupported(HttpMediaTypeNotSupportedException e){
+        ErrorResponse response = new ErrorResponse("unsupported media type");
+
+        return new ResponseEntity<>(response,HttpStatus.UNSUPPORTED_MEDIA_TYPE);
+    }
+
     @ExceptionHandler(HttpMessageNotReadableException.class)
     public ResponseEntity<ErrorResponse> sendHttpMessageNotReadable(HttpMessageNotReadableException e){
         ErrorResponse response = new ErrorResponse("request body is missing");
@@ -97,6 +105,12 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(AuthorizationDeniedException.class)
     public ResponseEntity<ErrorResponse> sendAuthorizationDenied(AuthorizationDeniedException e){
         ErrorResponse response = new ErrorResponse("no rules for that action");
+
+        return new ResponseEntity<>(response, HttpStatus.FORBIDDEN);
+    }
+    @ExceptionHandler(AccessDeniedException.class)
+    public ResponseEntity<ErrorResponse> sendAccessDenied(AccessDeniedException e){
+        ErrorResponse response = new ErrorResponse(e.getMessage());
 
         return new ResponseEntity<>(response, HttpStatus.FORBIDDEN);
     }

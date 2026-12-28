@@ -11,6 +11,7 @@ import com.github.denegas.model.validator.UserValidator;
 import jakarta.persistence.EntityNotFoundException;
 import org.hibernate.exception.ConstraintViolationException;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -64,7 +65,7 @@ public class UserService {
 
         return userMapper.toDto(user);
     }
-
+    @PreAuthorize("#id == principal.id")
     @Transactional
     public void deleteById(Long id) {
         try {
@@ -74,6 +75,7 @@ public class UserService {
         }
     }
 
+    @PreAuthorize("#id == principal.id")
     @Transactional
     public void updateById(UserPatchDto userPatchDto, Long id) {
         User userToBeUpdated = userRepository.findById(id).orElseThrow(() -> new NotFoundException("user not found"));

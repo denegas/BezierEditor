@@ -8,9 +8,11 @@ import com.github.denegas.model.exception.AlreadyExistsException;
 import com.github.denegas.model.exception.NotFoundException;
 import com.github.denegas.model.mapper.HistoryMapper;
 import com.github.denegas.model.repository.HistoryRepository;
-import jakarta.persistence.EntityNotFoundException;
+
 import org.hibernate.exception.ConstraintViolationException;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.access.AccessDeniedException;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -47,15 +49,16 @@ public class HistoryService {
     }
 
     @Transactional
-    public void deleteById(Long id) {
-        try {
-            historyRepository.delete(id);
-        } catch (EntityNotFoundException e) {
-            throw new NotFoundException("not found deleting history");
+    public void deleteByIdAndCurrentUserId(Long id, Long currentUserId) {
+        History history = historyRepository.findById(id).orElseThrow(() -> new NotFoundException("not found deleting history"));
+        if (!currentUserId.equals(history.getUser().getId())){
+            throw new AccessDeniedException("must be owner of that history");
         }
+        historyRepository.delete(id);
     }
 
     @Transactional
+    @PreAuthorize("#userId == principal.id")
     public HistoryResponseDto createByUserId(HistoryRequestDto historyRequestDto, Long userId) {
         validateUserExists(userId);
 
