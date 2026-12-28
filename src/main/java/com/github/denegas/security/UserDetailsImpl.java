@@ -10,10 +10,12 @@ import java.util.Collection;
 import java.util.List;
 
 public class UserDetailsImpl implements UserDetails {
+    private final Long id;
     private final String username;
     private final String password;
 
-    public UserDetailsImpl(String username, String password) {
+    public UserDetailsImpl(Long id, String username, String password) {
+        this.id = id;
         this.username = username;
         this.password = password;
     }
@@ -37,4 +39,7 @@ public class UserDetailsImpl implements UserDetails {
         return username;
     }
 
+    public Long getId() {
+        return id;
+    }
 }
