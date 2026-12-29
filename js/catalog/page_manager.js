@@ -1,4 +1,5 @@
 import * as pageLoader from './page_loader.js';
+import * as fetches from '../fetching/fetches.js';
 
 const catalogLineItemsHtml = document.querySelector('.catalog-line-items');
 const catalogLineItemTemplateHtml = document.querySelector('#catalog-line-item-template');
@@ -121,7 +122,7 @@ window.addEventListener('popstate', (event) => {
     updatePage();
 })
 
-const pageResponse = await pageLoader.fetchAndLog(pageLoader.fakeFetchPage, 0, 0);
+const pageResponse = await fetches.fetchAndLog(fetches.fetchPage, 0, 0);
 historiesTotal = pageResponse.totalElements;
 
 updatePage();

@@ -1,4 +1,6 @@
 import * as propertyCreator from './property_creator.js';
+import * as fetches from '../fetching/fetches.js';
+import * as fakeFetches from '../fetching/fake_fetches.js';
 
 const emailHtml = document.querySelector('.signup-email');
 const usernameHtml = document.querySelector('.signup-username');
@@ -22,5 +24,12 @@ propertyCreator.createProperty('username', usernameHtml, onValueChange);
 propertyCreator.createProperty('password', passwordHtml, onValueChange);
 
 createHtml.addEventListener('click', (event) => {
-    alert(`email: ${properties.email.value}, username: ${properties.username.value}, password: ${properties.password.value}`)
+    let allValid = true;
+    for (const key in properties) {
+        const property = properties[key];
+
+        allValid = property.isValid;
+    }
+
+    
 })
