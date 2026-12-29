@@ -1,30 +1,20 @@
-const VISIBLE_IMAGE_PATH_TO_FILE = '../assets/images/visibility_visible.svg';
-const HIDDEN_IMAGE_PATH_TO_FILE = '../assets/images/visibility_hidden.svg';
+const VISIBILITY_ON_PATH = '../assets/icons/visibility_on.svg';
+const VISIBILITY_OFF_PATH = '../assets/icons/visibility_off.svg';
 const visibilityDialog = 'Toggle to show/hide.';
 
-document.querySelectorAll('.property-password').forEach(el => {
-    const div = el.querySelector('div');
-    const divButton = div.querySelector('button');
-    const divButtonImg = divButton.querySelector('img');
-    const divInput = div.querySelector('input');
+document.querySelectorAll('.property-password').forEach(html => {
+    const inputHtml = html.querySelector('.property-input')
+    const toggleHtml = html.querySelector('.property-toggle');
+    const toggleIconHtml = toggleHtml.querySelector('.property-toggle-icon');
     
-    divButton.dataset.dialogHover = visibilityDialog;
+    toggleHtml.dataset.dialogHover = visibilityDialog;
 
     let isPasswordVisible = false;
 
-    divButton.addEventListener('click', (e) => {
+    toggleHtml.addEventListener('click', (event) => {
         isPasswordVisible = !isPasswordVisible;
 
-        divButtonImg.src = isPasswordVisible ? VISIBLE_IMAGE_PATH_TO_FILE : HIDDEN_IMAGE_PATH_TO_FILE;
-        divInput.type = isPasswordVisible ? 'text' : 'password';
+        toggleIconHtml.dataset.svg = isPasswordVisible ? VISIBILITY_ON_PATH : VISIBILITY_OFF_PATH;
+        inputHtml.type = isPasswordVisible ? 'text' : 'password';
     });
 });
-
-export function setHint(property, text) {
-    const hint = property.nextElementSibling;
-    const isTextEmpty = text === '';
-    
-    hint.style.display = isTextEmpty ? '' : 'block';
-    hint.textContent = text;
-    property.style.marginBottom = isTextEmpty ? '' : '0';
-}

@@ -16,8 +16,8 @@
 
 <body>
     <div id="header-placeholder"></div>
+    <div class="dialog">dialog</div>
     <main>
-        <div class="dialog">dialog</div>
         <div class="window signup-window">
             <div class="toolbar">
                 <div class="toolbar-corner-left" data-svg="../assets/icons/smooth_corner.svg"></div>
@@ -32,19 +32,19 @@
                 <div class="window-main properties">
                     <div class="property-field property-text signup-email">
                         <label class="property-label">Email</label>
-                        <input class="property-input" type="text" placeholder="mail@gmail.com">
+                        <input class="property-input" type="text" placeholder="mail@gmail.com" autocomplete="off">
                         <span class="property-hint"></span>
                     </div>
 
                     <div class="property-field property-text signup-username">
                         <label class="property-label">Username</label>
-                        <input class="property-input" type="text" placeholder="username">
+                        <input class="property-input" type="text" placeholder="username" autocomplete="off">
                         <span class="property-hint"></span>
                     </div>
 
                     <div class="property-field property-password signup-password">
                         <label class="property-label">Password</label>
-                        <input class="property-input" type="password" placeholder="password">
+                        <input class="property-input" type="password" placeholder="password" autocomplete="off">
                         <button class="property-toggle">
                             <div class="property-toggle-icon" data-svg="../assets/icons/visibility_off.svg"></div>
                         </button>
@@ -58,6 +58,7 @@
     </main>
     <script src="../js/common.js"></script>
     <script src="../js/components/dialog.js"></script>
+    <script src="../js/components/properties.js"></script>
 
     <script type="module" src="../js/authentication/main.js"></script>
 </body>
