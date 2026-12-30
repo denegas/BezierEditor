@@ -3,12 +3,14 @@ package com.github.denegas.advice;
 import com.github.denegas.model.exception.AlreadyExistsException;
 import com.github.denegas.model.exception.InvalidCredentialsException;
 import com.github.denegas.model.exception.NotFoundException;
+import com.github.denegas.model.exception.ValidationException;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.security.access.AccessDeniedException;
+import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.authorization.AuthorizationDeniedException;
 import org.springframework.web.HttpMediaTypeNotSupportedException;
 import org.springframework.web.HttpRequestMethodNotSupportedException;
@@ -95,6 +97,18 @@ public class GlobalExceptionHandler {
         ErrorResponse response = new ErrorResponse(e.getMessage());
 
         return new ResponseEntity<>(response, HttpStatus.UNAUTHORIZED);
+    }
+    @ExceptionHandler(BadCredentialsException.class)
+    public ResponseEntity<ErrorResponse> sendBadCredentials(BadCredentialsException e) {
+        ErrorResponse response = new ErrorResponse("bad credentials!");
+
+        return new ResponseEntity<>(response, HttpStatus.UNAUTHORIZED);
+    }
+    @ExceptionHandler(ValidationException.class)
+    public ResponseEntity<ErrorResponse> sendValidation(ValidationException e) {
+        ErrorResponse response = new ErrorResponse(e.getMessage());
+
+        return new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);
     }
     @ExceptionHandler(HttpRequestMethodNotSupportedException.class)
     public ResponseEntity<ErrorResponse> sendMethodNotAllowed(HttpRequestMethodNotSupportedException e) {
