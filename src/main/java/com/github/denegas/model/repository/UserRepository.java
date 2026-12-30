@@ -56,6 +56,19 @@ public class UserRepository {
 
         return Optional.ofNullable(user);
     }
+    public Optional<User> findByNameExceptById(String name, long exceptedOneId) {
+        String hql = """
+                FROM User user
+                WHERE user.name = :name
+                AND user.id <> :exceptedId
+                """;
+        User user = entityManager.createQuery(hql, User.class)
+                .setParameter("name", name)
+                .setParameter("exceptedId", exceptedOneId)
+                .getSingleResultOrNull();
+
+        return Optional.ofNullable(user);
+    }
 
     public boolean isExistsById(long id) {
         String hql = """

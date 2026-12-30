@@ -5,6 +5,7 @@ import com.github.denegas.model.entity.User;
 import com.github.denegas.model.exception.AlreadyExistsException;
 import com.github.denegas.model.exception.InvalidCredentialsException;
 import com.github.denegas.model.exception.NotFoundException;
+import com.github.denegas.model.exception.ValidationException;
 import com.github.denegas.model.mapper.UserMapper;
 import com.github.denegas.model.repository.UserRepository;
 import com.github.denegas.model.validator.UserValidator;
@@ -85,18 +86,20 @@ public class UserService {
             throw new InvalidCredentialsException("old password doesn't match to the actual one");
         }
         String updatedName = userPatchDto.name();
-        if (userValidator.isValidUsername(updatedName)) {
-            if (userRepository.findByName(updatedName).isPresent()) {
-                throw new AlreadyExistsException("user with that name already exists");
-            }
-            userToBeUpdated.setName(updatedName);
+        if (!userValidator.isValidUsername(updatedName)) {
+            throw new ValidationException("invalid username");
+        }
+        if (userRepository.findByNameExceptById(updatedName, id).isPresent()) {
+            throw new AlreadyExistsException("user with that name already exists");
         }
 
         String rawUpdatedPassword = userPatchDto.newPassword();
-        if (userValidator.isValidPassword(rawUpdatedPassword)) {
-            String encodedUpdatedPassword = passwordEncoder.encode(rawUpdatedPassword);
-            userToBeUpdated.updatePassword(encodedUpdatedPassword);
+        if (!userValidator.isValidPassword(rawUpdatedPassword)) {
+            throw new ValidationException("invalid password");
         }
+        String encodedUpdatedPassword = passwordEncoder.encode(rawUpdatedPassword);
+        userToBeUpdated.setName(updatedName);
+        userToBeUpdated.updatePassword(encodedUpdatedPassword);
     }
 
     @Transactional
