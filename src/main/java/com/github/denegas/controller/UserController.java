@@ -4,12 +4,14 @@ package com.github.denegas.controller;
 import com.github.denegas.model.dto.UserPatchDto;
 import com.github.denegas.model.dto.UserResponseDto;
 import com.github.denegas.model.service.UserService;
+import com.github.denegas.security.UserDetailsImpl;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -46,23 +48,17 @@ public class UserController {
         return userService.findById(id);
     }
 
-    @DeleteMapping("/{id}")
+    @DeleteMapping("/me")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void deleteById(@PathVariable("id")
-                           @Positive(message = "id must be positive")
-                           @NotNull(message = "id is required")
-                           Long id) {
-        userService.deleteById(id);
+    public void deleteById(@AuthenticationPrincipal UserDetailsImpl currentUserDetails) {
+        userService.deleteById(currentUserDetails.getId());
     }
 
-    @PatchMapping("/{id}")
+    @PatchMapping("/me")
     public void updateById(@RequestBody UserPatchDto userPatchDto,
-                           @PathVariable("id")
-                           @Positive(message = "id must be positive")
-                           @NotNull(message = "id is required")
-                           Long id) {
+                           @AuthenticationPrincipal UserDetailsImpl currentUserDetails) {
 
-        userService.updateById(userPatchDto, id);
+        userService.updateById(userPatchDto, currentUserDetails.getId());
     }
 
 }

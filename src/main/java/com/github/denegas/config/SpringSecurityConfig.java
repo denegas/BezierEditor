@@ -27,13 +27,13 @@ public class SpringSecurityConfig {
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers(HttpMethod.POST, "/users/*/histories/**").authenticated()
+                        .requestMatchers(HttpMethod.POST, "/histories/**").authenticated()
                         .requestMatchers(HttpMethod.DELETE, "/histories/**").authenticated()
-                        .requestMatchers(HttpMethod.DELETE, "/users/**").authenticated()
-                        .requestMatchers(HttpMethod.PATCH, "/users/**").authenticated()
-                        .requestMatchers(HttpMethod.POST, "/users/**").authenticated()
+                        .requestMatchers(HttpMethod.GET, "/users/me/histories/**").authenticated()
+                        .requestMatchers(HttpMethod.DELETE, "/users/me").authenticated()
+                        .requestMatchers(HttpMethod.PATCH, "/users/me").authenticated()
 
-                        .requestMatchers("/auth/**").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/auth/**").permitAll()
 
                         .anyRequest().permitAll())
 

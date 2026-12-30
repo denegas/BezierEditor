@@ -1,14 +1,15 @@
 package com.github.denegas.controller;
 
+import com.github.denegas.model.dto.HistoryRequestDto;
 import com.github.denegas.model.dto.HistoryResponseDto;
 import com.github.denegas.model.dto.PageResponseDto;
 import com.github.denegas.model.service.HistoryService;
 import com.github.denegas.security.UserDetailsImpl;
+import jakarta.validation.Valid;
 import jakarta.validation.constraints.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
-import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
 
 
@@ -72,4 +73,12 @@ public class HistoryController {
         historyService.deleteByIdAndCurrentUserId(id, currentUserDetails.getId());
     }
 
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    public HistoryResponseDto create(@RequestBody @Valid HistoryRequestDto historyRequestDto,
+
+                                     @AuthenticationPrincipal UserDetailsImpl currentUserDetails) {
+
+        return historyService.createByUserId(historyRequestDto, currentUserDetails.getId());
+    }
 }
