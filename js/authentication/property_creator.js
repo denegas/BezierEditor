@@ -1,19 +1,12 @@
-import * as regexList from './regex_list.js';
-import * as messages from './messages.js';
-
 /**
  * @param {*} name name of the property in uncapitalized snake case
  * @param {*} html property html
  * @param {*} onValueChanged function to run on value change, passes name, value and isValid arguments
  */
-export function createProperty(name, html, onValueChange) {
-    const capitalizedName = name.toUpperCase();
-
+export function createProperty(name, html, regexList, messages, onValueChange) {
     const inputHtml = html.querySelector('.property-input');
     const hintHtml = html.querySelector('.property-hint');
-    const propertyRegexList = regexList[capitalizedName];
-    const propertyMessages = messages[capitalizedName];
-    const dialogMsg = propertyMessages.REQUIREMENTS;
+    const dialogMsg = messages.REQUIREMENTS;
 
     function showHint(show, msg = '') {
         hintHtml.style.display = show ? 'block' : 'none';
@@ -55,8 +48,8 @@ export function createProperty(name, html, onValueChange) {
         let isValid = false;
         let validationName;
 
-        for (const key in propertyRegexList) {
-            const regex = propertyRegexList[key];
+        for (const key in regexList) {
+            const regex = regexList[key];
             isValid = regex.test(value);
             validationName = key;
 
@@ -70,7 +63,7 @@ export function createProperty(name, html, onValueChange) {
             highlightInput('valid');
         }
         else if (!isValid) {
-            const msg = propertyMessages[validationName];
+            const msg = messages[validationName];
             highlightInput('invalid', msg);
         }
 

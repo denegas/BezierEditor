@@ -13,14 +13,18 @@ function createUser() {
         email: email,
     }
 
-    userIdCount++;
     return user;
+}
+
+export function addUser(user) {
+    userIdCount++;
+    users.push(user);
 }
 
 function createUsers() {
     for (let i = 0; i < USER_COUNT; i++) {
         const user = createUser();
-        users.push(user);
+        addUser(user);
     }
 }
 

@@ -6,10 +6,10 @@
     width: 70vh;
 }
 
-.signup-create {
+.signup-confirm {
     background: #318046;
 }
 
-.signup-create:hover {
+.signup-confirm:hover {
     background: #276638;
 }

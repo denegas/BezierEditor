@@ -1,6 +1,8 @@
 const API_BASE = 'http://127.0.0.1:5500'; // LiveServer address
 const HISTORIES_ENDPOINT = '/histories';
 const USERS_ENDPOINT = '/users';
+const REGISTER_ENDPOINT = '/register';
+const LOGIN_ENDPOINT = '/login';
 
 /**
  * fetch and log how much time it took to process
@@ -26,7 +28,7 @@ export async function fetchAndLog(fn, ...args) {
  * @param {*} limit limit=value
  * @returns PageResponse
  */
-export async function fetchPage(limit, offset) {
+export async function fetchPageResponse(limit, offset) {
     const url = `${API_BASE}${HISTORIES_ENDPOINT}?limit=${limit}&offset=${offset}`;
     const res = await fetch(url, {
         method: 'GET',
@@ -45,7 +47,7 @@ export async function fetchPage(limit, offset) {
  * @param {*} id {userId}
  * @returns UserResponse
  */
-export async function fetchUser(id) {
+export async function fetchUserResponse(id) {
     const url = `${API_BASE}${USERS_ENDPOINT}${id}`;
     const res = await fetch(url, {
         method: 'GET',
@@ -57,4 +59,19 @@ export async function fetchUser(id) {
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
 
     return await res.json();
+}
+
+/**
+ * /register
+ * @param {*} user
+ */
+export async function fetchUserRequest(user) {
+    const url = `${API_BASE}${REGISTER_ENDPOINT}`;
+    const res = await fetch(url, {
+        method: 'POST',
+        headers: {
+            'ContentType': 'application/json',
+        },
+        body: JSON.stringify(user),
+    })
 }

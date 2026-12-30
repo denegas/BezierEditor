@@ -1,5 +1,6 @@
 // ai code to load header and svgs into every file that imports this script (the code shouldn't be this complicated but it's vanilla js...)
 
+const HEADER_PATH = '/html/components/header.html';
 // Function to load SVG into a div with data-svg attribute
 function loadSvgIntoDiv(div) {
     const svgPath = div.getAttribute('data-svg');
@@ -124,10 +125,7 @@ function loadHeader() {
             return;
         }
         
-        // You can change this path to wherever your header HTML file is
-        const headerPath = 'header.html';
-        
-        fetch(headerPath)
+        fetch(HEADER_PATH)
             .then(response => {
                 if (!response.ok) {
                     throw new Error(`Failed to load header: ${response.status}`);
