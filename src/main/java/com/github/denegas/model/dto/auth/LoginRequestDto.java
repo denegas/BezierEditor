@@ -1,4 +1,4 @@
-package com.github.denegas.model.dto;
+package com.github.denegas.model.dto.auth;
 
 import jakarta.validation.constraints.NotBlank;
 
