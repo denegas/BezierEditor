@@ -1,4 +1,4 @@
-.signup-window {
+.auth-window {
     position: absolute;
     transform: translate(-50%, -50%);
     left: 50%;
@@ -6,10 +6,18 @@
     width: 70vh;
 }
 
-.signup-confirm {
+.auth-confirm {
     background: #318046;
 }
 
-.signup-confirm:hover {
+.auth-confirm:hover {
     background: #276638;
+}
+
+.auth-redirect {
+    background: #80720B;
+}
+
+.auth-redirect:hover {
+    background: #595324;
 }

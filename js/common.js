@@ -169,3 +169,12 @@ window.reinitializeSvgs = function() {
     loadAllSvgs();
     observeSvgChanges();
 };
+
+// code that i'm actually writing myself
+export async function getExternalDocument(url) { 
+    const response = await fetch(url);
+    const htmlText = await response.text();
+    const parser = new DOMParser();
+
+    return parser.parseFromString(htmlText, 'text/html');
+}

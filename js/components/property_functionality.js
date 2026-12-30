@@ -3,7 +3,7 @@
  * @param {*} html property html
  * @param {*} onValueChanged function to run on value change, passes name, value and isValid arguments
  */
-export function createProperty(name, html, regexList, messages, onValueChange) {
+export function createPropertyFieldValidation(name, html, regexList, messages, onValueChange) {
     const inputHtml = html.querySelector('.property-input');
     const hintHtml = html.querySelector('.property-hint');
     const dialogMsg = messages.REQUIREMENTS;

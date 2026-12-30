@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/header.css">
+    <link rel="stylesheet" href="../css/components/dialog.css">
+    <link rel="stylesheet" href="../css/components/window.css">
+    <link rel="stylesheet" href="../css/components/properties.css">
+    <link rel="stylesheet" href="../css/auth/auth.css">
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auth</title>
+</head>
+
+<body>
+    <div id="header-placeholder"></div>
+    <div class="dialog">dialog</div>
+    <main>
+        <div class="window auth-window">
+            <div class="toolbar">
+                <div class="toolbar-corner-left" data-svg="../assets/icons/smooth_corner.svg"></div>
+                <div class="toolbar-main-background">
+                    <div class="toolbar-main toolbar-title">
+                        <span class="toolbar-title-text">Sign-up</span>
+                    </div>
+                </div>
+                <div class="toolbar-corner-right" data-svg="../assets/icons/smooth_corner.svg"></div>
+            </div>
+            <div class="window-main-background">
+                <div class="window-main properties"></div>
+            </div>
+        </div>
+    </main>
+    <script type="module" src="/js/common.js"></script>
+    <script src="/js/components/dialog.js"></script>
+
+    <script type="module" src="/js/auth/main.js"></script>
+</body>
+
+</html>

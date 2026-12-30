@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="/css/components/properties.css">
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Authentication</title>
+</head>
+
+<body>
+    <main>
+        <div class="properties" style="background: #444; top: 50%; transform: translateY(-50%); position: absolute;">
+            <div id="property-template-text" class="property-field property-text">
+                <label class="property-label">Text</label>
+                <input class="property-input" type="text" placeholder="text" autocomplete="off">
+                <span class="property-hint"></span>
+            </div>
+
+            <div id="property-template-password" class="property-field property-password">
+                <label class="property-label">Password</label>
+                <input class="property-input" type="password" placeholder="password" autocomplete="off">
+                <button class="property-toggle">
+                    <div class="property-toggle-icon" data-svg="/assets/icons/visibility_off.svg"></div>
+                </button>
+                <span class="property-hint"></span>
+            </div>
+
+            <button id="property-template-button" class="property-button">Button</button>
+        </div>
+    </main>
+    <script src="/js/common.js"></script>
+</body>
+
+</html>
