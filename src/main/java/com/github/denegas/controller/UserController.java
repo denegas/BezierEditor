@@ -2,10 +2,8 @@ package com.github.denegas.controller;
 
 
 import com.github.denegas.model.dto.UserPatchDto;
-import com.github.denegas.model.dto.UserRequestDto;
 import com.github.denegas.model.dto.UserResponseDto;
 import com.github.denegas.model.service.UserService;
-import jakarta.validation.Valid;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;
@@ -39,11 +37,6 @@ public class UserController {
         return userService.findAll(limit, offset);
     }
 
-    @PostMapping
-    @ResponseStatus(HttpStatus.CREATED)
-    public UserResponseDto create(@RequestBody @Valid UserRequestDto userRequestDto) {
-        return userService.create(userRequestDto);
-    }
 
     @GetMapping("/{id}")
     public UserResponseDto findById(@PathVariable("id")

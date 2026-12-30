@@ -1,8 +1,8 @@
 package com.github.denegas.advice;
 
 import com.github.denegas.model.exception.AlreadyExistsException;
-import com.github.denegas.model.exception.NotFoundException;
 import com.github.denegas.model.exception.InvalidCredentialsException;
+import com.github.denegas.model.exception.NotFoundException;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
 import org.springframework.http.HttpStatus;
@@ -90,7 +90,7 @@ public class GlobalExceptionHandler {
         return new ResponseEntity<>(response, HttpStatus.NOT_FOUND);
     }
 
-    @ExceptionHandler
+    @ExceptionHandler(InvalidCredentialsException.class)
     public ResponseEntity<ErrorResponse> sendInvalidCredentials(InvalidCredentialsException e) {
         ErrorResponse response = new ErrorResponse(e.getMessage());
 

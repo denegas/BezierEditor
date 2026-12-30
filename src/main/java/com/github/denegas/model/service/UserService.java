@@ -3,8 +3,8 @@ package com.github.denegas.model.service;
 import com.github.denegas.model.dto.*;
 import com.github.denegas.model.entity.User;
 import com.github.denegas.model.exception.AlreadyExistsException;
-import com.github.denegas.model.exception.NotFoundException;
 import com.github.denegas.model.exception.InvalidCredentialsException;
+import com.github.denegas.model.exception.NotFoundException;
 import com.github.denegas.model.mapper.UserMapper;
 import com.github.denegas.model.repository.UserRepository;
 import com.github.denegas.model.validator.UserValidator;
@@ -19,6 +19,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
 
 @Service
+//TODO : CONTINUE ALL ENDPOINTS REBUILDING FROM FIGMA STRUCTURE
 public class UserService {
     private final UserRepository userRepository;
     private final UserMapper userMapper;
@@ -103,22 +104,4 @@ public class UserService {
         return userRepository.isExistsById(id);
     }
 
-
-    public LoginResponseDto login(LoginRequestDto loginRequestDto) {
-        User user = userRepository.findByName(loginRequestDto.username())
-                .orElseThrow(()-> new InvalidCredentialsException("invalid username or password"));
-
-        verifyPassword(user.getId(), loginRequestDto.password());
-
-        return new LoginResponseDto(userMapper.toDto(user), "successful login");
-    }
-
-    private void verifyPassword(Long userId, String rawPassword) {
-        String encodedPassword = userRepository.findPasswordHashByUserId(userId)
-                .orElseThrow(() -> new InvalidCredentialsException("invalid username or password"));;
-
-        if (!passwordEncoder.matches(rawPassword, encodedPassword)) {
-            throw new InvalidCredentialsException("invalid username or password");
-        }
-    }
 }
