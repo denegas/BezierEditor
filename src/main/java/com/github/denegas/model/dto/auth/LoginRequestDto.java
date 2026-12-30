@@ -7,4 +7,8 @@ public record LoginRequestDto(@NotBlank(message = "username is required")
 
                               @NotBlank(message = "password is required")
                               String password) {
+    public LoginRequestDto {
+        username = username.trim().toLowerCase();
+        password = password.trim();
+    }
 }

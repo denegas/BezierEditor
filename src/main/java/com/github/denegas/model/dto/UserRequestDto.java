@@ -18,4 +18,9 @@ public record UserRequestDto(
         @Pattern(regexp = "^(?=.*[A-Z])(?=.*[0-9])(?=.*[!?@#$%&*\\-_.])[a-zA-Z0-9!?@#$%&*\\-_.]{8,64}$", message = "password must contain at least 1 uppercase letter, one digit, and must have length between 8 and 64 ")
         String password
 ) {
+        public UserRequestDto {
+                name = name.trim().toLowerCase();
+                email = email.trim().toLowerCase();
+                password = password.trim();
+        }
 }

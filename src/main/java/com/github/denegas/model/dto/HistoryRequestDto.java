@@ -13,4 +13,7 @@ public record HistoryRequestDto(
 
         @NotBlank(message = "title is required")
         String title) {
+        public HistoryRequestDto {
+                title = title.trim().toLowerCase();
+        }
 }
